@@ -397,20 +397,17 @@ def build_framework_diagram() -> None:
     ax_bias.tick_params(axis="y", length=1.5, pad=1.0)
 
     # --- Three Bottom Diagnostic Callout Boxes (pure #FFFFFF fill!) ---
-    # Box A: Flux Blindness
+    # Box A: Flux Blindness (continuous curve lost to flat step quantization — zero X/cross!)
     _rbox(ax, 4.6, 32.0, 26.8, 4.4, ec=C_DASH, fc=C_BG, lw=1.35, ls=(0, (4.5, 3.0)), rad=0.85, zorder=2)
-    # Broken error-bar wave icon
-    wx = np.linspace(6.2, 10.6, 28)
-    wy = 34.2 + 1.15 * np.sin((wx - 6.2) * 2.6) * np.exp(-0.25 * (wx - 8.4) ** 2)
-    ax.plot(wx, wy, color=C_BLUE, lw=1.5, zorder=4)
-    ax.plot([7.2, 9.6], [35.4, 33.0], color=C_VERM, lw=1.9, zorder=5)
-    ax.plot([7.2, 9.6], [33.0, 35.4], color=C_VERM, lw=1.9, zorder=5)
+    wx = np.linspace(6.0, 10.8, 36)
+    wy = 34.1 + 1.15 * np.sin((wx - 6.0) * 2.4) * np.exp(-0.22 * (wx - 8.4) ** 2)
+    ax.plot(wx, wy, color=C_BLUE, lw=1.35, alpha=0.55, zorder=4)
+    ax.step([6.0, 7.6, 9.2, 10.8], [33.5, 34.9, 33.4, 34.2], where="post", color=C_VERM, lw=1.55, ls="--", zorder=5)
     ax.text(20.2, 34.2, "Flux Blindness", ha="center", va="center", fontsize=10.0, fontfamily=FONT, fontweight="bold", color=C_TEXT)
     _arrow(ax, 17.5, 36.5, 22.8, 41.2, color=C_DASH, lw=1.3, ls=(0, (3.5, 2.5)), mut=9.5)
 
-    # Box B: Missingness Shortcut (replaces SLATE-Rec blue funnel with [✓, ?] mask bypass icon!)
+    # Box B: Missingness Shortcut (binary mask m in {0,1} [1, 0; 0, 1] + bypass arrow — zero checkmarks!)
     _rbox(ax, 34.8, 32.0, 29.6, 4.4, ec=C_DASH, fc=C_BG, lw=1.35, ls=(0, (4.5, 3.0)), rad=0.85, zorder=2)
-    # 2x2 catalog mask grid [✓, ?; ?, ✓] + shortcut bypass arrow
     cells = [(36.4, 34.35, True), (38.05, 34.35, False), (36.4, 32.75, False), (38.05, 32.75, True)]
     for cx, cy, obs in cells:
         _rbox(
@@ -429,11 +426,11 @@ def build_framework_diagram() -> None:
         ax.text(
             cx + 0.71,
             cy + 0.66,
-            "✓" if obs else "?",
+            "1" if obs else "0",
             ha="center",
             va="center",
-            fontsize=6.6,
-            fontfamily=FONT,
+            fontsize=6.4,
+            fontfamily="monospace",
             fontweight="bold",
             color=C_TEAL if obs else C_VERM,
             zorder=5,
@@ -479,9 +476,10 @@ def build_framework_diagram() -> None:
     ax.text(10.25, 22.4, "Inputs", ha="center", va="center", fontsize=8.8, fontfamily=FONT, fontweight="bold", color=C_TEXT,
             bbox={"boxstyle": "square,pad=0.15", "facecolor": C_BG, "edgecolor": "none"}, zorder=5)
 
-    # Top Input: ZTF22aaigqsr Multi-Band Light Curve (crisp native vector inset!)
-    ax.text(10.25, 20.85, "Multi-Band Light Curve", ha="center", va="center", fontsize=7.5, fontfamily=FONT, fontweight="bold", color=C_TEXT)
-    ax_lc = _inset(fig, 4.25, 13.15, 12.1, 6.95)
+    # Top Input: ZTF22aaigqsr Multi-Band Light Curve (enclosed cleanly inside card & Inputs border!)
+    ax.text(10.25, 20.95, "Multi-Band Light Curve", ha="center", va="center", fontsize=7.5, fontfamily=FONT, fontweight="bold", color=C_TEXT)
+    _rbox(ax, 4.15, 11.45, 12.25, 8.65, ec="#6B7280", fc=C_BG, lw=0.9, rad=0.35, zorder=4)
+    ax_lc = _inset(fig, 5.75, 13.05, 10.25, 6.65)
     dt_tde, mag_tde, merr_tde, band_tde, asinh_tde = _load_ztf_curve("ZTF22aaigqsr")
     for b_id, b_lbl, col, mk in [(0, "g", C_TEAL, "o"), (1, "r", C_VERM, "s"), (2, "i", C_PURP, "^")]:
         m = band_tde == b_id
@@ -492,9 +490,9 @@ def build_framework_diagram() -> None:
                 yerr=merr_tde[m],
                 fmt=mk,
                 color=col,
-                markersize=2.7,
-                elinewidth=0.7,
-                capsize=1.1,
+                markersize=2.5,
+                elinewidth=0.65,
+                capsize=1.0,
                 label=b_lbl,
             )
     ax_lc.invert_yaxis()
@@ -502,17 +500,17 @@ def build_framework_diagram() -> None:
     ax_lc.set_ylim(19.3, 16.5)
     ax_lc.set_xticks([0, 25, 50])
     ax_lc.set_yticks([17, 18, 19])
-    ax_lc.tick_params(axis="both", labelsize=5.3, length=1.7, pad=0.9)
-    ax_lc.set_xlabel("Days (ZTF22aaigqsr)", fontsize=5.5, fontfamily=FONT, labelpad=0.9)
-    ax_lc.set_ylabel("AB mag", fontsize=5.5, fontfamily=FONT, labelpad=0.9)
-    ax_lc.legend(loc="lower right", frameon=False, ncol=3, fontsize=5.3, handletextpad=0.15, columnspacing=0.35, borderpad=0.05)
+    ax_lc.tick_params(axis="both", labelsize=5.0, length=1.5, pad=0.8)
+    ax_lc.set_xlabel("Days (ZTF22aaigqsr)", fontsize=5.1, fontfamily=FONT, labelpad=0.8)
+    ax_lc.set_ylabel("AB mag", fontsize=5.1, fontfamily=FONT, labelpad=0.8)
+    ax_lc.legend(loc="lower right", frameon=False, ncol=3, fontsize=5.0, handletextpad=0.12, columnspacing=0.3, borderpad=0.05)
     ax_lc.spines["top"].set_visible(False)
     ax_lc.spines["right"].set_visible(False)
-    ax_lc.spines["left"].set_linewidth(0.7)
-    ax_lc.spines["bottom"].set_linewidth(0.7)
+    ax_lc.spines["left"].set_linewidth(0.65)
+    ax_lc.spines["bottom"].set_linewidth(0.65)
 
     # Bottom Input: Real Pan-STARRS1 gri Host-Galaxy Sky Cutout + Exact Manifest Context!
-    ax.text(10.25, 10.1, "Host & Survey Context", ha="center", va="center", fontsize=7.5, fontfamily=FONT, fontweight="bold", color=C_TEXT)
+    ax.text(10.25, 10.15, "Host & Survey Context", ha="center", va="center", fontsize=7.5, fontfamily=FONT, fontweight="bold", color=C_TEXT)
     _place_cutout(fig, CUTOUTS_DIR / "ZTF22aaigqsr_host_ps1_gri.png", 4.15, 4.05, 5.6, 5.25, badge="PS1 gri", reticle=True)
     # Right half of Host & Survey Context: exact ZTF22aaigqsr manifest values + missing block indicator on pure white
     _rbox(ax, 10.15, 4.05, 6.25, 5.25, ec="#6B7280", fc=C_BG, lw=0.95, rad=0.35, zorder=4)
@@ -619,17 +617,17 @@ def build_framework_diagram() -> None:
         by = 18.0 - b_i * 0.92
         ax.add_patch(Rectangle((60.2, by), blen, 0.56, facecolor=bcol, edgecolor="none", zorder=5))
 
-    # Bottom half: CPVA Rule Alignment
+    # Bottom half: CPVA Rule Alignment (zero check/cross marks!)
     ax.text(59.8, 11.7, "CPVA Rule\nAlignment", ha="center", va="center", fontsize=8.4, fontfamily=FONT, fontweight="bold", color=C_TEXT)
-    # Minimal-edit counterfactual preference pair: y+ (verified ✓) > y- (violated ✗)
-    _rbox(ax, 54.8, 8.2, 4.4, 1.75, ec=C_TEAL, fc=C_BG, lw=1.2, rad=0.25, zorder=5)
-    ax.text(57.0, 9.08, "y⁺  PRV ✓", ha="center", va="center", fontsize=6.2, fontfamily=FONT, fontweight="bold", color=C_TEAL, zorder=6)
-    _rbox(ax, 54.8, 5.85, 4.4, 1.75, ec=C_VERM, fc=C_BG, lw=1.2, ls="--", rad=0.25, zorder=5)
-    ax.text(57.0, 6.73, "y⁻  PRV ✗", ha="center", va="center", fontsize=6.2, fontfamily=FONT, fontweight="bold", color=C_VERM, zorder=6)
+    # Minimal-edit counterfactual preference pair: y+ (Aligned) vs y- (Perturbed)
+    _rbox(ax, 54.8, 8.2, 4.6, 1.75, ec=C_TEAL, fc=C_BG, lw=1.2, rad=0.25, zorder=5)
+    ax.text(57.1, 9.08, "y⁺  r = 1.0", ha="center", va="center", fontsize=6.0, fontfamily=FONT, fontweight="bold", color=C_TEAL, zorder=6)
+    _rbox(ax, 54.8, 5.85, 4.6, 1.75, ec=C_VERM, fc=C_BG, lw=1.2, ls="--", rad=0.25, zorder=5)
+    ax.text(57.1, 6.73, "y⁻  r = 0.0", ha="center", va="center", fontsize=6.0, fontfamily=FONT, fontweight="bold", color=C_VERM, zorder=6)
     # Margin separation double arrow Δ
-    _arrow(ax, 60.4, 7.2, 60.4, 9.5, color=C_BLUE, lw=1.2, mut=7.5, zorder=5)
-    _arrow(ax, 60.4, 8.4, 60.4, 6.1, color=C_VERM, lw=1.2, mut=7.5, zorder=5)
-    ax.text(63.0, 7.85, "Δ margin\nDPO", ha="center", va="center", fontsize=6.2, fontfamily=FONT, fontweight="bold", color=C_SUB, zorder=5)
+    _arrow(ax, 60.5, 7.2, 60.5, 9.5, color=C_BLUE, lw=1.2, mut=7.5, zorder=5)
+    _arrow(ax, 60.5, 8.4, 60.5, 6.1, color=C_VERM, lw=1.2, mut=7.5, zorder=5)
+    ax.text(63.1, 7.85, "Δ margin\nDPO", ha="center", va="center", fontsize=6.2, fontfamily=FONT, fontweight="bold", color=C_SUB, zorder=5)
 
     # Clean stage transition arrow in white gutter between Panel 2 (x=66.5) and Panel 3 (x=68.3)
     _arrow(ax, 66.65, 13.2, 68.2, 13.2, lw=1.5, mut=10.0)
@@ -666,7 +664,7 @@ def build_framework_diagram() -> None:
     ax.plot([76.6, 82.0], [17.35, 17.35], color=C_VERM, lw=1.2, ls="--", zorder=6)
     ax.text(84.1, 16.5, r"$\max(\hat{q}_y,\hat{q}_g)$", ha="center", va="center", fontsize=6.5, fontfamily=FONT, fontweight="bold", color=C_VERM, zorder=6)
 
-    # Bottom Card: Disguise OOD + PRV (replaces gear + radar with Mahalanobis ellipse + outlier star & check-shield! Comment 9!)
+    # Bottom Card: Disguise OOD & PRV Audit (Mahalanobis ellipse + 4-Axis Polar/Diamond Profile — zero shield, zero checkmarks!)
     _rbox(ax, 75.0, 5.2, 12.4, 7.2, ec=C_BOX, fc=C_BG, lw=1.45, rad=0.75, zorder=4)
     ax.text(81.2, 10.7, "Disguise OOD\n& PRV Audit", ha="center", va="center", fontsize=8.3, fontfamily=FONT, fontweight="bold", color=C_TEXT, zorder=5)
     # Left icon: Mahalanobis iso-contours + out-of-distribution star
@@ -676,25 +674,33 @@ def build_framework_diagram() -> None:
     ax.add_patch(Circle((ex - 0.2, ey + 0.1), radius=0.18, facecolor=C_BLUE, zorder=6))
     ax.add_patch(Circle((ex + 0.25, ey - 0.12), radius=0.18, facecolor=C_BLUE, zorder=6))
     ax.plot([ex + 1.85], [ey + 1.05], marker="*", markersize=7.5, color=C_VERM, zorder=7)
-    # Right icon: crisp 4-axis verification shield with checkmark (no gear, no radar!)
-    sx, sy = 84.1, 7.25
-    shield = Polygon(
-        [
-            (sx, sy + 1.55),
-            (sx + 1.35, sy + 1.05),
-            (sx + 1.15, sy - 0.35),
-            (sx, sy - 1.35),
-            (sx - 1.15, sy - 0.35),
-            (sx - 1.35, sy + 1.05),
-        ],
+    # Right icon: 4-Axis Physical Consistency Polar Diamond (Axes 1..4 of PRV — zero shield, zero checkmark!)
+    px_c, py_c = 84.25, 7.25
+    rad_out = 1.55
+    ax.plot([px_c - rad_out, px_c + rad_out], [py_c, py_c], color="#9CA3AF", lw=0.85, zorder=5)
+    ax.plot([px_c, px_c], [py_c - rad_out, py_c + rad_out], color="#9CA3AF", lw=0.85, zorder=5)
+    outer_diam = Polygon(
+        [(px_c, py_c + rad_out), (px_c + rad_out, py_c), (px_c, py_c - rad_out), (px_c - rad_out, py_c)],
+        closed=True,
+        facecolor=C_BG,
+        edgecolor="#9CA3AF",
+        linewidth=0.9,
+        linestyle="--",
+        zorder=5,
+    )
+    ax.add_patch(outer_diam)
+    inner_pts = [(px_c, py_c + 1.32), (px_c + 1.25, py_c), (px_c, py_c - 1.18), (px_c - 1.35, py_c)]
+    inner_diam = Polygon(
+        inner_pts,
         closed=True,
         facecolor=C_BG,
         edgecolor=C_TEAL,
         linewidth=1.35,
-        zorder=5,
+        zorder=6,
     )
-    ax.add_patch(shield)
-    ax.plot([sx - 0.52, sx - 0.10, sx + 0.62], [sy + 0.02, sy - 0.45, sy + 0.55], color=C_TEAL, lw=1.6, zorder=6)
+    ax.add_patch(inner_diam)
+    for vx, vy in inner_pts:
+        ax.add_patch(Circle((vx, vy), radius=0.17, facecolor=C_TEAL, edgecolor=C_BG, lw=0.4, zorder=7))
 
     # Merge arrows into Verified Triage
     ax.plot([87.5, 88.6], [17.8, 17.8], color=C_BOX, lw=1.4, zorder=4)
@@ -702,21 +708,21 @@ def build_framework_diagram() -> None:
     ax.plot([88.6, 88.6], [8.8, 17.8], color=C_BOX, lw=1.4, zorder=4)
     _arrow(ax, 88.6, 13.3, 89.8, 13.3, lw=1.45, mut=9.5)
 
-    # Right Output Card: Verified Triage (replaces SLATE-Rec 1,2,3 ranking list with Conformal Set + OOD + PRV card! Comment 8!)
+    # Right Output Card: Verified Triage (Conformal Set + OOD + PRV score — zero checkmarks!)
     ax.text(93.4, 20.6, "Verified\nTriage", ha="center", va="center", fontsize=8.8, fontfamily=FONT, fontweight="bold", color=C_TEXT)
     _rbox(ax, 90.0, 7.6, 6.8, 10.8, ec=C_BOX, fc=C_BG, lw=1.45, rad=0.65, zorder=4)
-    # Pill 1: Calibrated 90% Conformal Set {TDE ✓}
+    # Pill 1: Calibrated 90% Conformal Set {TDE}
     _rbox(ax, 90.55, 14.9, 5.7, 2.7, ec=C_TEAL, fc=C_BG, lw=1.2, rad=0.35, zorder=5)
     ax.text(93.4, 16.75, "90% Set", ha="center", va="center", fontsize=5.6, fontfamily=FONT, color=C_SUB, zorder=6)
-    ax.text(93.4, 15.65, "{TDE ✓}", ha="center", va="center", fontsize=6.6, fontfamily=FONT, fontweight="bold", color=C_TEAL, zorder=6)
+    ax.text(93.4, 15.65, "{TDE}", ha="center", va="center", fontsize=6.6, fontfamily=FONT, fontweight="bold", color=C_TEAL, zorder=6)
     # Pill 2: OOD Anomaly Score
     _rbox(ax, 90.55, 11.55, 5.7, 2.6, ec=C_AMBER, fc=C_BG, lw=1.15, rad=0.35, zorder=5)
     ax.text(93.4, 13.3, "Disguise OOD", ha="center", va="center", fontsize=5.3, fontfamily=FONT, color=C_SUB, zorder=6)
     ax.text(93.4, 12.25, "Low (14%)", ha="center", va="center", fontsize=6.1, fontfamily=FONT, fontweight="bold", color=C_AMBER, zorder=6)
-    # Pill 3: Verified Rationale Badge
+    # Pill 3: Verified Rationale Score
     _rbox(ax, 90.55, 8.25, 5.7, 2.6, ec=C_BLUE, fc=C_BG, lw=1.15, rad=0.35, zorder=5)
     ax.text(93.4, 10.0, "Tier-2 PRV", ha="center", va="center", fontsize=5.4, fontfamily=FONT, color=C_SUB, zorder=6)
-    ax.text(93.4, 8.95, "4/4 Pass ✓", ha="center", va="center", fontsize=6.1, fontfamily=FONT, fontweight="bold", color=C_BLUE, zorder=6)
+    ax.text(93.4, 8.95, "4/4 Axes", ha="center", va="center", fontsize=6.1, fontfamily=FONT, fontweight="bold", color=C_BLUE, zorder=6)
 
     # Export TRUE vector PDF + 300-DPI crisp PNG and sync to all 3 paper venue directories
     pdf_out = FIG_DIR / "lustre_framework.pdf"
