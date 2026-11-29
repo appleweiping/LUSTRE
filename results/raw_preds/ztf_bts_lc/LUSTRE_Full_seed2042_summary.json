@@ -1,0 +1,162 @@
+{
+  "classification": {
+    "macro_f1": 0.6782,
+    "balanced_acc": 0.6487,
+    "accuracy": 0.8806,
+    "rare_macro_f1": 0.4023,
+    "macro_auprc": 0.7195,
+    "ece": 0.0169,
+    "brier": 0.1777,
+    "per_class_f1": {
+      "SN Ia": 0.9339,
+      "SN CC": 0.779,
+      "SLSN": 0.4889,
+      "TDE": 0.3158,
+      "AGN": 0.7324,
+      "CV": 0.8193
+    }
+  },
+  "conformal": {
+    "marginal_coverage": 0.9575,
+    "worst_class_coverage": 0.8684,
+    "worst_stratum_coverage": 0.9575,
+    "mean_set_size": 2.6368,
+    "singleton_rate": 0.1492,
+    "per_class_coverage": {
+      "SN Ia": 0.9683,
+      "SN CC": 0.9297,
+      "SLSN": 1.0,
+      "TDE": 1.0,
+      "AGN": 0.8684,
+      "CV": 0.9778
+    },
+    "per_stratum_coverage": {
+      "0": 0.9575
+    }
+  },
+  "ood": {
+    "all_ood": {
+      "n_id": 1575,
+      "n_ood": 53,
+      "auroc": 0.7134,
+      "auroc_ci95": [
+        0.6532,
+        0.7693
+      ],
+      "auprc": 0.0619,
+      "tpr_at_1pct_far": 0.0,
+      "tpr_at_5pct_far": 0.0943,
+      "tpr_at_10pct_far": 0.2264,
+      "active_discovery": {
+        "B25": {
+          "found": 0,
+          "recall": 0.0,
+          "purity": 0.0
+        },
+        "B50": {
+          "found": 3,
+          "recall": 0.0566,
+          "purity": 0.06
+        },
+        "B100": {
+          "found": 5,
+          "recall": 0.0943,
+          "purity": 0.05
+        },
+        "B150": {
+          "found": 11,
+          "recall": 0.2075,
+          "purity": 0.0733
+        },
+        "B250": {
+          "found": 18,
+          "recall": 0.3396,
+          "purity": 0.072
+        }
+      }
+    },
+    "tier_ambiguous": {
+      "n_id": 1575,
+      "n_ood": 37,
+      "auroc": 0.7103,
+      "auroc_ci95": [
+        0.6333,
+        0.7827
+      ],
+      "auprc": 0.0468,
+      "tpr_at_1pct_far": 0.0,
+      "tpr_at_5pct_far": 0.1351,
+      "tpr_at_10pct_far": 0.2162,
+      "active_discovery": {
+        "B25": {
+          "found": 0,
+          "recall": 0.0,
+          "purity": 0.0
+        },
+        "B50": {
+          "found": 3,
+          "recall": 0.0811,
+          "purity": 0.06
+        },
+        "B100": {
+          "found": 5,
+          "recall": 0.1351,
+          "purity": 0.05
+        },
+        "B150": {
+          "found": 8,
+          "recall": 0.2162,
+          "purity": 0.0533
+        },
+        "B250": {
+          "found": 12,
+          "recall": 0.3243,
+          "purity": 0.048
+        }
+      }
+    },
+    "tier_novel": {
+      "n_id": 1575,
+      "n_ood": 16,
+      "auroc": 0.7207,
+      "auroc_ci95": [
+        0.6367,
+        0.8006
+      ],
+      "auprc": 0.0199,
+      "tpr_at_1pct_far": 0.0,
+      "tpr_at_5pct_far": 0.0,
+      "tpr_at_10pct_far": 0.25,
+      "active_discovery": {
+        "B25": {
+          "found": 0,
+          "recall": 0.0,
+          "purity": 0.0
+        },
+        "B50": {
+          "found": 0,
+          "recall": 0.0,
+          "purity": 0.0
+        },
+        "B100": {
+          "found": 1,
+          "recall": 0.0625,
+          "purity": 0.01
+        },
+        "B150": {
+          "found": 4,
+          "recall": 0.25,
+          "purity": 0.0267
+        },
+        "B250": {
+          "found": 7,
+          "recall": 0.4375,
+          "purity": 0.028
+        }
+      }
+    }
+  },
+  "tier1_ms_per_alert": 4.3288,
+  "peak_vram_mb": 2273.0,
+  "n_trainable_params": 12578857
+}

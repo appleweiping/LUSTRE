@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering
+\caption{Multi-survey classification, stratum-conditional conformal coverage (WSCC at $1-\alpha=0.90$), out-of-taxonomy detection (OOD AUROC), and Mode-(i) unanchored physical rule pass rate (PVPR-Strict) across four frozen benchmarks (3-seed mean$\pm$std; $^{\dagger}$baseline PVPR evaluated on $s=42$; complete 27/26/23/23-method tables with worst-class coverage WCC and Holm-Bonferroni $p$-values in Appendix~C). Single-seed ($s=42^*$) scaling from Suite~S7 is shown at bottom.}
+\label{tab:main_benchmarks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{4}{c}{\textbf{ZTF-BTS} ($N=10{,}550$)} & \multicolumn{2}{c}{\textbf{ZTF-BTS-LC}} & \multicolumn{2}{c}{\textbf{PLAsTiCC-DDF}} & \multicolumn{2}{c}{\textbf{PLAsTiCC-WFD}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Method & Macro-F1$\uparrow$ & WSCC$\uparrow$ & OOD$\uparrow$ & PVPR$\uparrow$ & Macro-F1$\uparrow$ & WSCC$\uparrow$ & Macro-F1$\uparrow$ & wLogLoss$\downarrow$ & Macro-F1$\uparrow$ & wLogLoss$\downarrow$ \\
+\midrule
+ALeRCE-BRF & 0.6676$\pm$0.0064 & 0.8800 & 0.5874 & --- & 0.6008$\pm$0.0035 & 0.9060 & 0.5579$\pm$0.0236 & 0.9894$\pm$0.0215 & 0.4636$\pm$0.0155 & 1.2924$\pm$0.0088 \\
+Superphot+ & 0.6726$\pm$0.0040 & 0.8672 & 0.6089 & --- & 0.6522$\pm$0.0019 & 0.9020 & 0.6956$\pm$0.0027 & 1.4154$\pm$0.0848 & 0.5050$\pm$0.0026 & 1.6335$\pm$0.0402 \\
+FLARE & 0.8204$\pm$0.0083 & 0.8955 & 0.8039 & --- & 0.6574$\pm$0.0142 & 0.9164 & 0.6446$\pm$0.0281 & 1.4427$\pm$0.0442 & 0.4846$\pm$0.0035 & 1.7699$\pm$0.0286 \\
+ATAT + LA (K5) & 0.8347$\pm$0.0218 & 0.9032 & 0.7065 & --- & 0.6390$\pm$0.0172 & 0.9124 & 0.6091$\pm$0.0161 & 1.5378$\pm$0.3809 & 0.4628$\pm$0.0223 & 1.6982$\pm$0.1929 \\
+AppleCiDEr-PT & 0.7295$\pm$0.1266 & 0.8990 & 0.6207 & --- & 0.5019$\pm$0.2594 & 0.9020 & 0.6833$\pm$0.0309 & 0.9515$\pm$0.1557 & 0.5956$\pm$0.0084 & 1.0857$\pm$0.0834 \\
+ORACLE-GRU + LA (K5) & 0.8352$\pm$0.0256 & 0.8906 & 0.7802 & --- & 0.6840$\pm$0.0035 & 0.9078 & 0.8199$\pm$0.0199 & 0.4505$\pm$0.0552 & 0.4851$\pm$0.0166 & 0.9923$\pm$0.0666 \\
+Chronos-Bolt + LA (K5) & 0.7927$\pm$0.0087 & 0.8895 & 0.6477 & --- & 0.6932$\pm$0.0121 & 0.9103 & 0.6227$\pm$0.0117 & 0.7971$\pm$0.1234 & 0.5321$\pm$0.0097 & 1.4735$\pm$0.0736 \\
+PatchTST + LA (K5) & 0.7500$\pm$0.0345 & 0.8706 & 0.7008 & --- & 0.6291$\pm$0.0213 & 0.9039 & 0.6887$\pm$0.0306 & 1.0462$\pm$0.2307 & 0.3583$\pm$0.0230 & 2.7509$\pm$0.3959 \\
+Time-LLM (1.5B) & 0.5418$\pm$0.0314 & 0.8689 & 0.6150 & --- & 0.4355$\pm$0.0347 & 0.8910 & 0.3272$\pm$0.0264 & 2.4722$\pm$0.4740 & 0.1075$\pm$0.0147 & 2.4517$\pm$0.1307 \\
+Text-QLoRA SFT (1.5B) & 0.5388$\pm$0.0257 & 0.8775 & 0.5749 & 0.0000$^{\dagger}$ & 0.4571$\pm$0.0078 & 0.8952 & --- & --- & --- & --- \\
+Text-QLoRA DPO (1.5B) & 0.5450$\pm$0.0421 & 0.8877 & 0.6681 & 0.0000$^{\dagger}$ & 0.3754$\pm$0.1533 & 0.8952 & --- & --- & --- & --- \\
+FLARE $\to$ OpenLLM (K4) & 0.8200$\pm$0.0000 & 0.9289 & 0.6405 & 0.0032$^{\dagger}$ & 0.6678$\pm$0.0048 & 0.9509 & --- & --- & --- & --- \\
+\midrule
+PIPT + Standalone TF (K2) & 0.7121$\pm$0.0052 & 0.9177 & 0.8271 & --- & 0.5779$\pm$0.0278 & 0.9424 & 0.5221$\pm$0.0670 & 1.3747$\pm$0.2765 & 0.5075$\pm$0.0146 & 1.6966$\pm$0.2981 \\
+LUSTRE Frozen-LLM (K3a) & 0.7954$\pm$0.0165 & 0.9267 & 0.8232 & --- & 0.6642$\pm$0.0063 & 0.9522 & 0.6529$\pm$0.0209 & 1.9459$\pm$0.5497 & 0.5376$\pm$0.0177 & 1.1338$\pm$0.0371 \\
+LUSTRE Random-LLM (K3b) & 0.8136$\pm$0.0087 & 0.9246 & 0.8107 & --- & 0.6604$\pm$0.0087 & 0.9530 & 0.6790$\pm$0.0520 & 1.2101$\pm$0.1547 & 0.5340$\pm$0.0180 & 1.1754$\pm$0.0422 \\
+\textbf{LUSTRE (1.5B, Ours)} & 0.8180$\pm$0.0212 & 0.9267 & 0.8486 & 0.9532 & 0.6797$\pm$0.0013 & 0.9551 & 0.7641$\pm$0.0232 & 0.7439$\pm$0.1756 & 0.5395$\pm$0.0036 & 1.1909$\pm$0.0396 \\
+\midrule
+LUSTRE (Qwen3-4B, $s=42^*$) & 0.8427 & 0.9049 & 0.8340 & 0.9448 & --- & --- & --- & --- & --- & --- \\
+LUSTRE (Qwen2.5-7B, $s=42^*$) & 0.8496 & 0.9229 & 0.8556 & 0.9479 & --- & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

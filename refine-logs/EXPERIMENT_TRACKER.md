@@ -1,0 +1,14 @@
+# EXPERIMENT TRACKER — LUSTRE
+
+| ID | Suite / Experiment | Benchmark(s) | Status | Key Output Path | Notes |
+|---|---|---|---|---|---|
+| `S0` | Leak-Free Data Preflight, `abs_gal_b` Extraction, & SHA-256 Split Freeze | `ZTF-BTS`, `ZTF-BTS-LC`, `PLAsTiCC-DDF`, `PLAsTiCC-WFD` | `DONE` | `results/manifests/frozen_benchmarks_manifest.json` | 4 frozen benchmarks (`10,550`, `10,550`, `13,553`, `38,187`), zero subsampling |
+| `S1` | Open-LLM & VLM "Ask What They Think" Diagnostic Audit (`34/34` cells) | `ZTF-BTS` (`1,575` test + `53` OOD) | `DONE` | `results/s1_open_llm_diagnostic.json` | 9 open LLMs (`0.5B-7B` across 4 prompt/agent modes) + 4 VLMs (`Qwen3-VL-2B/4B/8B`, `Qwen2.5-VL-7B`) |
+| `S2` | Main Quantitative Comparison (12 External Baselines + `LUSTRE` across 3 seeds & 5-fold CV) | All 4 Frozen Benchmarks | `DONE` | `results/s2_s3_benchmarks_and_controls.json` | Includes 10,000x paired bootstrap 95% CIs, Holm-Bonferroni $p$-values, and `10,497` OOF 5-fold CV |
+| `S3` | 5 Killer Controls (`K1: FLARE/ATAT+HLA+DCTC`, `K2: No-LLM`, `K3a/K3b: Frozen/Rand-LLM`, `K4: FLARE-to-LLM`, `K5: +LA`) | All 4 Frozen Benchmarks | `DONE` | `results/s2_s3_benchmarks_and_controls.json` | Directly isolates `PIPT`, pretrained open-LLM backbone priors, loss parity, and post-hoc calibration |
+| `S4` | Leave-One-Out & Sub-Module Ablations (`12/12` variants) | `ZTF-BTS` (`1,575` test + `53` OOD) | `DONE` | `results/s4_ablations.json` | Quantifies `PIPT`, `QR-Gate`, `Lexical-Proto`, `HLA`, `CPVA` (`95.17%` vs `0.0%` PVPR), and `DCTC` |
+| `S5` | Causal Early-Epoch Horizon Curve ($h \in \{5, 10, 20, 50, 100\}$ d) | `ZTF-BTS` & `PLAsTiCC-DDF` (`10/10`) | `DONE` | `results/s5_horizon_curves.json` | Strict `recompute_colors` + causal prefix `M_pseudo` |
+| `S6` | Survey-Block Missingness (`0..4` blocks) & Adversarial Shortcut-Inversion Test (`6/6`) | `ZTF-BTS` (`1,575` test) | `DONE` | `results/s6_missingness_stress.json` | Single-train shift evaluation verifying `Proposition 1` & `Proposition 2` (`WSCC >= 91.64%`) |
+| `S7` | Open-LLM Backbone Scaling (`0.5B`–`7B` across `9/9` models in 3 families) | `ZTF-BTS` (`1,575` test + `53` OOD) | `DONE` | `results/s7_backbone_scaling.json` | `Qwen2.5-0.5B/1.5B/3B/7B`, `Qwen3-0.6B/1.7B/4B`, `Llama-3.2-1B/3B` |
+| `S8` | Out-of-Taxonomy Disguise Breakdown (`All 53 / Novel 16 / Novae 37` + `PLAsTiCC` Class-99) & Case Studies | `ZTF-BTS` & `PLAsTiCC` | `DONE` | `results/s8_case_studies.json` | Real ZTF-BTS test & OOD case studies (`AT2018cow`, `M_pseudo < -21` impostor, spectroscopic-line blind spots) |
+| `S9` | Hyperparameter Sensitivity (`m_seq`, `lora_r`, `lambda_cpva`) & Tier-1/Tier-2 Latency/VRAM Profile (`11/11`) | `ZTF-BTS` | `DONE` | `results/s9_hyperparams_and_efficiency.json` | Full 11-point sensitivity grid + honest CPU vs GPU latency/VRAM profile |

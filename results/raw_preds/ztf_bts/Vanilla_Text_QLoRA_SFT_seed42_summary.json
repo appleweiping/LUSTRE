@@ -1,0 +1,176 @@
+{
+  "classification": {
+    "macro_f1": 0.5206,
+    "balanced_acc": 0.5142,
+    "accuracy": 0.8121,
+    "rare_macro_f1": 0.0,
+    "macro_auprc": 0.6437,
+    "ece": 0.0386,
+    "brier": 0.2771,
+    "per_class_f1": {
+      "SN Ia": 0.8804,
+      "SN CC": 0.6495,
+      "SLSN": 0.0,
+      "TDE": 0.0,
+      "AGN": 0.8182,
+      "CV": 0.7755
+    }
+  },
+  "conformal": {
+    "marginal_coverage": 0.906,
+    "worst_class_coverage": 0.0,
+    "worst_stratum_coverage": 0.8638,
+    "mean_set_size": 1.2578,
+    "singleton_rate": 0.7441,
+    "per_class_coverage": {
+      "SN Ia": 0.9721,
+      "SN CC": 0.8151,
+      "SLSN": 0.125,
+      "TDE": 0.0,
+      "AGN": 0.7368,
+      "CV": 0.8667
+    },
+    "per_stratum_coverage": {
+      "1": 0.9199,
+      "2": 0.8638
+    }
+  },
+  "ood": {
+    "all_ood": {
+      "n_id": 1575,
+      "n_ood": 53,
+      "auroc": 0.626,
+      "auroc_ci95": [
+        0.5297,
+        0.7171
+      ],
+      "auprc": 0.0688,
+      "tpr_at_1pct_far": 0.0,
+      "tpr_at_5pct_far": 0.1321,
+      "tpr_at_10pct_far": 0.3019,
+      "active_discovery": {
+        "B25": {
+          "found": 1,
+          "recall": 0.0189,
+          "purity": 0.04
+        },
+        "B50": {
+          "found": 5,
+          "recall": 0.0943,
+          "purity": 0.1
+        },
+        "B100": {
+          "found": 7,
+          "recall": 0.1321,
+          "purity": 0.07
+        },
+        "B150": {
+          "found": 16,
+          "recall": 0.3019,
+          "purity": 0.1067
+        },
+        "B250": {
+          "found": 25,
+          "recall": 0.4717,
+          "purity": 0.1
+        }
+      }
+    },
+    "tier_ambiguous": {
+      "n_id": 1575,
+      "n_ood": 37,
+      "auroc": 0.6301,
+      "auroc_ci95": [
+        0.5007,
+        0.7529
+      ],
+      "auprc": 0.0558,
+      "tpr_at_1pct_far": 0.0,
+      "tpr_at_5pct_far": 0.1351,
+      "tpr_at_10pct_far": 0.3514,
+      "active_discovery": {
+        "B25": {
+          "found": 0,
+          "recall": 0.0,
+          "purity": 0.0
+        },
+        "B50": {
+          "found": 3,
+          "recall": 0.0811,
+          "purity": 0.06
+        },
+        "B100": {
+          "found": 5,
+          "recall": 0.1351,
+          "purity": 0.05
+        },
+        "B150": {
+          "found": 13,
+          "recall": 0.3514,
+          "purity": 0.0867
+        },
+        "B250": {
+          "found": 20,
+          "recall": 0.5405,
+          "purity": 0.08
+        }
+      }
+    },
+    "tier_novel": {
+      "n_id": 1575,
+      "n_ood": 16,
+      "auroc": 0.6166,
+      "auroc_ci95": [
+        0.4754,
+        0.7478
+      ],
+      "auprc": 0.0202,
+      "tpr_at_1pct_far": 0.0,
+      "tpr_at_5pct_far": 0.125,
+      "tpr_at_10pct_far": 0.1875,
+      "active_discovery": {
+        "B25": {
+          "found": 1,
+          "recall": 0.0625,
+          "purity": 0.04
+        },
+        "B50": {
+          "found": 2,
+          "recall": 0.125,
+          "purity": 0.04
+        },
+        "B100": {
+          "found": 3,
+          "recall": 0.1875,
+          "purity": 0.03
+        },
+        "B150": {
+          "found": 3,
+          "recall": 0.1875,
+          "purity": 0.02
+        },
+        "B250": {
+          "found": 5,
+          "recall": 0.3125,
+          "purity": 0.02
+        }
+      }
+    }
+  },
+  "physics_validation": {
+    "pvpr_strict": 0.0,
+    "pvpr_at_correct": 0.0,
+    "axis_measurement_fidelity": 0.4994,
+    "axis_morphological_consistency": 0.4937,
+    "axis_pitfall_immunity": 0.9996,
+    "axis_missingness_invariance": 0.8515,
+    "violation_breakdown": {
+      "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1575,
+      "MC_NO_MORPHOLOGICAL_EVIDENCE": 1575,
+      "MI_HIGH_MASK_SENSITIVITY": 250,
+      "MC_STOCHASTIC_AS_SINGLE_PEAK": 25,
+      "PI_MPSEUDO_IMPOSTOR_TRAP": 1,
+      "MF_IDENTITY_OR_MJD_LEAK": 2
+    }
+  }
+}

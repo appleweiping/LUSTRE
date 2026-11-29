@@ -1,0 +1,180 @@
+{
+  "classification": {
+    "macro_f1": 0.8246,
+    "balanced_acc": 0.8594,
+    "accuracy": 0.8978,
+    "rare_macro_f1": 0.6864,
+    "macro_auprc": 0.8825,
+    "ece": 0.0149,
+    "brier": 0.1499,
+    "per_class_f1": {
+      "SN Ia": 0.9368,
+      "SN CC": 0.8145,
+      "SLSN": 0.5902,
+      "TDE": 0.7826,
+      "AGN": 0.9041,
+      "CV": 0.9195
+    }
+  },
+  "conformal": {
+    "marginal_coverage": 0.9244,
+    "worst_class_coverage": 0.9062,
+    "worst_stratum_coverage": 0.9152,
+    "mean_set_size": 1.3727,
+    "singleton_rate": 0.6679,
+    "per_class_coverage": {
+      "SN Ia": 0.9264,
+      "SN CC": 0.9062,
+      "SLSN": 0.9583,
+      "TDE": 1.0,
+      "AGN": 0.9737,
+      "CV": 0.9556
+    },
+    "per_stratum_coverage": {
+      "1": 0.9275,
+      "2": 0.9152
+    }
+  },
+  "ood": {
+    "all_ood": {
+      "n_id": 1575,
+      "n_ood": 53,
+      "auroc": 0.8495,
+      "auroc_ci95": [
+        0.8011,
+        0.8942
+      ],
+      "auprc": 0.1698,
+      "tpr_at_1pct_far": 0.0377,
+      "tpr_at_5pct_far": 0.4528,
+      "tpr_at_10pct_far": 0.5283,
+      "active_discovery": {
+        "B25": {
+          "found": 4,
+          "recall": 0.0755,
+          "purity": 0.16
+        },
+        "B50": {
+          "found": 15,
+          "recall": 0.283,
+          "purity": 0.3
+        },
+        "B100": {
+          "found": 24,
+          "recall": 0.4528,
+          "purity": 0.24
+        },
+        "B150": {
+          "found": 27,
+          "recall": 0.5094,
+          "purity": 0.18
+        },
+        "B250": {
+          "found": 34,
+          "recall": 0.6415,
+          "purity": 0.136
+        }
+      }
+    },
+    "tier_ambiguous": {
+      "n_id": 1575,
+      "n_ood": 37,
+      "auroc": 0.9063,
+      "auroc_ci95": [
+        0.8499,
+        0.949
+      ],
+      "auprc": 0.19,
+      "tpr_at_1pct_far": 0.0541,
+      "tpr_at_5pct_far": 0.6216,
+      "tpr_at_10pct_far": 0.7297,
+      "active_discovery": {
+        "B25": {
+          "found": 4,
+          "recall": 0.1081,
+          "purity": 0.16
+        },
+        "B50": {
+          "found": 14,
+          "recall": 0.3784,
+          "purity": 0.28
+        },
+        "B100": {
+          "found": 23,
+          "recall": 0.6216,
+          "purity": 0.23
+        },
+        "B150": {
+          "found": 26,
+          "recall": 0.7027,
+          "purity": 0.1733
+        },
+        "B250": {
+          "found": 31,
+          "recall": 0.8378,
+          "purity": 0.124
+        }
+      }
+    },
+    "tier_novel": {
+      "n_id": 1575,
+      "n_ood": 16,
+      "auroc": 0.718,
+      "auroc_ci95": [
+        0.6539,
+        0.7834
+      ],
+      "auprc": 0.0193,
+      "tpr_at_1pct_far": 0.0,
+      "tpr_at_5pct_far": 0.0625,
+      "tpr_at_10pct_far": 0.0625,
+      "active_discovery": {
+        "B25": {
+          "found": 1,
+          "recall": 0.0625,
+          "purity": 0.04
+        },
+        "B50": {
+          "found": 1,
+          "recall": 0.0625,
+          "purity": 0.02
+        },
+        "B100": {
+          "found": 1,
+          "recall": 0.0625,
+          "purity": 0.01
+        },
+        "B150": {
+          "found": 1,
+          "recall": 0.0625,
+          "purity": 0.0067
+        },
+        "B250": {
+          "found": 3,
+          "recall": 0.1875,
+          "purity": 0.012
+        }
+      }
+    }
+  },
+  "physics_validation": {
+    "pvpr_strict": 0.9473,
+    "pvpr_at_correct": 0.854,
+    "axis_measurement_fidelity": 0.9613,
+    "axis_morphological_consistency": 0.9918,
+    "axis_pitfall_immunity": 0.9926,
+    "axis_missingness_invariance": 0.9418,
+    "violation_breakdown": {
+      "MF_SPAN_MISMATCH": 174,
+      "MI_HIGH_MASK_SENSITIVITY": 69,
+      "PI_MPSEUDO_IMPOSTOR_TRAP": 17,
+      "MC_STOCHASTIC_AS_SINGLE_PEAK": 31,
+      "PI_GALACTIC_PLANE_CV_CONFUSION": 1,
+      "MC_NO_MORPHOLOGICAL_EVIDENCE": 1
+    }
+  },
+  "tier1_ms_per_alert": 6.5214,
+  "tier2_ms_per_report": 114.75,
+  "peak_vram_mb": 2567.2,
+  "n_trainable_params": 12578857
+}

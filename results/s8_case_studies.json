@@ -1,0 +1,637 @@
+{
+  "tier2_prefix_anchored_eval_metrics": {
+    "pvpr_strict": 0.9949,
+    "pvpr_at_correct": 0.8838,
+    "tier2_ms_per_report": 112.34
+  },
+  "canonical_test_cases": [
+    {
+      "case_id": "SLSN_success",
+      "obj_id": "ZTF20acphdcg",
+      "split": "test",
+      "true_class": "SLSN",
+      "lustre_pred": "SLSN",
+      "lustre_conformal_set_90": [
+        "SLSN"
+      ],
+      "lustre_probs": {
+        "SN Ia": 0.0047,
+        "SN CC": 0.2754,
+        "SLSN": 0.7192,
+        "TDE": 0.0005,
+        "AGN": 0.0001,
+        "CV": 0.0001
+      },
+      "flare_pred": "SLSN",
+      "flare_probs": {
+        "SN Ia": 0.0161,
+        "SN CC": 0.0225,
+        "SLSN": 0.9538,
+        "TDE": 0.0034,
+        "AGN": 0.0017,
+        "CV": 0.0025
+      },
+      "vanilla_qlora_pred": "SN CC",
+      "zero_shot_qwen_rationale": "The data provided includes various galaxy detections across different redshifts (z), colors (g-r), and time scales (d). Here's a summary of the observations:\n\n- **Redshift (z):** The highest z value is 99.9, indicating very distant galaxies.\n- **Color (g-r):** The color",
+      "zero_shot_validator_audit": {
+        "predicted_class": null,
+        "measurement_fidelity": 0.55,
+        "morphological_consistency": 1.0,
+        "pitfall_immunity": 1.0,
+        "missingness_invariance": 1.0,
+        "overall_score": 0.8875,
+        "passed": false,
+        "violations": [
+          "MF_UNPARSABLE_CLASS: No valid taxonomy class commitment extracted."
+        ]
+      },
+      "lustre_decoded_rationale": "Observations record 116 detections in [g,r] spanning 99.9 days (median SNR=22.8, g-r=-0.19 mag, rise=69.8d, decline=0.007 mag/d). These timescale and color measurements support extended core-collapse supernova light-curve evolution and post-peak envelope recombination.\nFinal Class host:host hosts=None host_offset=4.62 arcsec abs_b=16.4 deg] aligns with massive-star core-collapse photometric timescale and color trend.\nDespite",
+      "decoding_mode": "tier2_prefix_anchored_max96",
+      "validator_audit": {
+        "predicted_class": "SN CC",
+        "measurement_fidelity": 1.0,
+        "morphological_consistency": 1.0,
+        "pitfall_immunity": 1.0,
+        "missingness_invariance": 1.0,
+        "overall_score": 1.0,
+        "passed": true,
+        "violations": []
+      },
+      "lc_summary": {
+        "span_days": 99.8858,
+        "n_det": 116.0,
+        "bands_present": [
+          "g",
+          "r"
+        ],
+        "median_snr": 22.7953,
+        "m_peak_ab": 17.0398,
+        "g_minus_r": -0.1861,
+        "rise_days": 69.8178,
+        "fade_rate_mag_day": 0.0069,
+        "beyond_1std": 0.2069,
+        "n_peaks": 1.0,
+        "amplitude_mag": 1.497
+      },
+      "validator_context": {
+        "host_sep": 4.6174,
+        "host_r": 21.8023,
+        "host_i": 21.3494,
+        "host_gr": null,
+        "host_ri": 0.4529,
+        "host_iz": null,
+        "host_ext": 0.0529,
+        "n_ext_30": 2.0,
+        "near_sep": 4.6174,
+        "near_ext": 0.0529,
+        "abs_gal_b": 16.4,
+        "mw_av": 0.17,
+        "M_pseudo": -27.039,
+        "z_phot": 0.992,
+        "z_phot_std": 0.6469,
+        "gaia_sep": null,
+        "parallax": null,
+        "parallax_over_error": null,
+        "pm": null,
+        "pm_over_error": null,
+        "gaia_g": null,
+        "ruwe": null,
+        "wise_sep": null,
+        "w1": null,
+        "w1w2": null,
+        "w2w3": null,
+        "pos_sep": null,
+        "pos_g": null,
+        "pos_r": null,
+        "pos_i": null,
+        "pos_gr": null,
+        "pos_ri": null,
+        "pos_star": null,
+        "pos_ndet": null,
+        "z_phot_err": 0.6469,
+        "host_sep_arcsec": 4.6174,
+        "w1_minus_w2": null,
+        "gal_b_deg": 16.4,
+        "sgscore1": null
+      }
+    },
+    {
+      "case_id": "TDE_nuclear_success",
+      "obj_id": "ZTF22aaigqsr",
+      "split": "test",
+      "true_class": "TDE",
+      "lustre_pred": "TDE",
+      "lustre_conformal_set_90": [
+        "SLSN",
+        "TDE",
+        "AGN",
+        "CV"
+      ],
+      "lustre_probs": {
+        "SN Ia": 0.2811,
+        "SN CC": 0.2867,
+        "SLSN": 0.013,
+        "TDE": 0.3918,
+        "AGN": 0.0218,
+        "CV": 0.0056
+      },
+      "flare_pred": "SN Ia",
+      "flare_probs": {
+        "SN Ia": 0.3508,
+        "SN CC": 0.2682,
+        "SLSN": 0.0021,
+        "TDE": 0.2992,
+        "AGN": 0.0735,
+        "CV": 0.0062
+      },
+      "vanilla_qlora_pred": "SN Ia",
+      "zero_shot_qwen_rationale": "The data provided includes various galaxy detections across different redshifts (z), colors (g, r, i), and time scales (d). Here's a summary of the observations:\n\n- **Redshift (z):** The highest z value is 59.0, indicating these galaxies are among the most distant in our observable universe",
+      "zero_shot_validator_audit": {
+        "predicted_class": null,
+        "measurement_fidelity": 0.55,
+        "morphological_consistency": 1.0,
+        "pitfall_immunity": 1.0,
+        "missingness_invariance": 1.0,
+        "overall_score": 0.8875,
+        "passed": false,
+        "violations": [
+          "MF_UNPARSABLE_CLASS: No valid taxonomy class commitment extracted."
+        ]
+      },
+      "lustre_decoded_rationale": "Observations record 30 detections in [g,r,i] spanning 59.0 days (median SNR=19.3, g-r=-0.12 mag, rise=8.0d, decline=0.011 mag/d). These timescale and color measurements support the extended core-collapse supernova profile with single-peak rise/decline and moderate color evolution.\nFinal Class: TDE",
+      "decoding_mode": "tier2_prefix_anchored_max96",
+      "validator_audit": {
+        "predicted_class": "TDE",
+        "measurement_fidelity": 1.0,
+        "morphological_consistency": 1.0,
+        "pitfall_immunity": 1.0,
+        "missingness_invariance": 1.0,
+        "overall_score": 1.0,
+        "passed": true,
+        "violations": []
+      },
+      "lc_summary": {
+        "span_days": 58.9639,
+        "n_det": 30.0,
+        "bands_present": [
+          "g",
+          "r",
+          "i"
+        ],
+        "median_snr": 19.266,
+        "m_peak_ab": 17.0146,
+        "g_minus_r": -0.1218,
+        "rise_days": 7.9839,
+        "fade_rate_mag_day": 0.0106,
+        "beyond_1std": 0.3333,
+        "n_peaks": 1.0,
+        "amplitude_mag": 0.9292
+      },
+      "validator_context": {
+        "host_sep": 0.9386,
+        "host_r": 15.3332,
+        "host_i": 14.8655,
+        "host_gr": 0.7893,
+        "host_ri": 0.4677,
+        "host_iz": 0.2046,
+        "host_ext": 1.3738,
+        "n_ext_30": 6.0,
+        "near_sep": 0.9386,
+        "near_ext": 1.3738,
+        "abs_gal_b": 33.5,
+        "mw_av": 0.14,
+        "M_pseudo": -19.5385,
+        "z_phot": 0.0461,
+        "z_phot_std": 0.0044,
+        "gaia_sep": 0.9508,
+        "parallax": -0.0159,
+        "parallax_over_error": -0.0319,
+        "pm": 0.1232,
+        "pm_over_error": 0.1701,
+        "gaia_g": 18.8605,
+        "ruwe": 1.9109,
+        "wise_sep": 0.9226,
+        "w1": 12.263,
+        "w1w2": -0.005,
+        "w2w3": 0.813,
+        "pos_sep": 0.9386,
+        "pos_g": 17.5534,
+        "pos_r": 16.8377,
+        "pos_i": 16.2393,
+        "pos_gr": 0.7157,
+        "pos_ri": 0.5984,
+        "pos_star": 0.0,
+        "pos_ndet": 81.0,
+        "z_phot_err": 0.0044,
+        "host_sep_arcsec": 0.9386,
+        "w1_minus_w2": -0.005,
+        "gal_b_deg": 33.5,
+        "sgscore1": 0.0
+      }
+    },
+    {
+      "case_id": "SN_Ia_Mpseudo_impostor",
+      "obj_id": "ZTF21acjbedo",
+      "split": "test",
+      "true_class": "SN Ia",
+      "lustre_pred": "SN Ia",
+      "lustre_conformal_set_90": [
+        "SN Ia",
+        "SLSN"
+      ],
+      "lustre_probs": {
+        "SN Ia": 0.9241,
+        "SN CC": 0.0315,
+        "SLSN": 0.04,
+        "TDE": 0.003,
+        "AGN": 0.0009,
+        "CV": 0.0005
+      },
+      "flare_pred": "SN Ia",
+      "flare_probs": {
+        "SN Ia": 0.9342,
+        "SN CC": 0.0288,
+        "SLSN": 0.03,
+        "TDE": 0.0005,
+        "AGN": 0.0006,
+        "CV": 0.0058
+      },
+      "vanilla_qlora_pred": "SN Ia",
+      "zero_shot_qwen_rationale": "The photometric data provided suggests a complex system where the object is undergoing significant changes in its brightness over time. The observations cover a wide range of magnitudes from g to r bands, indicating that the object's light curve spans across different spectral types.\n\n### Photometric Data Summary:\n- **Magnitude Bands**: g, r, g, g",
+      "zero_shot_validator_audit": {
+        "predicted_class": null,
+        "measurement_fidelity": 0.05,
+        "morphological_consistency": 0.5,
+        "pitfall_immunity": 1.0,
+        "missingness_invariance": 1.0,
+        "overall_score": 0.6375,
+        "passed": false,
+        "violations": [
+          "MF_UNPARSABLE_CLASS: No valid taxonomy class commitment extracted.",
+          "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE: Boilerplate text lacks quantitative measurement grounding.",
+          "MC_NO_MORPHOLOGICAL_EVIDENCE: Missing timescale, color, or light-curve shape assessment."
+        ]
+      },
+      "lustre_decoded_rationale": "Observations record 21 detections in [g,r] spanning 32.9 days (median SNR=13.8, g-r=-0.10 mag, rise=9.0d, decline=0.055 mag/d). These timescale and color measurements support single-peaked thermonuclear ejecta cooling trajectory consistent with SN Ia.\nFinal Class: SN Ia",
+      "decoding_mode": "tier2_prefix_anchored_max96",
+      "validator_audit": {
+        "predicted_class": "SN Ia",
+        "measurement_fidelity": 1.0,
+        "morphological_consistency": 1.0,
+        "pitfall_immunity": 1.0,
+        "missingness_invariance": 1.0,
+        "overall_score": 1.0,
+        "passed": true,
+        "violations": []
+      },
+      "lc_summary": {
+        "span_days": 32.9185,
+        "n_det": 21.0,
+        "bands_present": [
+          "g",
+          "r"
+        ],
+        "median_snr": 13.8177,
+        "m_peak_ab": 18.0633,
+        "g_minus_r": -0.1031,
+        "rise_days": 8.9946,
+        "fade_rate_mag_day": 0.0546,
+        "beyond_1std": 0.3,
+        "n_peaks": 1.0,
+        "amplitude_mag": 1.0739
+      },
+      "validator_context": {
+        "host_sep": null,
+        "host_r": null,
+        "host_i": null,
+        "host_gr": null,
+        "host_ri": null,
+        "host_iz": null,
+        "host_ext": null,
+        "n_ext_30": 0.0,
+        "near_sep": 0.278,
+        "near_ext": -0.0028,
+        "abs_gal_b": 34.9,
+        "mw_av": 0.21,
+        "M_pseudo": -24.8411,
+        "z_phot": 0.6388,
+        "z_phot_std": 0.3258,
+        "gaia_sep": null,
+        "parallax": null,
+        "parallax_over_error": null,
+        "pm": null,
+        "pm_over_error": null,
+        "gaia_g": null,
+        "ruwe": null,
+        "wise_sep": null,
+        "w1": null,
+        "w1w2": null,
+        "w2w3": null,
+        "pos_sep": 0.278,
+        "pos_g": 21.713,
+        "pos_r": 21.3615,
+        "pos_i": 21.6971,
+        "pos_gr": 0.3515,
+        "pos_ri": -0.3356,
+        "pos_star": 1.0,
+        "pos_ndet": 4.0,
+        "z_phot_err": 0.3258,
+        "host_sep_arcsec": null,
+        "w1_minus_w2": null,
+        "gal_b_deg": 34.9,
+        "sgscore1": 1.0
+      }
+    },
+    {
+      "case_id": "Photometric_degeneracy_hard_case",
+      "obj_id": "ZTF19aadypig",
+      "split": "test",
+      "true_class": "SN CC",
+      "lustre_pred": "SN Ia",
+      "lustre_conformal_set_90": [
+        "SN Ia",
+        "SN CC"
+      ],
+      "lustre_probs": {
+        "SN Ia": 0.6333,
+        "SN CC": 0.3659,
+        "SLSN": 0.0007,
+        "TDE": 0.0,
+        "AGN": 0.0001,
+        "CV": 0.0
+      },
+      "flare_pred": "SN Ia",
+      "flare_probs": {
+        "SN Ia": 0.6738,
+        "SN CC": 0.3189,
+        "SLSN": 0.0009,
+        "TDE": 0.0018,
+        "AGN": 0.0018,
+        "CV": 0.0028
+      },
+      "vanilla_qlora_pred": "SN Ia",
+      "zero_shot_qwen_rationale": "The data provided includes various galaxy detections across different redshifts (z), colors (g-r, r-g, etc.), and detection spans/signal-to-noise ratios (SNR). Here's a summary of the observations:\n\n- **Redshift (z)**: The highest z value is 91.8, indicating these galaxies",
+      "zero_shot_validator_audit": {
+        "predicted_class": null,
+        "measurement_fidelity": 0.55,
+        "morphological_consistency": 1.0,
+        "pitfall_immunity": 1.0,
+        "missingness_invariance": 1.0,
+        "overall_score": 0.8875,
+        "passed": false,
+        "violations": [
+          "MF_UNPARSABLE_CLASS: No valid taxonomy class commitment extracted."
+        ]
+      },
+      "lustre_decoded_rationale": "Observations record 24 detections in [g,r] spanning 91.8 days (median SNR=10.8, g-r=+0.08 mag, rise=17.0d, decline=0.043 mag/d). Host offset=2.53 arcsec rules out a central nuclear flare and aligns with single-peaked thermonuclear ejecta cooling trajectory consistent with SN Ia.\nFinal Class: SN Ia",
+      "decoding_mode": "tier2_prefix_anchored_max96",
+      "validator_audit": {
+        "predicted_class": "SN Ia",
+        "measurement_fidelity": 1.0,
+        "morphological_consistency": 1.0,
+        "pitfall_immunity": 1.0,
+        "missingness_invariance": 1.0,
+        "overall_score": 1.0,
+        "passed": true,
+        "violations": []
+      },
+      "lc_summary": {
+        "span_days": 91.83,
+        "n_det": 24.0,
+        "bands_present": [
+          "g",
+          "r"
+        ],
+        "median_snr": 10.7927,
+        "m_peak_ab": 17.334,
+        "g_minus_r": 0.0827,
+        "rise_days": 16.9961,
+        "fade_rate_mag_day": 0.0432,
+        "beyond_1std": 0.4286,
+        "n_peaks": 1.0,
+        "amplitude_mag": 1.5725
+      },
+      "validator_context": {
+        "host_sep": 2.5345,
+        "host_r": 18.3955,
+        "host_i": 18.5099,
+        "host_gr": 0.3623,
+        "host_ri": -0.1144,
+        "host_iz": -0.0515,
+        "host_ext": 1.8375,
+        "n_ext_30": 7.0,
+        "near_sep": 2.5345,
+        "near_ext": 1.8375,
+        "abs_gal_b": 51.9,
+        "mw_av": 0.11,
+        "M_pseudo": -18.4628,
+        "z_phot": 0.0329,
+        "z_phot_std": 0.0112,
+        "gaia_sep": null,
+        "parallax": null,
+        "parallax_over_error": null,
+        "pm": null,
+        "pm_over_error": null,
+        "gaia_g": null,
+        "ruwe": null,
+        "wise_sep": 2.9008,
+        "w1": 16.197,
+        "w1w2": 0.137,
+        "w2w3": 3.582,
+        "pos_sep": null,
+        "pos_g": null,
+        "pos_r": null,
+        "pos_i": null,
+        "pos_gr": null,
+        "pos_ri": null,
+        "pos_star": null,
+        "pos_ndet": null,
+        "z_phot_err": 0.0112,
+        "host_sep_arcsec": 2.5345,
+        "w1_minus_w2": 0.137,
+        "gal_b_deg": 51.9,
+        "sgscore1": null
+      }
+    }
+  ],
+  "ood_53_manifest_breakdown": {
+    "novel": 16,
+    "ambiguous": 37
+  },
+  "notable_ood_events": [
+    {
+      "obj_id": "ZTF18acbwazl",
+      "raw_bts_type": "Ca-rich",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 83.29,
+      "flare_ood_percentile": 33.29,
+      "span_days": 49.04,
+      "n_det": 16,
+      "g_minus_r": 0.85
+    },
+    {
+      "obj_id": "ZTF19aaznwze",
+      "raw_bts_type": "Ca-rich",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 73.4,
+      "flare_ood_percentile": 69.16,
+      "span_days": 26.04,
+      "n_det": 8,
+      "g_minus_r": 0.009
+    },
+    {
+      "obj_id": "ZTF17aaapufz",
+      "raw_bts_type": "LBV",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 75.98,
+      "flare_ood_percentile": 91.71,
+      "span_days": 63.88,
+      "n_det": 18,
+      "g_minus_r": 1.781
+    },
+    {
+      "obj_id": "ZTF18acbwfza",
+      "raw_bts_type": "LRN",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 67.75,
+      "flare_ood_percentile": 90.79,
+      "span_days": 84.9,
+      "n_det": 15,
+      "g_minus_r": 0.429
+    },
+    {
+      "obj_id": "ZTF18aczbkqp",
+      "raw_bts_type": "LBV",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 82.49,
+      "flare_ood_percentile": 85.26,
+      "span_days": 20.99,
+      "n_det": 19,
+      "g_minus_r": 0.202
+    },
+    {
+      "obj_id": "ZTF19aadyppr",
+      "raw_bts_type": "ILRT",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 61.43,
+      "flare_ood_percentile": 91.34,
+      "span_days": 96.71,
+      "n_det": 38,
+      "g_minus_r": 1.569
+    },
+    {
+      "obj_id": "ZTF19aagqkrq",
+      "raw_bts_type": "ILRT",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 67.94,
+      "flare_ood_percentile": 84.03,
+      "span_days": 94.78,
+      "n_det": 29,
+      "g_minus_r": 0.768
+    },
+    {
+      "obj_id": "ZTF19acoaiub",
+      "raw_bts_type": "ILRT",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 68.55,
+      "flare_ood_percentile": 47.11,
+      "span_days": 82.82,
+      "n_det": 30,
+      "g_minus_r": 0.389
+    },
+    {
+      "obj_id": "ZTF19acpmbvd",
+      "raw_bts_type": "LBV",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 54.85,
+      "flare_ood_percentile": 48.1,
+      "span_days": 98.84,
+      "n_det": 25,
+      "g_minus_r": 0.989
+    },
+    {
+      "obj_id": "ZTF20aawdwch",
+      "raw_bts_type": "LRN",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 45.95,
+      "flare_ood_percentile": 43.67,
+      "span_days": 62.9,
+      "n_det": 15,
+      "g_minus_r": 1.044
+    },
+    {
+      "obj_id": "ZTF21aagppzg",
+      "raw_bts_type": "LBV",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 66.22,
+      "flare_ood_percentile": 92.38,
+      "span_days": 99.77,
+      "n_det": 158,
+      "g_minus_r": 0.465
+    },
+    {
+      "obj_id": "ZTF22aadpscu",
+      "raw_bts_type": "LBV",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 55.65,
+      "flare_ood_percentile": 58.42,
+      "span_days": 58.78,
+      "n_det": 36,
+      "g_minus_r": 0.359
+    },
+    {
+      "obj_id": "ZTF22abbcnay",
+      "raw_bts_type": "LBV",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 42.87,
+      "flare_ood_percentile": 6.33,
+      "span_days": 74.77,
+      "n_det": 35,
+      "g_minus_r": 0.421
+    },
+    {
+      "obj_id": "ZTF23aajlkxc",
+      "raw_bts_type": "LRN",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 82.74,
+      "flare_ood_percentile": 86.36,
+      "span_days": 91.93,
+      "n_det": 28,
+      "g_minus_r": 0.744
+    },
+    {
+      "obj_id": "ZTF23aatekmu",
+      "raw_bts_type": "LRN",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 64.43,
+      "flare_ood_percentile": 77.52,
+      "span_days": 98.88,
+      "n_det": 58,
+      "g_minus_r": 1.103
+    },
+    {
+      "obj_id": "ZTF18abcfcoo",
+      "raw_bts_type": "FBOT",
+      "ood_tier": "novel",
+      "lustre_ood_percentile": 96.13,
+      "flare_ood_percentile": 93.61,
+      "span_days": 57.86,
+      "n_det": 15,
+      "g_minus_r": 0.101
+    }
+  ],
+  "at2018cow_fbot_highlight": {
+    "obj_id": "ZTF18abcfcoo",
+    "raw_bts_type": "FBOT",
+    "ood_tier": "novel",
+    "lustre_ood_percentile": 96.13,
+    "flare_ood_percentile": 93.61,
+    "span_days": 57.86,
+    "n_det": 15,
+    "g_minus_r": 0.101
+  },
+  "photometric_blind_spot_taxonomy": {
+    "spectroscopic_line_defined_peculiars": "Peculiar subtypes defined primarily by narrow/intermediate spectral emission or Ca II lines (SN Ibn/Icn, Ca-rich gap transients, ILRTs, LBV outbursts) overlap broad-band g/r light-curve morphology with normal SN CC or AGN, yielding lower anomaly separation than extreme FBOTs such as AT2018cow (ZTF18abcfcoo).",
+    "high_z_photoz_mpseudo_scatter": "Noisy host photo-z estimates (sigma_z > 0.3) occasionally push normal SN Ia below M_pseudo < -21 mag; LUSTRE mitigates over-penalization via uncertainty-gated thin-QR projections and relaxed photo-z tolerance in Axis 3."
+  }
+}

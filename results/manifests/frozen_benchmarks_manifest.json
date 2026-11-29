@@ -1,0 +1,262 @@
+{
+  "ztf_bts": {
+    "sha256": "00aa115e536af4571bc899aaa65769d3b1850ec42c8ec96ce493a82f35baa732",
+    "n_total": 10550,
+    "n_classes": 6,
+    "classes": [
+      "SN Ia",
+      "SN CC",
+      "SLSN",
+      "TDE",
+      "AGN",
+      "CV"
+    ],
+    "splits": {
+      "train": 7347,
+      "val": 1575,
+      "test": 1575,
+      "ood": 53
+    },
+    "seq_shape": [
+      10550,
+      96,
+      13
+    ],
+    "lc_feat_dim": 64,
+    "ctx_feat_dim": 34,
+    "elapsed_sec": 36.23,
+    "per_class_counts": {
+      "train": {
+        "SN Ia": 5011,
+        "SN CC": 1791,
+        "SLSN": 109,
+        "TDE": 47,
+        "AGN": 176,
+        "CV": 213
+      },
+      "val": {
+        "SN Ia": 1074,
+        "SN CC": 384,
+        "SLSN": 23,
+        "TDE": 11,
+        "AGN": 37,
+        "CV": 46
+      },
+      "test": {
+        "SN Ia": 1074,
+        "SN CC": 384,
+        "SLSN": 24,
+        "TDE": 10,
+        "AGN": 38,
+        "CV": 45
+      }
+    }
+  },
+  "ztf_bts_lc": {
+    "sha256": "8aa6f3302db04fc43abb3321a8fa81016825d78e4111d94ef93edbc2e5c39292",
+    "n_total": 10550,
+    "n_classes": 6,
+    "classes": [
+      "SN Ia",
+      "SN CC",
+      "SLSN",
+      "TDE",
+      "AGN",
+      "CV"
+    ],
+    "splits": {
+      "train": 7347,
+      "val": 1575,
+      "test": 1575,
+      "ood": 53
+    },
+    "seq_shape": [
+      10550,
+      96,
+      13
+    ],
+    "lc_feat_dim": 64,
+    "ctx_feat_dim": 34,
+    "elapsed_sec": 33.46,
+    "per_class_counts": {
+      "train": {
+        "SN Ia": 5011,
+        "SN CC": 1791,
+        "SLSN": 109,
+        "TDE": 47,
+        "AGN": 176,
+        "CV": 213
+      },
+      "val": {
+        "SN Ia": 1074,
+        "SN CC": 384,
+        "SLSN": 23,
+        "TDE": 11,
+        "AGN": 37,
+        "CV": 46
+      },
+      "test": {
+        "SN Ia": 1074,
+        "SN CC": 384,
+        "SLSN": 24,
+        "TDE": 10,
+        "AGN": 38,
+        "CV": 45
+      }
+    }
+  },
+  "plasticc_ddf": {
+    "sha256": "1ce1aec2bae2a5c5c29c10fbf1f91c04ad8e595e106695344701451b6a337c69",
+    "n_total": 13553,
+    "n_classes": 12,
+    "classes": [
+      "SNIa",
+      "SNIa-91bg",
+      "SNIax",
+      "SNII",
+      "SNIbc",
+      "SLSN-I",
+      "TDE",
+      "AGN",
+      "M-dwarf",
+      "EB",
+      "Mira",
+      "RRL"
+    ],
+    "splits": {
+      "train": 9409,
+      "val": 2019,
+      "test": 2019,
+      "ood": 106
+    },
+    "seq_shape": [
+      13553,
+      96,
+      16
+    ],
+    "lc_feat_dim": 112,
+    "ctx_feat_dim": 4,
+    "elapsed_sec": 250.86,
+    "per_class_counts": {
+      "train": {
+        "SNIa": 2393,
+        "SNIa-91bg": 29,
+        "SNIax": 150,
+        "SNII": 6040,
+        "SNIbc": 476,
+        "SLSN-I": 41,
+        "TDE": 39,
+        "AGN": 146,
+        "M-dwarf": 1,
+        "EB": 0,
+        "Mira": 1,
+        "RRL": 93
+      },
+      "val": {
+        "SNIa": 513,
+        "SNIa-91bg": 6,
+        "SNIax": 31,
+        "SNII": 1296,
+        "SNIbc": 102,
+        "SLSN-I": 8,
+        "TDE": 7,
+        "AGN": 33,
+        "M-dwarf": 0,
+        "EB": 0,
+        "Mira": 3,
+        "RRL": 20
+      },
+      "test": {
+        "SNIa": 513,
+        "SNIa-91bg": 6,
+        "SNIax": 30,
+        "SNII": 1296,
+        "SNIbc": 102,
+        "SLSN-I": 6,
+        "TDE": 9,
+        "AGN": 33,
+        "M-dwarf": 1,
+        "EB": 0,
+        "Mira": 2,
+        "RRL": 21
+      }
+    }
+  },
+  "plasticc_wfd": {
+    "sha256": "52b9b02df13df7479809b624341f77a08094354f5a8c815f0acba847e203995e",
+    "n_total": 38187,
+    "n_classes": 12,
+    "classes": [
+      "SNIa",
+      "SNIa-91bg",
+      "SNIax",
+      "SNII",
+      "SNIbc",
+      "SLSN-I",
+      "TDE",
+      "AGN",
+      "M-dwarf",
+      "EB",
+      "Mira",
+      "RRL"
+    ],
+    "splits": {
+      "train": 2115,
+      "val": 424,
+      "test": 35350,
+      "ood": 298
+    },
+    "seq_shape": [
+      38187,
+      96,
+      16
+    ],
+    "lc_feat_dim": 112,
+    "ctx_feat_dim": 4,
+    "elapsed_sec": 269.6,
+    "per_class_counts": {
+      "train": {
+        "SNIa": 844,
+        "SNIa-91bg": 49,
+        "SNIax": 73,
+        "SNII": 389,
+        "SNIbc": 149,
+        "SLSN-I": 77,
+        "TDE": 202,
+        "AGN": 126,
+        "M-dwarf": 33,
+        "EB": 114,
+        "Mira": 5,
+        "RRL": 54
+      },
+      "val": {
+        "SNIa": 169,
+        "SNIa-91bg": 9,
+        "SNIax": 14,
+        "SNII": 78,
+        "SNIbc": 30,
+        "SLSN-I": 16,
+        "TDE": 40,
+        "AGN": 25,
+        "M-dwarf": 7,
+        "EB": 23,
+        "Mira": 2,
+        "RRL": 11
+      },
+      "test": {
+        "SNIa": 16817,
+        "SNIa-91bg": 211,
+        "SNIax": 562,
+        "SNII": 11844,
+        "SNIbc": 1902,
+        "SLSN-I": 1175,
+        "TDE": 491,
+        "AGN": 1683,
+        "M-dwarf": 0,
+        "EB": 280,
+        "Mira": 9,
+        "RRL": 376
+      }
+    }
+  }
+}

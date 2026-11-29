@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\newtheorem{proposition}{Proposition}
+
+\title{LUSTRE: Light-Curve Uncertainty-Stratified Token Reprogramming and Evidence Alignment for Grounded Scientific Language Models}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\emergencystretch=1em
+\maketitle
+
+\begin{abstract}
+Grounding open-weight language models in irregular observational time series to produce calibrated scientific classifications and input-consistent rationales remains an unsolved challenge when numeric measurements are noisy, external metadata blocks drop out, and label priors are heavily skewed ($68.2\%$ Type Ia supernovae in our frozen ZTF-BTS benchmark). Across a 34-configuration diagnostic benchmark spanning nine open text LLMs, four vision-language models on rendered plots, and three tool-augmented broker agents, we find that off-the-shelf models suffer severe quantitative blindness ($\text{Macro-F1} \le 0.1836$), while few-shot chain-of-thought prompting induces deceptive surface-format imitation (rule pass rates up to $0.8698$) alongside random-chance anomaly detection ($\text{AUROC} \le 0.5903$) and collapsed rare-class accuracy. We present \textsc{LUSTRE}, a joint patch-and-functional continuous reprogramming and counterfactual alignment framework equipping $0.5\text{B--}7\text{B}$ open language models with calibrated classification, out-of-taxonomy triage, and input-grounded astronomical rationale generation. Physics-Informed Photometric Tokenization (\textsc{PIPT}) fuses Lupton asinh flux-SNR patches with causal summaries projected orthogonal to centered catalog-missingness indicators via thin-QR decomposition and anchored to frozen physics lexical prototypes, while Hierarchical Prior-Decoupled Logit Adjustment (\textsc{HLA}) and Counterfactual Pitfall-Verified Alignment (\textsc{CPVA}) decouple majority priors and align rationales against programmatic astrophysical impostor pitfalls. At inference, Disguise-Aware Conformal Triage Calibration (\textsc{DCTC}) enforces class and missingness-stratum coverage alongside latent-logit disguise scoring. Across four frozen ZTF-BTS and LSST PLAsTiCC benchmarks ($62{,}290$ unique alerts), 3-seed $1.5\text{B}$ \textsc{LUSTRE} beats end-to-end text-QLoRA, DPO, and \textsc{Time-LLM} by $+22.3\text{--}43.7$ Macro-F1 points ($0.8180$ on ZTF-BTS; $0.8496$ at $7\text{B}$, $s=42$; trailing specialized non-LLM encoders on DDF/WFD Macro-F1 while improving worst-stratum calibration), sustains $\ge 91.64\%$ ($s=42$) worst-stratum coverage under catalog dropout, reaches $0.8579$ 5-fold OOD AUROC, and establishes via random-init control \textsc{K3b} that functional-anchored \textsc{PIPT}+\textsc{HLA} drives classification while pretrained LLM weights + \textsc{CPVA} unlock programmatic input-rule rationale alignment ($\text{PVPR-Strict}: 0.0000 \to 0.9532$; tail-class prose drift analyzed in \S\ref{sec:qualitative}).
+\end{abstract}
+
+\section{INTRODUCTION}
+\label{sec:intro}
+
+Can open-weight language models inspect irregular observational time series from the physical sciences, articulate input-consistent reasoning, and commit to calibrated taxonomic decisions? Time-domain astrophysics offers a rigorous testbed with immediate real-world stakes: sky surveys such as the Zwicky Transient Facility (ZTF; \citealp{bellm2019ztf}) and the Vera C. Rubin Observatory (LSST; \citealp{ivezic2019lsst, kessler2019plasticc, hlozek2023plasticc}) generate $10^{6}$ to $10^{7}$ nightly transient alerts, whereas global spectrographs can confirm only a few thousand candidates per year \citep{fremling2020bts, perley2020bts, rehemtulla2024btsbot}. Duty astronomers on collaborative platforms such as SkyPortal \citep{vanderwalt2019skyportal, coughlin2023fritz, boom2026} want open-weight language models \citep{qwen25report2024, qwen3report2025, grattafiori2024llama3} that read irregular multi-band light curves and justify rare follow-up triggers—such as superluminous supernovae (\texttt{SLSN}; \citealp{galyam2019slsn}), tidal disruption events (\texttt{TDE}; \citealp{vanvelzen2021tde}), or anomalous fast blue optical transients (\texttt{AT2018cow}; \citealp{ho2023fbot})—without hallucinating measurements or leaking unpublished sky-survey streams to closed APIs.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig1_intro_diagnostic.pdf}
+  \caption{Surface imitation vs.\ quantitative grounding on ZTF-BTS ($n=1{,}575$ test alerts). (a) Real multi-band ($g,r,i$) light curve of nuclear \texttt{TDE} \texttt{ZTF22aaigqsr}: zero-shot \texttt{Qwen2.5-1.5B} misinterprets observation span ($59.0$\,d) as cosmological redshift ($z=59.0$) and \textsc{FLARE} predicts majority \texttt{SN Ia} ($0.3508$), whereas Tier-1 \textsc{LUSTRE} recovers \texttt{TDE} ($0.3918$; Tier-2 tail-class phrase drift analyzed in \S\ref{sec:qualitative}). (b) Across 34 off-the-shelf LLM, VLM, and broker-agent cells (Suite~S1), 6-shot CoT inflates surface rule pass rates (PVPR-Strict up to $0.8698$) while Macro-F1 stays collapsed ($\le 0.1836$); \textsc{LUSTRE} achieves both quantitative discrimination and programmatic input-rule consistency.}
+  \label{fig:intro_diag}
+\end{figure*}
+
+Current methods struggle to unify quantitative time-series perception with grounded language generation. Specialized astrophysical classifiers—balanced random forests (\textsc{ALeRCE-BRF}; \citealp{sanchezsaez2021alerce}), gradient-boosted trees \citep{ke2017lightgbm} (\textsc{Superphot+}; \citealp{desoto2024superphot}; \textsc{FLARE}; \citealp{sasli2026flare}), time-series Transformers (\textsc{ATAT}; \citealp{cabreravives2024atat}; \textsc{AppleCiDEr}; \citealp{junell2026applecider1}), and recurrent encoders (\textsc{ORACLE}; \citealp{shah2025oracle})—discard natural-language reasoning altogether (as do post-follow-up spectroscopic CNNs like \textsc{SpectraNet}; \citealp{xu2026applecider2}), while time-series foundation models and LLM reprogrammers (\textsc{Time-LLM}; \citealp{jin2024timellm}; \textsc{Chronos}; \citealp{ansari2024chronos}; \textsc{MOMENT}; \citealp{goswami2024moment}) and astronomical VLM/LLM adapters \citep{habib2026astrobridge, ren2026astrovlbench} falter on irregular multi-band cadences and missing metadata.
+
+To diagnose why open models fail, we first evaluate 34 off-the-shelf configurations—nine open text LLMs (\texttt{Qwen2.5}, \texttt{Qwen3}, \texttt{Llama-3.2}; $0.5\text{B--}7\text{B}$) across raw, summary, and 6-shot CoT prompts, four rendered-plot VLMs, and three \textsc{FLARE}-assisted \textsc{AppleCiDEr} agents—on $1{,}575$ ZTF-BTS test and $53$ OOD alerts (Figure~\ref{fig:intro_diag}), exposing three language-grounding failures:
+(1) \emph{Surface-format imitation without quantitative grounding}: zero-shot LLMs/VLMs score $\text{Macro-F1} \in [0.0587, 0.1437]$ and conflate days with redshift; 6-shot CoT teaches models to mimic valid astrophysical phrasing ($\text{PVPR-Strict}$ up to $0.8698$ on \texttt{Qwen3-4B}) while Macro-F1 ($0.0414$) and matched-length OOD AUROC ($[0.3738, 0.5903]$) remain collapsed.
+(2) \emph{Prior override and missingness shortcuts}: ZTF-BTS's $68.2\%$ \texttt{SN Ia} base rate ($92.6\%$ \texttt{SN Ia}+\texttt{SN CC}) causes even tool-assisted LLM agents to override rare-class \textsc{FLARE} probabilities ($\text{Macro-F1} \in [0.1671, 0.1836]$), while standard QLoRA/DPO on serialized text plateaus at $0.5388\text{--}0.5450$ ($\text{PVPR-Strict}=0.0000$) and exploits missing host-catalog blocks as shortcuts.
+(3) \emph{Uncalibrated abstention and disguised anomalies}: standard conformal wrappers violate $90\%$ coverage on missing-catalog strata, and token/logit entropy misses disguised out-of-taxonomy transients \citep{sasli2026astranet}.
+
+We present \textbf{\textsc{LUSTRE}} (\emph{Light-Curve Uncertainty-Stratified Token Reprogramming and Evidence Alignment}), which reprograms open-weight language models with missingness-orthogonal patch-and-functional continuous tokens (\textsc{PIPT}), decouples hierarchical class priors on a \texttt{<DECISION>} token (\textsc{HLA}), aligns explanations via programmatic counterfactual preference pairs (\textsc{CPVA}), and calibrates Max-Mondrian prediction sets alongside disguise OOD detection (\textsc{DCTC}).
+
+Our main contributions are:
+\begin{itemize}
+  \item \textbf{Diagnostic Characterization and Missingness-Orthogonal Reprogramming (\textsc{PIPT})}: We expose the surface-imitation vs.\ classification gap across 34 open LLM/VLM/agent cells and fuse asinh flux-SNR patches with causal summaries, lexical prototype anchoring, and pre-attention thin-QR missingness projection (Proposition~1), lifting $90\%$ singleton triage rates by $+12.13$ percentage points over functional-only tokens.
+  \item \textbf{Counterfactual Rule Alignment and Honest Attribution (\textsc{HLA}, \textsc{CPVA}, \textsc{DCTC})}: We pair two-level prior decoupling and four-axis counterfactual DPO alignment with exchangeable Max-Mondrian class/stratum calibration (Proposition~2), while five Killer Controls (\textsc{K1--K5}) demonstrate that \textsc{PIPT}+deep Transformer+\textsc{HLA} drives classification (\textsc{K3b} parity) and pretrained LLM weights+LoRA+\textsc{CPVA} unlock input-consistent rationale generation.
+  \item \textbf{Multi-Benchmark Validation and Open Ecosystem Module}: Across four frozen ZTF-BTS and LSST PLAsTiCC benchmarks ($62{,}290$ unique alerts; $72{,}840$ evaluations) with a drop-in broker module compatible with \texttt{applecider-agents}, \textsc{LUSTRE} beats end-to-end serialized QLoRA/DPO and \textsc{Time-LLM} by $+22.3\text{--}43.7$ Macro-F1 points ($+21.1\text{--}45.7$ across all variants), sustains $\ge 91.64\%$ ($s=42$) worst-stratum coverage under catalog dropout, and reaches $0.9532$ Mode-(i) ($0.9949$ Mode-ii) physical rule verification.
+\end{itemize}
+
+\section{RELATED WORK}
+\label{sec:related}
+
+\paragraph{Scientific Language and Vision-Language Grounding.}
+Recent evaluations probe VLMs on astronomical plots \citep{ren2026astrovlbench}, align multimodal encoders to chat LLMs \citep{habib2026astrobridge}, deploy agentic active-learning anomaly vetters \citep{pesta2026agentic}, and build autonomous follow-up schedulers \citep{hategan2026radar}. Yet numeric tokenization splits continuous fluxes and cadences into arbitrary subwords, and post-hoc LLM agents (\textsc{K4}: \textsc{FLARE}$\to$OpenLLM) degrade anomaly AUROC from $0.8039$ to $0.6405$ while failing physical consistency ($\text{PVPR-Strict}=0.0032$). \textsc{LUSTRE} grounds continuous uncertainty-aware tokens directly inside the LLM embedding space and aligns generation via programmatic counterfactual preferences.
+
+\paragraph{Time-Series Reprogramming and Architectural Attribution.}
+Foundation time-series models (\textsc{PatchTST}; \citealp{nie2023patchtst}; \textsc{MOMENT}; \citealp{goswami2024moment}; \textsc{Chronos-Bolt}; \citealp{ansari2024chronos}) and word-prototype reprogrammers (\textsc{Time-LLM}; \citealp{jin2024timellm}) target uniform forecasting grids, where \citet{tan2024are} questioned whether frozen LLMs add discriminative value. Extending this attribution rigor via Killer Controls \textsc{K2} and \textsc{K3a/K3b}, we demonstrate that domain-inductive \textsc{PIPT}+deep Transformer+\textsc{HLA} supplies the primary Macro-F1 gain, whereas pretrained LLM weights + LoRA + \textsc{CPVA} are indispensable for generating rule-consistent scientific rationales.
+
+\paragraph{Astronomical Alert Triage, Long-Tail Alignment, and Calibration.}
+Survey brokers \citep{forster2021alerce, moller2021fink, vanderwalt2019skyportal, coughlin2023fritz, boom2026} deploy random forests (\textsc{ALeRCE-BRF}; \citealp{sanchezsaez2021alerce}), gradient-boosted trees (\textsc{Superphot+}; \citealp{desoto2024superphot}; \textsc{FLARE}; \citealp{sasli2026flare}; \textsc{NOMAI}; \citealp{russeil2026nomai}), Transformers (\textsc{ATAT}; \citealp{cabreravives2024atat}; GP-interpolated $\mathrm{T}^2$; \citealp{allam2024t2}; \textsc{AppleCiDEr}; \citealp{junell2026applecider1}), and recurrent hierarchies (\textsc{ORACLE}/\textsc{ORACLE-2}; \citealp{shah2025oracle, shah2026multimodal}; \citealp{gupta2025transfer}). Combining logit adjustment \citep{menon2021longtail}, calibration \citep{guo2017calibration}, quantized low-rank adaptation \citep{hu2022lora, dettmers2023qlora}, Direct Preference Optimization \citep{rafailov2023dpo}, conformal prediction \citep{vovk2005algorithmic, angelopoulos2021raps, angelopoulos2023gentle}, latent/energy anomaly detection \citep{lee2018mahalanobis, liu2020energy, gupta2025mcif}, and spectroscopic triage \citep{xu2026applecider2, sasli2026astranet}, \textsc{LUSTRE} unifies calibrated triage with verifiable language explanation.
+
+\section{METHOD}
+\label{sec:method}
+
+\subsection{Problem Formulation and Overview}
+\label{sec:formulation}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/lustre_framework.pdf}
+  \caption{Diagnosed evidence and prior collapse in off-the-shelf open-LLM pipelines (top) vs.\ \textsc{LUSTRE} (bottom), coupling \textsc{PIPT} missingness-orthogonal reprogramming (illustrated with an authentic ZTF multi-band curve), \textsc{HLA}+\textsc{CPVA} alignment, and \textsc{DCTC} conformal/anomaly triage.}
+  \label{fig:framework}
+\end{figure*}
+
+Given a transient alert truncated causally at $h$ days, $x = (\mathcal{S}_{\le h}, \mathbf{f}_{\le h}, \mathbf{c}, \mathbf{m})$, comprising irregular multi-band flux measurements $\mathcal{S}_{\le h} = \{(t_i, b_i, F_i, \sigma_i)\}_{i=1}^{L}$, causal light-curve functionals $\mathbf{f}_{\le h} \in \mathbb{R}^{d_f}$, and public catalog context $(\mathbf{c}, \mathbf{m}) \in \mathbb{R}^{d_c} \times \{0,1\}^{d_c}$ with missingness stratum $G(x) \in \mathcal{G}$, \textsc{LUSTRE} (Figure~\ref{fig:framework}) maps $x$ over $C$ classes (grouped into $K$ superfamilies $\pi$) to calibrated posteriors $p_{\theta}(y\mid x)$, $1-\alpha$ conformal sets $\mathcal{C}_{\mathrm{DCTC}}(x)$, out-of-taxonomy disguise scores $A_{\mathrm{DCTC}}(x)$, and physical rationales $\hat{r}(x)$.
+
+\subsection{Physics-Informed Photometric Tokenization (PIPT)}
+\label{sec:pipt}
+
+Replacing subword digit tokenization, \textsc{PIPT} represents each observation in Lupton asinh flux-SNR coordinates \citep{lupton1999asinh} with global and intra-band log-cadence lags:
+{\small
+\begin{equation}
+\begin{aligned}
+  \tilde{\phi}_i &= \tfrac{1}{4}\operatorname{arcsinh}\!\bigl(\tfrac{F_i}{2\sigma_i}\bigr), \\
+  \Delta\tilde{t}_i^{\mathrm{glob}} &= \tfrac{1}{4}\log(1 + \Delta t_i), \;\;
+  \Delta\tilde{t}_i^{\mathrm{band}} = \tfrac{1}{4}\log(1 + \Delta t_{i,b_i}),
+\end{aligned}
+\end{equation}
+}
+encoding $\mathcal{S}_{\le h}$ via multi-scale 1D convolutions and cross-attention into $M_{\mathrm{seq}}$ sequence patch tokens alongside two summary tokens for $\tilde{\mathbf{f}}_{\le h}$ and $\tilde{\mathbf{c}}\odot\mathbf{m}$. To prevent the LLM from exploiting missing catalog blocks as classification shortcuts, \textsc{PIPT} extracts an orthonormal basis $Q_m = \operatorname{ThinQR}(B_m)$ over centered missingness $\tilde{\mathbf{m}}(x) = \mathbf{m}(x) - \bar{\mathbf{m}}_{\mathrm{tr}}$, projects pre-attention tokens onto $(I - Q_m Q_m^{\top})$ with cross-covariance penalty $\mathcal{L}_{\mathrm{QR}}$, and cross-attends to frozen physics lexical prototypes (\emph{``rise, plateau, blue continuum, host offset, nuclear flare''}) to form $\mathbf{Z}_{\mathrm{PIPT}}(x) \in \mathbb{R}^{(M_{\mathrm{seq}}+2)\times d_{\mathrm{llm}}}$.
+
+\begin{proposition}[Pre-Attention Missingness Orthogonality and Submask Stability]
+\label{prop:pipt}
+Prior to nonlinear cross-attention, projected tokens satisfy $\mathbf{v}^{\top}(I - Q_m Q_m^{\top})\mathbf{u}(x) = 0$ for all $\mathbf{v} \in \operatorname{col}(Q_m)$; end to end across nonlinear Transformer layers, bounding counterfactual submask Jensen--Shannon divergence by $\varepsilon_{\mathrm{cf}}$ bounds expected total-variation prediction drift under block dropout by $\sqrt{2\varepsilon_{\mathrm{cf}}}$. (Proof in Appendix~\ref{app:proof_prop1}.)
+\end{proposition}
+
+\subsection{Hierarchical Prior-Decoupled Logit Adjustment (HLA)}
+\label{sec:hla}
+
+Feeding $[\mathbf{Z}_{\mathrm{PIPT}}(x); \mathbf{P}_{\mathrm{dec}}]$ through the LLM yields \texttt{<DECISION>} representation $\mathbf{h}_{\mathrm{dec}}(x)$ (fused with summary residual $\mathbf{h}_{\mathrm{phys}}(x)$), from which \textsc{HLA} computes superfamily logits $\boldsymbol{\ell}_{\mathrm{coarse}} \in \mathbb{R}^{K}$ and class logits $\boldsymbol{\ell}_{\mathrm{fine}} \in \mathbb{R}^{C}$ composed as $\ell_y^{\mathrm{hier}}(x) = \ell_{\mathrm{fine},y}(x) + \gamma \ell_{\mathrm{coarse},\pi(y)}(x)$, trained with two-level prior-shifted cross-entropy:
+{\small
+\begin{equation}
+\begin{aligned}
+  \mathcal{L}_{\mathrm{HLA}}(x, y) &= -\log \frac{\exp(\ell_y^{\mathrm{hier}} + \tau \log \pi_y^{\mathrm{tr}})}{\sum_{c=1}^{C} \exp(\ell_c^{\mathrm{hier}} + \tau \log \pi_c^{\mathrm{tr}})} \\
+  &\quad - \lambda_c \log \frac{\exp(\ell_{\mathrm{coarse},\pi(y)} + \tau_c \log \pi_{\pi(y)}^{\mathrm{tr}})}{\sum_{k=1}^{K} \exp(\ell_{\mathrm{coarse},k} + \tau_c \log \pi_k^{\mathrm{tr}})}.
+\end{aligned}
+\end{equation}
+}
+
+\subsection{Counterfactual Pitfall-Verified Alignment (CPVA)}
+\label{sec:cpva}
+
+To align scientific rationale generation without human annotations, our programmatic \texttt{PhysicsResponseValidator} (\textsc{PRV}; Appendix~\ref{app:manifests_prv}) evaluates candidate rationales $r$ strictly against input measurements $(x, \mathbf{m})$ across four axes in $[0,1]$: Axis~1 (\emph{Measurement Fidelity}: explicit class commitment, band and time-span citation), Axis~2 (\emph{Morphological Consistency}: color sign $g-r$ and rise/fade timescale agreement), Axis~3 (\emph{Astrophysical Pitfall Immunity}: penalizing photo-$z$ $M_{\mathrm{pseudo}} < -21$ luminosity-alone \texttt{SLSN} claims lacking slow/blue curves, off-nuclear $>2''$ central \texttt{TDE} claims, and low-$|b|$ stellar extragalactic claims), and Axis~4 (\emph{Missingness Invariance}: zero fabricated host/redshift numbers when catalog blocks are masked). On training alerts, \textsc{PRV} synthesizes minimally edited counterfactual pairs $(r^{+}, r^{-})$ sharing identical measurement leads while contrasting valid mechanisms against domain pitfalls with margin $\Delta_{\mathrm{PRV}}(r^{+}, r^{-}) \ge 0.15$. Defining $\Delta\ell_{\theta} = (\bar{\ell}_{\theta}(r^{+}\!\mid\! x) - \bar{\ell}_{\mathrm{ref}}(r^{+}\!\mid\! x)) - (\bar{\ell}_{\theta}(r^{-}\!\mid\! x) - \bar{\ell}_{\mathrm{ref}}(r^{-}\!\mid\! x))$ with adapter-disabled base policy $\pi_{\mathrm{ref}}$, \textsc{CPVA} optimizes:
+{\small
+\begin{equation}
+  \mathcal{L}_{\mathrm{CPVA}} = -\Delta_{\mathrm{PRV}} \log \sigma(\beta\,\Delta\ell_{\theta} - \gamma_{\mathrm{pit}}) - \eta \bar{\ell}_{\theta}(r^{+}\!\mid\! x).
+\end{equation}
+}
+
+\subsection{Disguise-Aware Conformal Triage Calibration (DCTC)}
+\label{sec:dctc}
+
+\textsc{DCTC} calibrates training-standardized nonconformity scores $\tilde{s}(x, y)$ over $\mathcal{Y}=\{1,\dots,C\}$ via the conservative Max-Mondrian intersection of class and missingness-stratum quantiles:
+{\small
+\begin{equation}
+  \mathcal{C}_{\mathrm{DCTC}}(x) = \bigl\{ y \in \mathcal{Y} : \tilde{s}(x, y) \le \max\bigl(\hat{q}_{1-\alpha}^{\mathrm{cls}}(y), \hat{q}_{1-\alpha}^{\mathrm{str}}(G(x))\bigr) \bigr\}.
+\end{equation}
+}
+
+\begin{proposition}[Simultaneous Class and Stratum Coverage]
+\label{prop:dctc}
+Under calibration-test exchangeability, for every missingness stratum $g$ and class $y$ with calibration count $\ge \lceil(1-\alpha)^{-1}-1\rceil$, $\mathcal{C}_{\mathrm{DCTC}}$ satisfies $\mathbb{P}(Y_{\mathrm{test}} \in \mathcal{C}_{\mathrm{DCTC}}(X_{\mathrm{test}}) \mid G = g) \ge 1-\alpha$ and $\mathbb{P}(Y_{\mathrm{test}} \in \mathcal{C}_{\mathrm{DCTC}}(X_{\mathrm{test}}) \mid Y = y) \ge 1-\alpha$. (Proof and $n_{\mathrm{cal}} < 9$ / WFD shift analysis in Appendix~\ref{app:proof_prop2}.)
+\end{proposition}
+
+Out-of-taxonomy disguise triage sums median/IQR-standardized Ledoit--Wolf shrinkage Mahalanobis distance \citep{ledoit2004well} with coarse-vs.-fine logit-energy conflict:
+{\small
+\begin{equation}
+  A_{\mathrm{DCTC}}(x) = z_{\mathrm{tr}}\!\bigl(d_{\mathrm{Maha}}(x)\bigr) + z_{\mathrm{tr}}\!\bigl(E_{\mathrm{conflict}}(x)\bigr).
+\end{equation}
+}
+
+\subsection{Optimization and Two-Mode Rationale Decoding}
+\label{sec:optimization}
+
+Freezing 4-bit NF4 base weights, we train \textsc{PIPT}, \textsc{HLA}, and LoRA adapters under $\mathcal{L}_{\mathrm{total}} = \mathcal{L}_{\mathrm{HLA}} + \lambda_{\mathrm{cf}}\mathrm{JS} + \lambda_{\mathrm{QR}}\mathcal{L}_{\mathrm{QR}} + \lambda_{\mathrm{CPVA}}\mathcal{L}_{\mathrm{CPVA}}$. At inference, \textbf{Tier-1} executes a single \texttt{<DECISION>} prefill ($1.74\text{--}13.49$\,ms/alert, $1.65\text{--}6.53 \times 10^3$\,MB VRAM). \textbf{Tier-2} supports two rationale decoding protocols (Appendix~\ref{app:manifests_prv}): \emph{Mode~(i) unanchored continuous-prefix decoding} (\texttt{use\_observed\_lead=False}, Suites~S2/S4/S7, $111.75$\,ms/report), testing qualitative regime grounding directly from $\mathbf{Z}_{\mathrm{PIPT}}(x)$, and \emph{Mode~(ii) Tier-2 observed-header-anchored decoding} (\texttt{use\_observed\_lead=True}, Suite~S8, $112.34$\,ms/report), prepending the deterministic observed measurement lead conditioned on Tier-1's predicted class for exact numerical operator reporting.
+
+\section{EXPERIMENTS}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+
+To evaluate quantitative classification, uncertainty calibration, and rationale fidelity without leakage, we lock four SHA-256-verified benchmarks spanning $62{,}290$ unique alerts ($72{,}840$ evaluations; Appendix~\ref{app:manifests_prv}): \textbf{ZTF-BTS} ($10{,}497$ spectroscopically confirmed transients in 6 classes + $53$ OOD, $N=10{,}550$; $7{,}347$/$1{,}575$/$1{,}575$ split + 5-fold OOF CV), \textbf{ZTF-BTS-LC} ($10{,}550$ pure-photometry alerts with all 4 catalog blocks masked), \textbf{PLAsTiCC-DDF} ($13{,}447$ 6-band transients across 12 classes: $9{,}409$/$2{,}019$/$2{,}019$ + $106$ exotic OOD, $N=13{,}553$), and \textbf{PLAsTiCC-WFD} ($2{,}115$ biased train / $424$ val $\to$ $35{,}350$ WFD test + $298$ OOD, $N=38{,}187$). We compare against \textbf{12 external families}—serialized \textsc{Text-QLoRA SFT/DPO}, \textsc{Time-LLM}, \textsc{Chronos-Bolt}, \textsc{MOMENT}, \textsc{PatchTST}, 4 rendered-plot VLMs, 3 \textsc{AppleCiDEr} broker agents, and domain classifiers (\textsc{ALeRCE-BRF}, \textsc{Superphot+}, \textsc{FLARE}, \textsc{ATAT}, \textsc{AppleCiDEr-PT}, \textsc{ORACLE-GRU})—plus \textbf{five Killer Controls} (\textsc{K1--K5}), reporting 3-seed mean$\pm$std and $10{,}000\times$ paired bootstrap Holm--Bonferroni $p$-values.
+
+\input{table_main}
+
+\subsection{Main Quantitative Comparisons}
+\label{sec:main_results}
+
+To test whether continuous reprogramming and counterfactual alignment overcome serialized-text and agentic LLM failures, Table~\ref{tab:main_benchmarks} presents 3-seed cross-benchmark results (complete 34-cell S1 and 27/26/23/23-method S2/S3 tables in Appendix~\ref{app:full_tables}).
+Across all four benchmarks, 3-seed \textsc{LUSTRE} ($1.5\text{B}$) outperforms unadjusted end-to-end \textsc{Text-QLoRA SFT} ($0.5388$ ZTF-BTS; $0.4571$ ZTF-BTS-LC), \textsc{Text-QLoRA DPO} ($0.5450$; $0.3754$), and \textsc{Time-LLM} ($0.5418$ ZTF-BTS; $0.3272$ DDF; $0.1075$ WFD) by $+22.26$ to $+43.69$ Macro-F1 points ($+21.07\text{--}45.66$ across all end-to-end text/Time-LLM variants including \textsc{+LA}, $p_{\mathrm{Holm}} \le 0.0020$), matching \textsc{FLARE} on ZTF-BTS ($0.8180$ vs.\ $0.8204$; 5-fold OOF CV: \textsc{FLARE} $0.8143$ vs.\ \textsc{LUSTRE} $0.7961$, $p=0.0523$) and scaling at single seed ($s=42$) to $0.8427$ (\texttt{Qwen3-4B}) and $0.8496$ (\texttt{Qwen2.5-7B}). On \textbf{PLAsTiCC-WFD}, \textsc{LUSTRE} reaches $0.5395 \pm 0.0036$ ($\text{wLogLoss} = 1.1909 \pm 0.0396$, $\text{WSCC}=0.8694$), significantly beating \textsc{Superphot+} ($p_{\mathrm{Holm}}=0.0324$), \textsc{ORACLE-GRU+LA} ($p_{\mathrm{Holm}}=0.0014$), and \textsc{FLARE} ($p_{\mathrm{Holm}}=0.0066$), while trailing marginal-conformal \textsc{AppleCiDEr-PT} ($0.5956$, $p_{\mathrm{Holm}}<10^{-4}$, $\text{WSCC}=0.7970$) on WFD and 28-epoch \textsc{ORACLE-GRU} ($0.8228$) on DDF (Appendix~\ref{app:limitations_ledger}). \textsc{LUSTRE} uniquely maintains $\text{WSCC} \ge 0.90$ across all three in-distribution benchmarks ($0.9093\text{--}0.9551$), leads ZTF-BTS OOD AUROC ($0.8486$ 3-seed; $0.8579$ 5-fold CV), and elevates Mode-(i) PVPR-Strict from $0.0000$ (\textsc{Text-QLoRA SFT/DPO}) and $0.0032$ (\textsc{K4}) to $0.9532$.
+
+\input{table_ablations}
+
+\subsection{Ablation Study and Attribution Controls}
+\label{sec:ablations}
+
+To separate the roles of continuous reprogramming, alignment, and pretrained LLM weights, Table~\ref{tab:ablations} and Killer Controls \textsc{K2--K4} evaluate component removals on ZTF-BTS. On $h=100$\,d ZTF-BTS, causal functionals and catalog context anchor top-1 accuracy ($0.1351$ when removed), while the 12 continuous flux-SNR patches (`Full` $0.8204$ vs.\ `w/o Flux Patches` $0.8196$) sharpen posterior concentration, boosting $90\%$ singleton triage rate by $+12.13$ percentage points ($56.44\% \to 68.57\%$) and shrinking mean set size from $1.63$ to $1.36$. Ablating thin-QR projection and counterfactual submask distillation drops Macro-F1 by $-7.59$ points ($0.8204 \to 0.7445$); removing physics lexical prototypes ($-2.80$ pts) or \textsc{HLA} ($-1.77$ pts, Rare-F1 $-4.35$ pts) degrades rare-family grounding; replacing \textsc{DCTC} Max-Mondrian ($\text{WSCC}=0.9229$) with Marginal, RAPS, or Class-Mondrian drops WSCC below $0.90$; and removing \textsc{CPVA} collapses PVPR-Strict from $0.9517$ to $0.0000$. Comparing \textsc{K2} (standalone 4-layer Transformer, significantly worse on 3/4 benchmarks) against \textsc{K3a/K3b} (frozen/random-init LLM architecture, $p_{\mathrm{Holm}} \in [0.9212, 1.0000]$) establishes transparent attribution: \textsc{PIPT} + deep Transformer + \textsc{HLA} drives classification, while pretrained LLM weights + LoRA + \textsc{CPVA} specifically enable rule-verified scientific rationale generation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig3_horizon_curves.pdf}
+  \caption{Causal prefix horizon curves ($h \in \{5,10,20,50,100\}$\,d, Suite~S5) on ZTF-BTS and PLAsTiCC-DDF.}
+  \label{fig:horizons}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig4_missingness_conformal.pdf}
+  \caption{Single-train catalog missingness shift and adversarial prior inversion on ZTF-BTS (Suite~S6): (a) Macro-F1 and (b) Worst-Stratum Coverage (WSCC).}
+  \label{fig:missingness}
+\end{figure}
+
+\subsection{In-Depth Robustness and Backbone Scaling}
+\label{sec:indepth}
+
+To test generalization across partial horizons, missing metadata, and three open-LLM families, Figures~\ref{fig:horizons}--\ref{fig:scaling} summarize Suites~S5--S9. Under causal truncation (Figure~\ref{fig:horizons}), \textsc{LUSTRE} leads $20\text{--}50$\,d horizons on PLAsTiCC-DDF ($0.5766$ at $20$\,d; $0.7084$ at $50$\,d) and reaches $0.8404$ at $50$\,d on ZTF-BTS, trailing trees/Transformers at ultra-early $5\text{--}20$\,d triggers. Under catalog block dropout (Figure~\ref{fig:missingness}), \textsc{LUSTRE} improves within-LLM Macro-F1 over \textsc{LUSTRE w/o QR Gate} by $+4.95$ to $+18.51$ points across $2\text{--}4$ dropped blocks ($+10.00$, $+4.95$, and $+18.51$ at 2, 3, and 4 blocks) and sustains $\text{WSCC} \ge 91.64\%$ on all 6 regimes where \textsc{FLARE} and \textsc{ATAT+LA} violate $90\%$. Scaling across 9 backbones ($0.5\text{B--}7\text{B}$, Figure~\ref{fig:scaling}a) lifts ZTF-BTS Macro-F1 to $0.8427$ (\texttt{Qwen3-4B}) and $0.8496$ (\texttt{Qwen2.5-7B}, $\text{PVPR-Strict}=0.9479$, while 4-bit \texttt{Llama-3.2-3B} omits unanchored headers, $\text{PVPR-Strict}=0.0000$), and single-seed Suite~S9 sweeps ($0.7864\text{--}0.8382$ default-config co-tenant range; Appendix~\ref{app:limitations_ledger}) confirm $\text{WSCC} \ge 0.9075$ across $M_{\mathrm{seq}}$, LoRA rank $r$, and $\lambda_{\mathrm{CPVA}}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig5_scaling_and_ood_yield.pdf}
+  \caption{(a) Open-LLM scaling ($0.5\text{B--}7\text{B}$, $s=42$) on ZTF-BTS (Suite~S7). (b) Anomaly percentile across 16 novel extragalactic OOD events (Suite~S8).}
+  \label{fig:scaling}
+\end{figure}
+
+\input{table_s8_rationales}
+
+\subsection{Qualitative Rationales and Generative Drift}
+\label{sec:qualitative}
+
+To inspect language grounding on real sky alerts, Table~\ref{tab:s8_rationales} contrasts verbatim outputs from Suite~S8 across $1{,}575$ ZTF-BTS test objects ($\text{PVPR-Strict}=0.9949$ auditing Axis~2--4 non-contradiction given the observed header, $\text{PVPR@Correct}=0.8838$; full plots in Appendix~\ref{app:case_studies}). On $M_{\mathrm{pseudo}} = -24.84 < -21.5$ photo-$z$ impostor \texttt{ZTF21acjbedo}, \textsc{LUSTRE} commits to \texttt{SN Ia} ($0.9241$) with a pitfall-immune thermonuclear explanation, whereas zero-shot \texttt{Qwen2.5} emits unparsable markdown. On nuclear \texttt{TDE} \texttt{ZTF22aaigqsr}, zero-shot \texttt{Qwen2.5} lacks a parseable class and qualitatively misinterprets the $59.0$\,d span as redshift $z=59.0$, while Tier-1 \textsc{HLA} recovers \texttt{TDE} ($0.3918$ vs.\ \textsc{FLARE} \texttt{SN Ia} $0.3508$). Notably, Table~\ref{tab:s8_rationales} also exposes an instructive generative boundary: because \textsc{PRV} enforces measurement/pitfall non-contradiction rather than verbal mechanism templates and $92.6\%$ of ZTF training alerts are \texttt{SN Ia}/\texttt{SN CC}, on $<2\%$ tail classes (\texttt{SLSN} $1.5\%$, \texttt{TDE} $0.6\%$) the unadjusted $1.5\text{B}$ token \texttt{lm\_head} can drift toward majority \texttt{SN CC} body phrasing even when Tier-1 predicts \texttt{TDE}. Finally, \textsc{DCTC} ranks \texttt{AT2018cow} (\texttt{ZTF18abcfcoo}) at the $96.13$th anomaly percentile (Figure~\ref{fig:scaling}b) and \texttt{Ca-rich} \texttt{ZTF18acbwazl} at $83.29\%$ (vs.\ $33.29\%$ for \textsc{FLARE}).
+
+\section{CONCLUSION}
+\label{sec:conclusion}
+
+We presented \textsc{LUSTRE}, an uncertainty-stratified continuous reprogramming and counterfactual alignment framework grounding $0.5\text{B--}7\text{B}$ open language models in irregular astronomical light curves for calibrated classification, anomaly triage, and input-consistent explanation. Coupling missingness-orthogonal \textsc{PIPT} patch-and-functional tokens with hierarchical prior decoupling (\textsc{HLA}), programmatic counterfactual preference alignment (\textsc{CPVA}), and Max-Mondrian conformal triage (\textsc{DCTC}) eliminates the quantitative blindness and surface-imitation traps found across 34 off-the-shelf LLM, VLM, and agent baselines, while Killer Controls \textsc{K2--K3b} cleanly separate architectural classification capacity from pretrained generative rationale alignment. Across $62{,}290$ unique ZTF-BTS and LSST PLAsTiCC alerts, \textsc{LUSTRE} delivers $+22.3\text{--}43.7$ Macro-F1 improvements over end-to-end serialized QLoRA/DPO and \textsc{Time-LLM}, maintains $\ge 91.64\%$ worst-stratum coverage under catalog dropout, and achieves $0.9532$ Mode-(i) ($0.9949$ Mode-ii) physical rule verification. Remaining constraints include rare-class token-level phrasing drift in $1.5\text{B}$ decoders, narrow-line spectroscopic degeneracies, and GPU ($1.74\text{--}13.49$\,ms) vs.\ CPU ($0.022$\,ms) alert cost. Future work will extend \textsc{HLA} directly to token-level generative logits for tail-class explanation fidelity.
+
+\clearpage
+
+\section*{Limitations}
+
+We highlight five concrete methodological and empirical limitations documented in full in Appendices~\ref{app:proofs}--\ref{app:case_studies}:
+\begin{enumerate}
+  \item \textbf{Rare-Class Token-Level Generative Drift, Programmatic PRV Circularity, and Two-Mode Scope}: While Tier-1 \textsc{HLA} decouples ZTF-BTS's $68.2\%$ \texttt{SN Ia} prior in \texttt{<DECISION>} space, the 4-bit $1.5\text{B}$ language modeling head (\texttt{lm\_head}) is trained on a corpus where $92.6\%$ of training alerts are \texttt{SN Ia} or \texttt{SN CC}, and \textsc{PRV} serves both as the counterfactual preference generator for \textsc{CPVA} and the programmatic test-time input-consistency verifier (without blinded human astronomer evaluation or verbal prose-to-class mechanism templates). Consequently, on $<2\%$ tail classes (\texttt{SLSN} \texttt{ZTF20acphdcg} [$1.5\%$], \texttt{TDE} \texttt{ZTF22aaigqsr} [$0.6\%$]), Tier-2 explanations can drift toward \texttt{SN CC} body phrasing even when Tier-1 predicts \texttt{SLSN}/\texttt{TDE} ($\text{PVPR@Correct} = 0.8838$ vs.\ $\text{PVPR-Strict} = 0.9949$). Furthermore, Mode-(i) unanchored decoding ($\text{PVPR-Strict}=0.9532$) regresses scalar numbers toward training means unless paired with Tier-2's observed measurement header (Mode~ii), and 4-bit \texttt{Llama-3.2-3B} omits numerical header restatements in unanchored mode ($\text{PVPR-Strict}=0.0000$).
+  \item \textbf{Architectural vs.\ Pretrained-LLM and Patch-vs.-Functional Attribution}: Killer Controls \textsc{K3a} and \textsc{K3b} ($p_{\mathrm{Holm}} \in [0.9212, 1.0000]$ vs.\ \textsc{LUSTRE} on classification alone) show that \textsc{PIPT} + deep Transformer capacity + \textsc{HLA} accounts for discriminative Macro-F1 (with pre-extracted functionals anchoring $h=100$\,d ZTF-BTS top-1 accuracy and continuous patches sharpening $90\%$ singleton triage rates by $+12.13$ percentage points), whereas pretrained LLM weights + LoRA + \textsc{CPVA} are specifically justified when natural-language scientific rationales are required alongside classification (incurring a $\sim 0.004\text{--}0.037$ multi-task Macro-F1 trade-off).
+  \item \textbf{Specialized Domain Baselines, 5-Fold CV, and Single-Seed Scaling}: At 8 training epochs, $1.5\text{B}$ \textsc{LUSTRE} trails 28-epoch recurrent \textsc{ORACLE-GRU} on 12-class PLAsTiCC-DDF ($0.7641$ vs.\ $0.8228$), marginal-conformal \textsc{AppleCiDEr-PT} on PLAsTiCC-WFD ($0.5395$ vs.\ $0.5956$, though \textsc{LUSTRE} improves WFD worst-stratum coverage from $0.7970$ to $0.8694$), and \textsc{FLARE} slightly on 5-fold ZTF-BTS CV ($0.7961$ vs.\ $0.8143$, $p=0.0523$), while Suite~S7 scaling ($0.8427$ at $4\text{B}$, $0.8496$ at $7\text{B}$) and Suite~S9 sweeps ($0.7864\text{--}0.8382$ co-tenant variance) were evaluated at single seed ($s=42$).
+  \item \textbf{Sample-Size Preconditions ($n_{\mathrm{cal}} \ge 9$) and Survey Selection Shift}: Proposition~2 guarantees finite-sample group coverage ($\ge 1-\alpha$ for $n_{\mathrm{cal}} \ge 9$) under calibration-test exchangeability; on 12-class PLAsTiCC-DDF, six ultra-rare classes (five with non-zero test support) have $n_{\mathrm{val}} < 9$ (yielding empirical $\text{WCC}=0.4815$ even as stratum $\text{WSCC}=0.9093$), and unadjusted DDF$\to$WFD covariate shift reduces empirical WSCC to $0.8694 \pm 0.0108$.
+  \item \textbf{Spectroscopic-Line Blind Spots and GPU Latency}: Peculiar transients defined by narrow spectral emission lines (\texttt{ILRT}, \texttt{LBV}, \texttt{LRN}) overlap broad-band $g/r$ light curves with \texttt{SN CC}/\texttt{AGN}, and Tier-1 GPU inference ($1.74\text{--}13.49$\,ms/alert) is slower than $0.022$\,ms CPU trees (\textsc{FLARE}).
+\end{enumerate}
+
+\section*{Ethical Considerations}
+
+All observational light curves (\texttt{ZTF-BTS}) and synthetic challenge benchmarks (\texttt{PLAsTiCC}) studied in this work are public astronomical datasets of extragalactic and stellar sky sources containing no human subjects, private personal data, or dual-use safety risks. Open-weight local deployment prevents leakage of pre-publication astronomical coordinates to external commercial endpoints, and our two-tier conformal + rule-verified design supports—rather than replaces—human astronomer oversight when allocating scarce spectroscopic telescope time.
+
+% Acknowledgments suppressed for anonymous ACL review.
+
+\bibliography{references}
+
+\newpage
+\appendix
+\onecolumn
+\input{appendix_body}
+
+\end{document}

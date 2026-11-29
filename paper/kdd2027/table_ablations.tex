@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Component ablations on ZTF-BTS (each row independently trained at $s=42$, Suite~S4; Sing.\ denotes $90\%$ singleton prediction rate). Non-DCTC conformal rules violate the $0.90$ WSCC target, removing flux patches drops singleton rate from $68.57\%$ to $56.44\%$, and removing CPVA collapses PVPR-Strict to $0.0000$.}
+\label{tab:ablations}
+\resizebox{0.99\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Variant & Macro-F1 & WSCC & Set & Sing. & OOD & PVPR \\
+\midrule
+\textbf{LUSTRE (Full, 1.5B)} & 0.8204 & 0.9229 & 1.36 & 0.6857 & 0.8434 & 0.9517 \\
+w/o Thin-QR Gate \& CF Submask & 0.7445 & 0.9280 & 1.64 & 0.6095 & 0.8248 & --- \\
+w/o Physics Lexical Prototypes & 0.7924 & 0.9075 & 1.56 & 0.5517 & 0.8429 & --- \\
+w/o Hierarchical Logit Adj. (HLA) & 0.8027 & 0.9306 & 1.34 & 0.7111 & 0.8187 & --- \\
+w/o Counterfactual PRV Alignment (CPVA) & 0.8243 & 0.9177 & 1.34 & 0.7086 & 0.8611 & 0.0000 \\
+w/o Continuous Flux Patch Stream & 0.8196 & 0.9357 & 1.63 & 0.5644 & 0.8680 & --- \\
+w/o Physical \& Host Context Stream & 0.1351 & 0.9781 & 5.52 & 0.0000 & 0.8594 & --- \\
+\midrule
+DCTC $\to$ Marginal Conformal & 0.8310 & 0.8972 & 1.00 & 1.0000 & 0.8529 & --- \\
+DCTC $\to$ RAPS Conformal & 0.7985 & 0.8766 & 1.02 & 0.9784 & 0.8725 & --- \\
+DCTC $\to$ Class-Mondrian Only & 0.8344 & 0.8946 & 1.27 & 0.7600 & 0.8644 & --- \\
+DCTC OOD $\to$ Latent Mahalanobis Only & 0.8037 & 0.9250 & 1.51 & 0.5410 & 0.8141 & --- \\
+DCTC OOD $\to$ Logit Conflict Only & 0.8269 & 0.9357 & 1.37 & 0.6832 & 0.8246 & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

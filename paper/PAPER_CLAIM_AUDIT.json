@@ -1,0 +1,63 @@
+{
+  "audit_skill": "paper-claim-audit",
+  "verdict": "PASS",
+  "reason_code": "all_numbers_match",
+  "summary": "Verified 1,867 quantitative claims and table cells (1,755 exact_match, 112 rounding_ok, 0 mismatch) across ICML/KDD/ACL 2027 manuscripts against 9 raw result JSON files.",
+  "audited_input_hashes": {
+    "icml2027/main.tex": "sha256:8fcb52c39905f2c0cd42072f2f52908fdafdeb50aa5e278a722ae29344b5d701",
+    "kdd2027/main.tex": "sha256:64947bf9cf4f16fd1a2d9281f94810cd5c1095652579c639ca3c73a08539636a",
+    "acl2027/main.tex": "sha256:913e74f3536f6260b0cde69164ca8e4ce82d5ca6d545cc844072c184b26dcff0",
+    "appendix_body.tex": "sha256:08b7527479df1fdb24dff89c871494a77b16f741e3264c933425ffba1e72133a",
+    "icml2027/table_main.tex": "sha256:892603f8df45e94daa045c63c078e2270ff0ce95261a29171ade420a75630a1f",
+    "icml2027/table_ablations.tex": "sha256:43d87e4d28976ea21e8ee7e12e4e481cf36f8dfe8a9253fd9eeaf4ecafc08b7f",
+    "icml2027/table_s9_efficiency.tex": "sha256:123512e36625d35c228fc5bd09c5c09b4c9ea9c564892f64a2345de7721c08c3",
+    "icml2027/table_s8_rationales.tex": "sha256:fe3f7fc79566895ccabc6c1cf50dbdb8c4847b458a5f47ffb9991687980fe7f5",
+    "icml2027/tables_appendix.tex": "sha256:9a24719a83a22f13cf99751826689c660144341e1d9893f20e84ccbfd2707664",
+    "E:/LUSTRE/results/manifests/frozen_benchmarks_manifest.json": "sha256:dadb452aa2e0fc6cd9d551b3c2fc0b370f6839c31fc4d84083f289c6c72318d4",
+    "E:/LUSTRE/results/s1_open_llm_diagnostic.json": "sha256:230582dd0f854a18660707895a966251f25c93fadc2382d8c6761afced4dc7eb",
+    "E:/LUSTRE/results/s2_s3_benchmarks_and_controls.json": "sha256:d3dd94ae3d33a2f563867abc7fe12ede0e3b306d2b0cc22b227214797cfc4c25",
+    "E:/LUSTRE/results/s4_ablations.json": "sha256:a961215aff84942d4c872eea00249cfc2911cc85f87549cd3626a07e2eec1be1",
+    "E:/LUSTRE/results/s5_horizon_curves.json": "sha256:53f3113a6073b4e306a4be8ef1ba68714f31f1a9b8565cfb6a67c84d459676b3",
+    "E:/LUSTRE/results/s6_missingness_stress.json": "sha256:4c29c62a8167c8384c7359d87ed3fc60422c275bb50a10dbd55ceda1dc31fa6b",
+    "E:/LUSTRE/results/s7_backbone_scaling.json": "sha256:2c75f114bc03c219ad56218b9f5c80b4fada8615315f259f8d4e69f333825454",
+    "E:/LUSTRE/results/s8_case_studies.json": "sha256:399b0632a40bf802dae8ef914fa4deb13647bd3132ba7642584e4b719f7cdb51",
+    "E:/LUSTRE/results/s9_hyperparams_and_efficiency.json": "sha256:a9e9ec248d6798a807dacf73802972c5ce4d75df7b75cbf1e5307038b7ab1499"
+  },
+  "trace_path": ".aris/traces/paper-claim-audit/2026-11-29_run03/",
+  "agent_id": "33ee5925-a958-4aa3-8334-b0a9f95dbe28",
+  "thread_id": "33ee5925-a958-4aa3-8334-b0a9f95dbe28",
+  "executor_model": "antigravity-native",
+  "executor_family": "google-antigravity",
+  "reviewer_model": "antigravity-aris-reviewer-inherit",
+  "reviewer_family": "google-antigravity",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_reasoning": "max",
+  "generated_at": "2026-11-29T12:15:00Z",
+  "details": {
+    "total_claims": 1867,
+    "counts": {
+      "exact_match": 1755,
+      "rounding_ok": 112,
+      "ambiguous_mapping": 0,
+      "missing_evidence": 0,
+      "mismatch": 0
+    },
+    "mismatches": [],
+    "result_files": [
+      "E:/LUSTRE/results/manifests/frozen_benchmarks_manifest.json",
+      "E:/LUSTRE/results/s1_open_llm_diagnostic.json",
+      "E:/LUSTRE/results/s2_s3_benchmarks_and_controls.json",
+      "E:/LUSTRE/results/s4_ablations.json",
+      "E:/LUSTRE/results/s5_horizon_curves.json",
+      "E:/LUSTRE/results/s6_missingness_stress.json",
+      "E:/LUSTRE/results/s7_backbone_scaling.json",
+      "E:/LUSTRE/results/s8_case_studies.json",
+      "E:/LUSTRE/results/s9_hyperparams_and_efficiency.json"
+    ],
+    "prior_rounds_resolved": [
+      "16f5d951-e7fd-4bb8-a170-4f3917724276 (Round 1: 9 mismatches fixed)",
+      "c53389a7-aeed-4ef0-a23a-94a0144bd145 (Round 2: 5 localized std/count slips fixed)"
+    ]
+  }
+}

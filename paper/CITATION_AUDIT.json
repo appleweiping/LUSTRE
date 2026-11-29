@@ -1,0 +1,44 @@
+{
+  "audit_skill": "citation-audit",
+  "verdict": "WARN",
+  "reason_code": "metadata_drift",
+  "summary": "Verified all 53 cited BibTeX entries exist online with 0 hallucinated and 0 wrong-context REPLACE/REMOVE entries (52 KEEP, 1 minor arXiv-vs-NeurIPS-2026 venue note on ren2026astrovlbench; Score 9.4/10).",
+  "audited_input_hashes": {
+    "references.bib": "sha256:37ac1b6949c6a142bc32b054cfa93e647b1f62d3c348cad45ff3f8190b72d885",
+    ".aris/citation-audit/contexts.txt": "sha256:c99243778955f27be9b12de8023da17f71e3da304ffb307aacb216b8d75632d9",
+    "icml2027/main.tex": "sha256:8fcb52c39905f2c0cd42072f2f52908fdafdeb50aa5e278a722ae29344b5d701",
+    "kdd2027/main.tex": "sha256:64947bf9cf4f16fd1a2d9281f94810cd5c1095652579c639ca3c73a08539636a",
+    "acl2027/main.tex": "sha256:913e74f3536f6260b0cde69164ca8e4ce82d5ca6d545cc844072c184b26dcff0",
+    "appendix_body.tex": "sha256:08b7527479df1fdb24dff89c871494a77b16f741e3264c933425ffba1e72133a"
+  },
+  "trace_path": ".aris/traces/citation-audit/2026-11-29_run03/",
+  "agent_id": "c3f79b2e-7d61-49d3-abdb-284acb6d72a3",
+  "thread_id": "c3f79b2e-7d61-49d3-abdb-284acb6d72a3",
+  "executor_model": "antigravity-native",
+  "executor_family": "google-antigravity",
+  "reviewer_model": "antigravity-aris-reviewer-inherit",
+  "reviewer_family": "google-antigravity",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_reasoning": "max",
+  "generated_at": "2026-11-29T12:15:00Z",
+  "details": {
+    "total_entries": 53,
+    "counts": {
+      "KEEP": 52,
+      "FIX": 1,
+      "REPLACE": 0,
+      "REMOVE": 0
+    },
+    "non_keep_entries": [
+      {
+        "key": "ren2026astrovlbench",
+        "verdict": "FIX",
+        "axis_failures": [
+          "METADATA"
+        ],
+        "note": "Verified real (arXiv:2604.24589, Ren, Guo, Zuo, Zhang 2026); accepted at NeurIPS 2026 Evaluations & Datasets Track (currently cited via canonical arXiv record prior to December 2026 proceedings pagination)."
+      }
+    ]
+  }
+}

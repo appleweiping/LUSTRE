@@ -1,0 +1,40 @@
+{
+  "audit_skill": "kill-argument",
+  "verdict": "WARN",
+  "reason_code": "research_level_open_problems_documented_in_limitations",
+  "summary": "Two-thread adversarial review verified K3b attribution & WFD coverage are answered in text, while surfacing PRV circularity and <2% tail-class lm_head drift as documented open research limitations.",
+  "audited_input_hashes": {
+    "icml2027/main.tex": "sha256:8fcb52c39905f2c0cd42072f2f52908fdafdeb50aa5e278a722ae29344b5d701",
+    "kdd2027/main.tex": "sha256:64947bf9cf4f16fd1a2d9281f94810cd5c1095652579c639ca3c73a08539636a",
+    "acl2027/main.tex": "sha256:913e74f3536f6260b0cde69164ca8e4ce82d5ca6d545cc844072c184b26dcff0",
+    "appendix_body.tex": "sha256:08b7527479df1fdb24dff89c871494a77b16f741e3264c933425ffba1e72133a",
+    "references.bib": "sha256:37ac1b6949c6a142bc32b054cfa93e647b1f62d3c348cad45ff3f8190b72d885",
+    "icml2027/main.pdf": "sha256:26adfd2d8705664bbe8fa0596e25881ed0b3020ae4aaf422e32568dabb6ca553",
+    "kdd2027/main.pdf": "sha256:d2fdb0a7f8a33603ae12caf2bc860f55728865e1273675d7bd4899bf24e7b241",
+    "acl2027/main.pdf": "sha256:3058b3a697f07174f2a3a6808d04b71ca57a8e1ad4d2645bf28751eb6ad70849"
+  },
+  "trace_path": ".aris/traces/kill-argument/2026-11-29_run02/",
+  "agent_id": "0f8c258c-cc50-4a01-9287-f6369fe0e137",
+  "thread_id": "0f8c258c-cc50-4a01-9287-f6369fe0e137",
+  "executor_model": "antigravity-native",
+  "executor_family": "google-antigravity",
+  "reviewer_model": "antigravity-aris-reviewer-inherit",
+  "reviewer_family": "google-antigravity",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_reasoning": "max",
+  "generated_at": "2026-11-29T12:15:00Z",
+  "details": {
+    "attack_thread_id": "a0c451c3-5072-4d03-b7bc-5f3f40a196ef",
+    "defense_thread_id": "0f8c258c-cc50-4a01-9287-f6369fe0e137",
+    "counts": {
+      "answered_by_current_text": 3,
+      "partially_answered": 3,
+      "still_unresolved_research_open_problems_in_limitations": 2
+    },
+    "top_action_items_status": [
+      "Writing-level abstract/caption/table-lead scoping (P_1, P_2, P_3, P_5): APPLIED in final revision and verified by Round-3 Paper Claim Auditor (8.5/10 PASS).",
+      "Research-level open problems (P_4 blinded human astronomer user study; P_6 token-level HLA logit adjustment on <2% tail classes): RECORDED explicitly in Conclusions, ACL Limitations, and Appendices B/E/F per kill-argument protocol."
+    ]
+  }
+}

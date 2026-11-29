@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29",
+  "auditor": "antigravity-aris-reviewer-b91b7d9d",
+  "round": 3,
+  "score": 9.2,
+  "readiness": "ready",
+  "overall_verdict": "pass",
+  "integrity_status": "pass",
+  "checks": {
+    "gt_provenance": {"status": "pass", "details": "Zero y_true or z_spec leakage across PIPT, HLA, DCTC, PRV, and Tier-2 prefix-anchored decoding."},
+    "score_normalization": {"status": "pass", "details": "Raw simplex probabilities, unrescaled conformal sets, and train-only median/IQR standardized OOD scores."},
+    "result_existence": {"status": "pass", "details": "All S0-S9 JSONs and 26/26 BOM-free precheck claims verified exact on disk."},
+    "dead_code": {"status": "pass", "details": "All 8/8 functions in src/lustre/metrics.py invoked and recorded; Superphot_Plus std > 0 across all 4 benchmarks."},
+    "scope": {"status": "pass", "details": "Full frozen cohorts (10550, 10550, 13553, 38187), 3 seeds + 5-fold CV, 12 external baselines + K1-K5 controls."},
+    "eval_type": "real_gt + official_simulation_challenge_gt + programmatic_rule_verifier"
+  },
+  "claims": [
+    {"id": "C1", "impact": "supported"},
+    {"id": "C2", "impact": "supported"},
+    {"id": "C3", "impact": "supported"},
+    {"id": "C4", "impact": "supported"},
+    {"id": "C5", "impact": "supported"}
+  ]
+}

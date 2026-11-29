@@ -1,0 +1,950 @@
+{
+  "drop_0_blocks": {
+    "FLARE": {
+      "classification": {
+        "macro_f1": 0.82,
+        "balanced_acc": 0.8306,
+        "accuracy": 0.9098,
+        "rare_macro_f1": 0.6467,
+        "macro_auprc": 0.8328,
+        "ece": 0.0116,
+        "brier": 0.1372,
+        "per_class_f1": {
+          "SN Ia": 0.9473,
+          "SN CC": 0.8312,
+          "SLSN": 0.566,
+          "TDE": 0.7273,
+          "AGN": 0.9167,
+          "CV": 0.9318
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8997,
+        "worst_class_coverage": 0.888,
+        "worst_stratum_coverage": 0.8997,
+        "mean_set_size": 1.2076,
+        "singleton_rate": 0.814,
+        "per_class_coverage": {
+          "SN Ia": 0.8985,
+          "SN CC": 0.888,
+          "SLSN": 0.9583,
+          "TDE": 0.9,
+          "AGN": 0.9211,
+          "CV": 0.9778
+        },
+        "per_stratum_coverage": {
+          "1": 0.8997,
+          "2": 0.8997
+        }
+      },
+      "ood": {}
+    },
+    "ATAT_LA": {
+      "classification": {
+        "macro_f1": 0.7364,
+        "balanced_acc": 0.8509,
+        "accuracy": 0.8794,
+        "rare_macro_f1": 0.4903,
+        "macro_auprc": 0.8459,
+        "ece": 0.0449,
+        "brier": 0.1891,
+        "per_class_f1": {
+          "SN Ia": 0.9282,
+          "SN CC": 0.82,
+          "SLSN": 0.4,
+          "TDE": 0.5806,
+          "AGN": 0.8267,
+          "CV": 0.8627
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8971,
+        "worst_class_coverage": 0.8864,
+        "worst_stratum_coverage": 0.8954,
+        "mean_set_size": 1.3441,
+        "singleton_rate": 0.7029,
+        "per_class_coverage": {
+          "SN Ia": 0.8864,
+          "SN CC": 0.901,
+          "SLSN": 1.0,
+          "TDE": 1.0,
+          "AGN": 0.9737,
+          "CV": 0.9778
+        },
+        "per_stratum_coverage": {
+          "1": 0.8954,
+          "2": 0.9023
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_wo_QR_Gate": {
+      "classification": {
+        "macro_f1": 0.829,
+        "balanced_acc": 0.8341,
+        "accuracy": 0.9016,
+        "rare_macro_f1": 0.6886,
+        "macro_auprc": 0.872,
+        "ece": 0.0182,
+        "brier": 0.1439,
+        "per_class_f1": {
+          "SN Ia": 0.9386,
+          "SN CC": 0.8172,
+          "SLSN": 0.6154,
+          "TDE": 0.7619,
+          "AGN": 0.9315,
+          "CV": 0.9091
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9308,
+        "worst_class_coverage": 0.9274,
+        "worst_stratum_coverage": 0.928,
+        "mean_set_size": 1.3727,
+        "singleton_rate": 0.7263,
+        "per_class_coverage": {
+          "SN Ia": 0.9274,
+          "SN CC": 0.9297,
+          "SLSN": 0.9583,
+          "TDE": 1.0,
+          "AGN": 0.9737,
+          "CV": 0.9556
+        },
+        "per_stratum_coverage": {
+          "1": 0.9317,
+          "2": 0.928
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_Full": {
+      "classification": {
+        "macro_f1": 0.7989,
+        "balanced_acc": 0.7926,
+        "accuracy": 0.8908,
+        "rare_macro_f1": 0.6133,
+        "macro_auprc": 0.8465,
+        "ece": 0.0099,
+        "brier": 0.1659,
+        "per_class_f1": {
+          "SN Ia": 0.9316,
+          "SN CC": 0.8088,
+          "SLSN": 0.4898,
+          "TDE": 0.7368,
+          "AGN": 0.9067,
+          "CV": 0.9195
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9244,
+        "worst_class_coverage": 0.919,
+        "worst_stratum_coverage": 0.9233,
+        "mean_set_size": 1.7035,
+        "singleton_rate": 0.5638,
+        "per_class_coverage": {
+          "SN Ia": 0.919,
+          "SN CC": 0.9271,
+          "SLSN": 1.0,
+          "TDE": 1.0,
+          "AGN": 0.9211,
+          "CV": 0.9778
+        },
+        "per_stratum_coverage": {
+          "1": 0.9233,
+          "2": 0.928
+        }
+      },
+      "ood": {}
+    }
+  },
+  "drop_1_blocks": {
+    "FLARE": {
+      "classification": {
+        "macro_f1": 0.8099,
+        "balanced_acc": 0.8196,
+        "accuracy": 0.9079,
+        "rare_macro_f1": 0.6424,
+        "macro_auprc": 0.8239,
+        "ece": 0.0184,
+        "brier": 0.1453,
+        "per_class_f1": {
+          "SN Ia": 0.9464,
+          "SN CC": 0.8292,
+          "SLSN": 0.6182,
+          "TDE": 0.6667,
+          "AGN": 0.8919,
+          "CV": 0.907
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8908,
+        "worst_class_coverage": 0.8802,
+        "worst_stratum_coverage": 0.8889,
+        "mean_set_size": 1.2502,
+        "singleton_rate": 0.7752,
+        "per_class_coverage": {
+          "SN Ia": 0.8892,
+          "SN CC": 0.8802,
+          "SLSN": 0.9583,
+          "TDE": 0.9,
+          "AGN": 0.9211,
+          "CV": 0.9556
+        },
+        "per_stratum_coverage": {
+          "0": 0.8889,
+          "1": 0.8908
+        }
+      },
+      "ood": {}
+    },
+    "ATAT_LA": {
+      "classification": {
+        "macro_f1": 0.7011,
+        "balanced_acc": 0.8219,
+        "accuracy": 0.8654,
+        "rare_macro_f1": 0.4669,
+        "macro_auprc": 0.7982,
+        "ece": 0.0576,
+        "brier": 0.2092,
+        "per_class_f1": {
+          "SN Ia": 0.9208,
+          "SN CC": 0.801,
+          "SLSN": 0.4337,
+          "TDE": 0.5,
+          "AGN": 0.7397,
+          "CV": 0.8113
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8825,
+        "worst_class_coverage": 0.8672,
+        "worst_stratum_coverage": 0.7778,
+        "mean_set_size": 1.3486,
+        "singleton_rate": 0.7035,
+        "per_class_coverage": {
+          "SN Ia": 0.8771,
+          "SN CC": 0.8672,
+          "SLSN": 1.0,
+          "TDE": 1.0,
+          "AGN": 0.9737,
+          "CV": 0.9778
+        },
+        "per_stratum_coverage": {
+          "0": 0.7778,
+          "1": 0.8844
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_wo_QR_Gate": {
+      "classification": {
+        "macro_f1": 0.7715,
+        "balanced_acc": 0.7811,
+        "accuracy": 0.8883,
+        "rare_macro_f1": 0.6599,
+        "macro_auprc": 0.8554,
+        "ece": 0.0145,
+        "brier": 0.1664,
+        "per_class_f1": {
+          "SN Ia": 0.9341,
+          "SN CC": 0.802,
+          "SLSN": 0.6531,
+          "TDE": 0.6667,
+          "AGN": 0.6866,
+          "CV": 0.8864
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9251,
+        "worst_class_coverage": 0.9199,
+        "worst_stratum_coverage": 0.9251,
+        "mean_set_size": 1.4502,
+        "singleton_rate": 0.6971,
+        "per_class_coverage": {
+          "SN Ia": 0.9199,
+          "SN CC": 0.9271,
+          "SLSN": 0.9583,
+          "TDE": 1.0,
+          "AGN": 0.9737,
+          "CV": 0.9556
+        },
+        "per_stratum_coverage": {
+          "0": 0.9259,
+          "1": 0.9251
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_Full": {
+      "classification": {
+        "macro_f1": 0.7827,
+        "balanced_acc": 0.7724,
+        "accuracy": 0.8876,
+        "rare_macro_f1": 0.5958,
+        "macro_auprc": 0.8351,
+        "ece": 0.0192,
+        "brier": 0.1714,
+        "per_class_f1": {
+          "SN Ia": 0.9297,
+          "SN CC": 0.8054,
+          "SLSN": 0.56,
+          "TDE": 0.6316,
+          "AGN": 0.8732,
+          "CV": 0.8966
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9257,
+        "worst_class_coverage": 0.9167,
+        "worst_stratum_coverage": 0.9251,
+        "mean_set_size": 1.8292,
+        "singleton_rate": 0.5117,
+        "per_class_coverage": {
+          "SN Ia": 0.9218,
+          "SN CC": 0.9167,
+          "SLSN": 1.0,
+          "TDE": 1.0,
+          "AGN": 1.0,
+          "CV": 0.9778
+        },
+        "per_stratum_coverage": {
+          "0": 0.963,
+          "1": 0.9251
+        }
+      },
+      "ood": {}
+    }
+  },
+  "drop_2_blocks": {
+    "FLARE": {
+      "classification": {
+        "macro_f1": 0.7741,
+        "balanced_acc": 0.7729,
+        "accuracy": 0.8965,
+        "rare_macro_f1": 0.6039,
+        "macro_auprc": 0.8023,
+        "ece": 0.0209,
+        "brier": 0.1559,
+        "per_class_f1": {
+          "SN Ia": 0.9423,
+          "SN CC": 0.8103,
+          "SLSN": 0.5714,
+          "TDE": 0.6364,
+          "AGN": 0.806,
+          "CV": 0.878
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8883,
+        "worst_class_coverage": 0.8802,
+        "worst_stratum_coverage": 0.8686,
+        "mean_set_size": 1.3206,
+        "singleton_rate": 0.7213,
+        "per_class_coverage": {
+          "SN Ia": 0.8873,
+          "SN CC": 0.8802,
+          "SLSN": 0.9583,
+          "TDE": 0.9,
+          "AGN": 0.9211,
+          "CV": 0.9111
+        },
+        "per_stratum_coverage": {
+          "0": 0.8686,
+          "1": 0.8901
+        }
+      },
+      "ood": {}
+    },
+    "ATAT_LA": {
+      "classification": {
+        "macro_f1": 0.6222,
+        "balanced_acc": 0.7028,
+        "accuracy": 0.8489,
+        "rare_macro_f1": 0.3824,
+        "macro_auprc": 0.684,
+        "ece": 0.0733,
+        "brier": 0.2357,
+        "per_class_f1": {
+          "SN Ia": 0.9171,
+          "SN CC": 0.7851,
+          "SLSN": 0.3838,
+          "TDE": 0.381,
+          "AGN": 0.5938,
+          "CV": 0.6726
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8705,
+        "worst_class_coverage": 0.7105,
+        "worst_stratum_coverage": 0.8394,
+        "mean_set_size": 1.3549,
+        "singleton_rate": 0.7029,
+        "per_class_coverage": {
+          "SN Ia": 0.8836,
+          "SN CC": 0.8438,
+          "SLSN": 0.9583,
+          "TDE": 1.0,
+          "AGN": 0.7105,
+          "CV": 0.8444
+        },
+        "per_stratum_coverage": {
+          "0": 0.8394,
+          "1": 0.8734
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_wo_QR_Gate": {
+      "classification": {
+        "macro_f1": 0.6384,
+        "balanced_acc": 0.6039,
+        "accuracy": 0.8705,
+        "rare_macro_f1": 0.375,
+        "macro_auprc": 0.7114,
+        "ece": 0.0275,
+        "brier": 0.19,
+        "per_class_f1": {
+          "SN Ia": 0.9315,
+          "SN CC": 0.7822,
+          "SLSN": 0.375,
+          "TDE": 0.375,
+          "AGN": 0.6667,
+          "CV": 0.7
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9156,
+        "worst_class_coverage": 0.7895,
+        "worst_stratum_coverage": 0.9145,
+        "mean_set_size": 1.4463,
+        "singleton_rate": 0.687,
+        "per_class_coverage": {
+          "SN Ia": 0.9162,
+          "SN CC": 0.9219,
+          "SLSN": 0.9583,
+          "TDE": 1.0,
+          "AGN": 0.7895,
+          "CV": 0.9111
+        },
+        "per_stratum_coverage": {
+          "0": 0.927,
+          "1": 0.9145
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_Full": {
+      "classification": {
+        "macro_f1": 0.7384,
+        "balanced_acc": 0.7169,
+        "accuracy": 0.8813,
+        "rare_macro_f1": 0.5045,
+        "macro_auprc": 0.7749,
+        "ece": 0.0148,
+        "brier": 0.1812,
+        "per_class_f1": {
+          "SN Ia": 0.9295,
+          "SN CC": 0.7905,
+          "SLSN": 0.5091,
+          "TDE": 0.5,
+          "AGN": 0.7941,
+          "CV": 0.907
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9244,
+        "worst_class_coverage": 0.9,
+        "worst_stratum_coverage": 0.9214,
+        "mean_set_size": 1.8406,
+        "singleton_rate": 0.5054,
+        "per_class_coverage": {
+          "SN Ia": 0.9274,
+          "SN CC": 0.9115,
+          "SLSN": 1.0,
+          "TDE": 0.9,
+          "AGN": 0.9474,
+          "CV": 0.9111
+        },
+        "per_stratum_coverage": {
+          "0": 0.9562,
+          "1": 0.9214
+        }
+      },
+      "ood": {}
+    }
+  },
+  "drop_3_blocks": {
+    "FLARE": {
+      "classification": {
+        "macro_f1": 0.6659,
+        "balanced_acc": 0.6611,
+        "accuracy": 0.8825,
+        "rare_macro_f1": 0.4191,
+        "macro_auprc": 0.7082,
+        "ece": 0.0237,
+        "brier": 0.1757,
+        "per_class_f1": {
+          "SN Ia": 0.9393,
+          "SN CC": 0.7958,
+          "SLSN": 0.4746,
+          "TDE": 0.3636,
+          "AGN": 0.5714,
+          "CV": 0.8506
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8794,
+        "worst_class_coverage": 0.7632,
+        "worst_stratum_coverage": 0.8442,
+        "mean_set_size": 1.4241,
+        "singleton_rate": 0.619,
+        "per_class_coverage": {
+          "SN Ia": 0.8836,
+          "SN CC": 0.8724,
+          "SLSN": 0.9583,
+          "TDE": 0.9,
+          "AGN": 0.7632,
+          "CV": 0.8889
+        },
+        "per_stratum_coverage": {
+          "0": 0.8442,
+          "1": 0.894
+        }
+      },
+      "ood": {}
+    },
+    "ATAT_LA": {
+      "classification": {
+        "macro_f1": 0.5211,
+        "balanced_acc": 0.6168,
+        "accuracy": 0.8286,
+        "rare_macro_f1": 0.2604,
+        "macro_auprc": 0.5896,
+        "ece": 0.0944,
+        "brier": 0.2751,
+        "per_class_f1": {
+          "SN Ia": 0.9113,
+          "SN CC": 0.7627,
+          "SLSN": 0.3303,
+          "TDE": 0.1905,
+          "AGN": 0.3333,
+          "CV": 0.5985
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8533,
+        "worst_class_coverage": 0.5,
+        "worst_stratum_coverage": 0.8203,
+        "mean_set_size": 1.3714,
+        "singleton_rate": 0.6883,
+        "per_class_coverage": {
+          "SN Ia": 0.878,
+          "SN CC": 0.8099,
+          "SLSN": 0.9583,
+          "TDE": 0.7,
+          "AGN": 0.5,
+          "CV": 0.9111
+        },
+        "per_stratum_coverage": {
+          "0": 0.8203,
+          "1": 0.867
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_wo_QR_Gate": {
+      "classification": {
+        "macro_f1": 0.5745,
+        "balanced_acc": 0.5171,
+        "accuracy": 0.8565,
+        "rare_macro_f1": 0.3938,
+        "macro_auprc": 0.6103,
+        "ece": 0.0374,
+        "brier": 0.2215,
+        "per_class_f1": {
+          "SN Ia": 0.9277,
+          "SN CC": 0.7622,
+          "SLSN": 0.359,
+          "TDE": 0.4286,
+          "AGN": 0.4138,
+          "CV": 0.5556
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8997,
+        "worst_class_coverage": 0.5789,
+        "worst_stratum_coverage": 0.8983,
+        "mean_set_size": 1.4444,
+        "singleton_rate": 0.6863,
+        "per_class_coverage": {
+          "SN Ia": 0.9134,
+          "SN CC": 0.9036,
+          "SLSN": 0.9167,
+          "TDE": 0.7,
+          "AGN": 0.5789,
+          "CV": 0.8444
+        },
+        "per_stratum_coverage": {
+          "0": 0.8983,
+          "1": 0.9003
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_Full": {
+      "classification": {
+        "macro_f1": 0.624,
+        "balanced_acc": 0.5789,
+        "accuracy": 0.8667,
+        "rare_macro_f1": 0.3582,
+        "macro_auprc": 0.7009,
+        "ece": 0.0263,
+        "brier": 0.1964,
+        "per_class_f1": {
+          "SN Ia": 0.9279,
+          "SN CC": 0.7688,
+          "SLSN": 0.383,
+          "TDE": 0.3333,
+          "AGN": 0.5263,
+          "CV": 0.8046
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9206,
+        "worst_class_coverage": 0.8,
+        "worst_stratum_coverage": 0.9173,
+        "mean_set_size": 1.8324,
+        "singleton_rate": 0.5308,
+        "per_class_coverage": {
+          "SN Ia": 0.9358,
+          "SN CC": 0.8854,
+          "SLSN": 0.9583,
+          "TDE": 0.8,
+          "AGN": 0.8947,
+          "CV": 0.8889
+        },
+        "per_stratum_coverage": {
+          "0": 0.9286,
+          "1": 0.9173
+        }
+      },
+      "ood": {}
+    }
+  },
+  "drop_4_blocks": {
+    "FLARE": {
+      "classification": {
+        "macro_f1": 0.5643,
+        "balanced_acc": 0.581,
+        "accuracy": 0.861,
+        "rare_macro_f1": 0.3688,
+        "macro_auprc": 0.6375,
+        "ece": 0.0236,
+        "brier": 0.2028,
+        "per_class_f1": {
+          "SN Ia": 0.9323,
+          "SN CC": 0.7652,
+          "SLSN": 0.3846,
+          "TDE": 0.3529,
+          "AGN": 0.1463,
+          "CV": 0.8046
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8597,
+        "worst_class_coverage": 0.5526,
+        "worst_stratum_coverage": 0.8597,
+        "mean_set_size": 1.5835,
+        "singleton_rate": 0.4635,
+        "per_class_coverage": {
+          "SN Ia": 0.8706,
+          "SN CC": 0.8464,
+          "SLSN": 1.0,
+          "TDE": 0.9,
+          "AGN": 0.5526,
+          "CV": 0.8889
+        },
+        "per_stratum_coverage": {
+          "0": 0.8597
+        }
+      },
+      "ood": {}
+    },
+    "ATAT_LA": {
+      "classification": {
+        "macro_f1": 0.4053,
+        "balanced_acc": 0.5427,
+        "accuracy": 0.8025,
+        "rare_macro_f1": 0.1473,
+        "macro_auprc": 0.4889,
+        "ece": 0.1148,
+        "brier": 0.3182,
+        "per_class_f1": {
+          "SN Ia": 0.8998,
+          "SN CC": 0.7344,
+          "SLSN": 0.2946,
+          "TDE": 0.0,
+          "AGN": 0.0,
+          "CV": 0.5031
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8229,
+        "worst_class_coverage": 0.0789,
+        "worst_stratum_coverage": 0.8229,
+        "mean_set_size": 1.3435,
+        "singleton_rate": 0.6984,
+        "per_class_coverage": {
+          "SN Ia": 0.8603,
+          "SN CC": 0.7786,
+          "SLSN": 0.9167,
+          "TDE": 0.8,
+          "AGN": 0.0789,
+          "CV": 0.8889
+        },
+        "per_stratum_coverage": {
+          "0": 0.8229
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_wo_QR_Gate": {
+      "classification": {
+        "macro_f1": 0.2769,
+        "balanced_acc": 0.2959,
+        "accuracy": 0.8387,
+        "rare_macro_f1": 0.0,
+        "macro_auprc": 0.5335,
+        "ece": 0.0571,
+        "brier": 0.2558,
+        "per_class_f1": {
+          "SN Ia": 0.929,
+          "SN CC": 0.7326,
+          "SLSN": 0.0,
+          "TDE": 0.0,
+          "AGN": 0.0,
+          "CV": 0.0
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8883,
+        "worst_class_coverage": 0.0263,
+        "worst_stratum_coverage": 0.8883,
+        "mean_set_size": 1.2508,
+        "singleton_rate": 0.76,
+        "per_class_coverage": {
+          "SN Ia": 0.9181,
+          "SN CC": 0.9375,
+          "SLSN": 0.875,
+          "TDE": 0.2,
+          "AGN": 0.0263,
+          "CV": 0.6444
+        },
+        "per_stratum_coverage": {
+          "0": 0.8883
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_Full": {
+      "classification": {
+        "macro_f1": 0.462,
+        "balanced_acc": 0.4536,
+        "accuracy": 0.8559,
+        "rare_macro_f1": 0.1522,
+        "macro_auprc": 0.6256,
+        "ece": 0.0344,
+        "brier": 0.2151,
+        "per_class_f1": {
+          "SN Ia": 0.9275,
+          "SN CC": 0.7503,
+          "SLSN": 0.3043,
+          "TDE": 0.0,
+          "AGN": 0.0,
+          "CV": 0.7901
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9168,
+        "worst_class_coverage": 0.8,
+        "worst_stratum_coverage": 0.9168,
+        "mean_set_size": 1.7886,
+        "singleton_rate": 0.5498,
+        "per_class_coverage": {
+          "SN Ia": 0.9432,
+          "SN CC": 0.8568,
+          "SLSN": 0.9583,
+          "TDE": 0.8,
+          "AGN": 0.8421,
+          "CV": 0.8667
+        },
+        "per_stratum_coverage": {
+          "0": 0.9168
+        }
+      },
+      "ood": {}
+    }
+  },
+  "adversarial_prior_inversion": {
+    "FLARE": {
+      "classification": {
+        "macro_f1": 0.7905,
+        "balanced_acc": 0.8158,
+        "accuracy": 0.8997,
+        "rare_macro_f1": 0.5789,
+        "macro_auprc": 0.8134,
+        "ece": 0.0246,
+        "brier": 0.1533,
+        "per_class_f1": {
+          "SN Ia": 0.9441,
+          "SN CC": 0.8054,
+          "SLSN": 0.4912,
+          "TDE": 0.6667,
+          "AGN": 0.9041,
+          "CV": 0.9318
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8883,
+        "worst_class_coverage": 0.8542,
+        "worst_stratum_coverage": 0.8723,
+        "mean_set_size": 1.4171,
+        "singleton_rate": 0.6178,
+        "per_class_coverage": {
+          "SN Ia": 0.8948,
+          "SN CC": 0.8542,
+          "SLSN": 0.9167,
+          "TDE": 0.9,
+          "AGN": 0.9211,
+          "CV": 0.9778
+        },
+        "per_stratum_coverage": {
+          "0": 0.8799,
+          "1": 0.892,
+          "2": 0.8723
+        }
+      },
+      "ood": {}
+    },
+    "ATAT_LA": {
+      "classification": {
+        "macro_f1": 0.6673,
+        "balanced_acc": 0.8412,
+        "accuracy": 0.8356,
+        "rare_macro_f1": 0.4379,
+        "macro_auprc": 0.7982,
+        "ece": 0.0806,
+        "brier": 0.2571,
+        "per_class_f1": {
+          "SN Ia": 0.903,
+          "SN CC": 0.7669,
+          "SLSN": 0.3303,
+          "TDE": 0.5455,
+          "AGN": 0.7654,
+          "CV": 0.6929
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.8571,
+        "worst_class_coverage": 0.8151,
+        "worst_stratum_coverage": 0.8458,
+        "mean_set_size": 1.4356,
+        "singleton_rate": 0.6317,
+        "per_class_coverage": {
+          "SN Ia": 0.8594,
+          "SN CC": 0.8151,
+          "SLSN": 0.9583,
+          "TDE": 1.0,
+          "AGN": 0.9737,
+          "CV": 0.9778
+        },
+        "per_stratum_coverage": {
+          "0": 0.8769,
+          "1": 0.8458,
+          "2": 0.9255
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_wo_QR_Gate": {
+      "classification": {
+        "macro_f1": 0.6944,
+        "balanced_acc": 0.7299,
+        "accuracy": 0.8813,
+        "rare_macro_f1": 0.405,
+        "macro_auprc": 0.7645,
+        "ece": 0.0252,
+        "brier": 0.1769,
+        "per_class_f1": {
+          "SN Ia": 0.9323,
+          "SN CC": 0.7915,
+          "SLSN": 0.1143,
+          "TDE": 0.6957,
+          "AGN": 0.7907,
+          "CV": 0.8421
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.92,
+        "worst_class_coverage": 0.8333,
+        "worst_stratum_coverage": 0.9085,
+        "mean_set_size": 1.4794,
+        "singleton_rate": 0.6781,
+        "per_class_coverage": {
+          "SN Ia": 0.9292,
+          "SN CC": 0.888,
+          "SLSN": 0.8333,
+          "TDE": 1.0,
+          "AGN": 0.9737,
+          "CV": 0.9556
+        },
+        "per_stratum_coverage": {
+          "0": 0.9489,
+          "1": 0.9085,
+          "2": 0.9574
+        }
+      },
+      "ood": {}
+    },
+    "LUSTRE_Full": {
+      "classification": {
+        "macro_f1": 0.7613,
+        "balanced_acc": 0.7444,
+        "accuracy": 0.8819,
+        "rare_macro_f1": 0.5148,
+        "macro_auprc": 0.7976,
+        "ece": 0.0174,
+        "brier": 0.1756,
+        "per_class_f1": {
+          "SN Ia": 0.9279,
+          "SN CC": 0.7854,
+          "SLSN": 0.2927,
+          "TDE": 0.7368,
+          "AGN": 0.8947,
+          "CV": 0.9302
+        }
+      },
+      "conformal": {
+        "marginal_coverage": 0.9225,
+        "worst_class_coverage": 0.8828,
+        "worst_stratum_coverage": 0.9164,
+        "mean_set_size": 1.8,
+        "singleton_rate": 0.5079,
+        "per_class_coverage": {
+          "SN Ia": 0.933,
+          "SN CC": 0.8828,
+          "SLSN": 0.9583,
+          "TDE": 1.0,
+          "AGN": 0.9211,
+          "CV": 0.9778
+        },
+        "per_stratum_coverage": {
+          "0": 0.9429,
+          "1": 0.9164,
+          "2": 0.9255
+        }
+      },
+      "ood": {}
+    }
+  }
+}

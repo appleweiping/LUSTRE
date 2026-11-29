@@ -1,0 +1,6267 @@
+{
+  "Qwen2.5-0.5B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.0688,
+      "balanced_acc": 0.1277,
+      "accuracy": 0.1676,
+      "rare_macro_f1": 0.012,
+      "macro_auprc": 0.1595,
+      "ece": 0.5046,
+      "brier": 1.06,
+      "per_class_f1": {
+        "SN Ia": 0.3351,
+        "SN CC": 0.0,
+        "SLSN": 0.024,
+        "TDE": 0.0,
+        "AGN": 0.0212,
+        "CV": 0.0328
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6959,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6906,
+      "mean_set_size": 2.374,
+      "singleton_rate": 0.0152,
+      "per_class_coverage": {
+        "SN Ia": 0.9888,
+        "SN CC": 0.0,
+        "SLSN": 0.9583,
+        "TDE": 0.0,
+        "AGN": 0.2632,
+        "CV": 0.0222
+      },
+      "per_stratum_coverage": {
+        "1": 0.6906,
+        "2": 0.7121
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3736,
+        "auroc_ci95": [
+          0.2959,
+          0.4527
+        ],
+        "auprc": 0.0264,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0566,
+        "tpr_at_10pct_far": 0.0566,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.016
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3869,
+        "auroc_ci95": [
+          0.2915,
+          0.4802
+        ],
+        "auprc": 0.0191,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0541,
+        "tpr_at_10pct_far": 0.0541,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.012
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3427,
+        "auroc_ci95": [
+          0.2192,
+          0.4784
+        ],
+        "auprc": 0.0098,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0305,
+      "pvpr_at_correct": 0.0013,
+      "axis_measurement_fidelity": 0.2085,
+      "axis_morphological_consistency": 0.5505,
+      "axis_pitfall_immunity": 0.9798,
+      "axis_missingness_invariance": 0.9092,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1289,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1330,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1415,
+        "PI_OFF_NUCLEAR_TDE": 53,
+        "MF_SPAN_MISMATCH": 4,
+        "MI_HIGH_MASK_SENSITIVITY": 18,
+        "MF_IDENTITY_OR_MJD_LEAK": 3,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1
+      }
+    },
+    "sample_rationales": [
+      "19.2d,g,19.78+/-0.13) (+19.3d,r,19.98+/-0.10) (+19.4d,g,19.98+/-0.09) (+19.5d,r,1",
+      "Based on the provided external context and photometry data, the most likely classification for this astronomical transient is:\n\nTDE\n\nThe key points that support this classification include:\n- The host offset arcsec value (8.987) suggests it's an early-type transient.\n- The host radial velocity magnitude (15.035",
+      "(-0.0d,g,18.24+/-0.07)\nI'm sorry, but the provided information is not sufficient to classify the given astronomical transient as one of the specified classes. The data you've shared includes photometric measurements for various objects in the sky, including stars and galaxies, but it does not",
+      "Based on the provided external context and photometry data, the most likely classification for this astronomical transient is:\n\nAGN\n\nThe detailed information includes:\n- Host offset arcsec: 8.310\n- Host R magnitude: 21.253\n- Absolute G-band magnitude: +17.64",
+      "+/-0.08) (+57.9d,g,19.44+/-0.16) (+58.9d,g,19.34+/-0.18) (+59.9d,g,19.44+/-0.16) (+"
+    ]
+  },
+  "Qwen2.5-0.5B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.0957,
+      "balanced_acc": 0.1647,
+      "accuracy": 0.2546,
+      "rare_macro_f1": 0.0176,
+      "macro_auprc": 0.1718,
+      "ece": 0.3751,
+      "brier": 0.9516,
+      "per_class_f1": {
+        "SN Ia": 0.4651,
+        "SN CC": 0.0375,
+        "SLSN": 0.0352,
+        "TDE": 0.0,
+        "AGN": 0.019,
+        "CV": 0.0175
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6927,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6889,
+      "mean_set_size": 2.3162,
+      "singleton_rate": 0.0102,
+      "per_class_coverage": {
+        "SN Ia": 0.9832,
+        "SN CC": 0.0208,
+        "SLSN": 0.9583,
+        "TDE": 0.0,
+        "AGN": 0.0789,
+        "CV": 0.0222
+      },
+      "per_stratum_coverage": {
+        "1": 0.6939,
+        "2": 0.6889
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4135,
+        "auroc_ci95": [
+          0.3261,
+          0.4988
+        ],
+        "auprc": 0.0305,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.0189,
+        "tpr_at_10pct_far": 0.0755,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.02
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3608,
+        "auroc_ci95": [
+          0.2704,
+          0.4589
+        ],
+        "auprc": 0.0175,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0541,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.008
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.5352,
+        "auroc_ci95": [
+          0.3675,
+          0.6941
+        ],
+        "auprc": 0.0224,
+        "tpr_at_1pct_far": 0.0625,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.012
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0038,
+      "pvpr_at_correct": 0.0013,
+      "axis_measurement_fidelity": 0.1997,
+      "axis_morphological_consistency": 0.5334,
+      "axis_pitfall_immunity": 0.9915,
+      "axis_missingness_invariance": 0.8839,
+      "violation_breakdown": {
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1494,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1469,
+        "MF_UNPARSABLE_CLASS": 1141,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 3,
+        "MI_HIGH_MASK_SENSITIVITY": 81,
+        "PI_OFF_NUCLEAR_TDE": 19,
+        "MF_IDENTITY_OR_MJD_LEAK": 1,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1
+      }
+    },
+    "sample_rationales": [
+      "0.10)\nObservation Time: 2022-01-01T00:00:00Z to 2022-01-01T23:59:59Z\nTarget: NGC 1316\nSource: SN Ia",
+      "Based on the provided information, the class for this astronomical transient is **AGN**. The data includes details about the host galaxy's properties, such as its offset arcsecond, redshift, and apparent magnitude, which aligns well with characteristics typically associated with AGN (Active Galactic Nuclei). The presence of a rising and declining",
+      "+/-0.07)\nNote: The data is from the 2018-2020 Gaia DR2 release.\nThe output should be classified as either SN Ia, SN CC, SLSN, TDE, AGN, or CV.",
+      "Based on the provided information, the class for this astronomical transient is **AGN**. The data includes details about the host galaxy's properties, such as its offset arcsecond, redshift, absolute magnitude, and other photometric measurements, which aligns well with characteristics typically associated with AGN (Active Galactic Nuclei).",
+      ",19.28+/-0.16)\nObservation Time: 2022-01-01T00:00:00Z to 2022-01-01T00:00:00Z\nTarget: NGC 51"
+    ]
+  },
+  "Qwen2.5-0.5B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.0575,
+      "balanced_acc": 0.2219,
+      "accuracy": 0.0444,
+      "rare_macro_f1": 0.0625,
+      "macro_auprc": 0.1885,
+      "ece": 0.5593,
+      "brier": 1.1064,
+      "per_class_f1": {
+        "SN Ia": 0.0362,
+        "SN CC": 0.0052,
+        "SLSN": 0.0,
+        "TDE": 0.125,
+        "AGN": 0.0495,
+        "CV": 0.1294
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.72,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.7032,
+      "mean_set_size": 2.1511,
+      "singleton_rate": 0.0038,
+      "per_class_coverage": {
+        "SN Ia": 0.9814,
+        "SN CC": 0.0521,
+        "SLSN": 0.0,
+        "TDE": 0.1,
+        "AGN": 0.9737,
+        "CV": 0.4889
+      },
+      "per_stratum_coverage": {
+        "1": 0.7032,
+        "2": 0.7712
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4968,
+        "auroc_ci95": [
+          0.4113,
+          0.5804
+        ],
+        "auprc": 0.0361,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0566,
+        "tpr_at_10pct_far": 0.1321,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.04
+          },
+          "B150": {
+            "found": 7,
+            "recall": 0.1321,
+            "purity": 0.0467
+          },
+          "B250": {
+            "found": 11,
+            "recall": 0.2075,
+            "purity": 0.044
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.525,
+        "auroc_ci95": [
+          0.3771,
+          0.6745
+        ],
+        "auprc": 0.0133,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.25,
+            "purity": 0.016
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.4846,
+        "auroc_ci95": [
+          0.3845,
+          0.5881
+        ],
+        "auprc": 0.0254,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0541,
+        "tpr_at_10pct_far": 0.1351,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.0333
+          },
+          "B250": {
+            "found": 7,
+            "recall": 0.1892,
+            "purity": 0.028
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.3371,
+      "pvpr_at_correct": 0.0076,
+      "axis_measurement_fidelity": 0.6738,
+      "axis_morphological_consistency": 0.775,
+      "axis_pitfall_immunity": 0.9992,
+      "axis_missingness_invariance": 0.8353,
+      "violation_breakdown": {
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 901,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 708,
+        "MF_SPAN_MISMATCH": 150,
+        "MF_UNPARSABLE_CLASS": 24,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1,
+        "PI_OFF_NUCLEAR_TDE": 2
+      }
+    },
+    "sample_rationales": [
+      "AGN",
+      "The target transient is classified as **AGN** based on the provided photometric data. The AGN classification typically involves observing a high-surface-brightness object that exhibits strong radio emission, which can be indicative of an active galactic nucleus (AGN). The data suggests a rise in brightness over time, indicating a possible AGN event",
+      "The transient is classified as **AGN** based on the photometric data provided. The observations show a rise in brightness over time, which is characteristic of an AGN.",
+      "**Final Class:** CV",
+      "AGN"
+    ]
+  },
+  "Qwen2.5-1.5B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.0983,
+      "balanced_acc": 0.1853,
+      "accuracy": 0.2381,
+      "rare_macro_f1": 0.0196,
+      "macro_auprc": 0.1909,
+      "ece": 0.3469,
+      "brier": 0.9199,
+      "per_class_f1": {
+        "SN Ia": 0.4272,
+        "SN CC": 0.0592,
+        "SLSN": 0.0393,
+        "TDE": 0.0,
+        "AGN": 0.0217,
+        "CV": 0.0426
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6952,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6941,
+      "mean_set_size": 2.3721,
+      "singleton_rate": 0.0063,
+      "per_class_coverage": {
+        "SN Ia": 0.9544,
+        "SN CC": 0.112,
+        "SLSN": 1.0,
+        "TDE": 0.0,
+        "AGN": 0.0526,
+        "CV": 0.0222
+      },
+      "per_stratum_coverage": {
+        "1": 0.6956,
+        "2": 0.6941
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3937,
+        "auroc_ci95": [
+          0.3096,
+          0.4782
+        ],
+        "auprc": 0.0308,
+        "tpr_at_1pct_far": 0.0377,
+        "tpr_at_5pct_far": 0.0377,
+        "tpr_at_10pct_far": 0.0755,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 7,
+            "recall": 0.1321,
+            "purity": 0.028
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.4051,
+        "auroc_ci95": [
+          0.3011,
+          0.511
+        ],
+        "auprc": 0.0252,
+        "tpr_at_1pct_far": 0.0541,
+        "tpr_at_5pct_far": 0.0541,
+        "tpr_at_10pct_far": 0.0811,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.02
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3672,
+        "auroc_ci95": [
+          0.2341,
+          0.5155
+        ],
+        "auprc": 0.0087,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.008
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0565,
+      "pvpr_at_correct": 0.0235,
+      "axis_measurement_fidelity": 0.3336,
+      "axis_morphological_consistency": 0.6542,
+      "axis_pitfall_immunity": 0.9802,
+      "axis_missingness_invariance": 0.9251,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1275,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 951,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1086,
+        "MI_HIGH_MASK_SENSITIVITY": 45,
+        "PI_OFF_NUCLEAR_TDE": 46,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 2,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 4,
+        "MF_SPAN_MISMATCH": 1,
+        "MC_FAST_TRANSIENT_AS_SLSN": 2,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 2
+      }
+    },
+    "sample_rationales": [
+      "19.2d,g,20.00+/-0.15) (+19.3d,r,19.40+/-0.08) (+19.4d,g,20.10+/-0.16) (+19.5d,r,1",
+      "Given the external context parameters such as `host_offset_arcsec`, `host_r_mag`, `host_g-r`, `abs_gal_b_deg`, `mw_Av_mag`, and photometric data, it appears that we are dealing with an extragalactic object rather than a galactic one. The photometric data suggests a redshift",
+      "(+55.0d,g,18.20+/-0.06)\nThe photometric data provided does not directly correspond to any specific type of astronomical transient listed in the options you've given. The parameters such as `host_offset_arcsec`, `host_r_mag`, and others do not clearly indicate which category the",
+      "Given the provided information, it appears to be an early-type supernova (SN Ia). The photometric data shows a consistent decline in apparent magnitude over time, which is characteristic of Type Ia supernovae. Additionally, the color index suggests a blue peak, further supporting the classification as a Type Ia supernova.\n\n**Final",
+      "+/-0.07) (+56.9d,r,18.30+/-0.07) (+57.9d,g,19.66+/-0.13) (+58.9d,g,19.66+/-0.13) (+"
+    ]
+  },
+  "Qwen2.5-1.5B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.0767,
+      "balanced_acc": 0.1491,
+      "accuracy": 0.2178,
+      "rare_macro_f1": 0.0127,
+      "macro_auprc": 0.1829,
+      "ece": 0.3831,
+      "brier": 0.9222,
+      "per_class_f1": {
+        "SN Ia": 0.4196,
+        "SN CC": 0.0152,
+        "SLSN": 0.0253,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.7086,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.7069,
+      "mean_set_size": 2.1524,
+      "singleton_rate": 0.0038,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.0443,
+        "SLSN": 0.9583,
+        "TDE": 0.1,
+        "AGN": 0.0263,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.7091,
+        "2": 0.7069
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3629,
+        "auroc_ci95": [
+          0.2875,
+          0.4401
+        ],
+        "auprc": 0.0256,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0377,
+        "tpr_at_10pct_far": 0.0755,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.016
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3042,
+        "auroc_ci95": [
+          0.2254,
+          0.3955
+        ],
+        "auprc": 0.0162,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.027,
+        "tpr_at_10pct_far": 0.0541,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.008
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4987,
+        "auroc_ci95": [
+          0.3477,
+          0.6474
+        ],
+        "auprc": 0.0126,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.008
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0108,
+      "pvpr_at_correct": 0.0051,
+      "axis_measurement_fidelity": 0.1689,
+      "axis_morphological_consistency": 0.5693,
+      "axis_pitfall_immunity": 0.9992,
+      "axis_missingness_invariance": 0.9404,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1528,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1238,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1355,
+        "MF_SPAN_MISMATCH": 7,
+        "MI_HIGH_MASK_SENSITIVITY": 7,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1,
+        "PI_OFF_NUCLEAR_TDE": 1,
+        "MC_FAST_TRANSIENT_AS_SLSN": 1,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 1
+      }
+    },
+    "sample_rationales": [
+      "0.14) (+17.1d,g,19.80+/-0.14) (+17.2d,g,19.87+/-0.14) (+17.3d,g,19.94+/-0.14) (+17",
+      "Based on the provided photometric data and context, the object appears to be an intermediate polar (IP). The high peak brightness in both r-band and g-band, along with the rapid decline rate (-0.001 mag/day), suggest it is likely a nova-like event rather than a supernova. However, without additional information about",
+      "+/-0.07) (+33.8d,g,17.60+/-0.07) (+33.8d,g,17.59+/-0.07) (+33.8d,g,17.58+/-0.07) (+",
+      "Based on the provided photometric data, the object appears to be an intermediate polar (IP). The color-magnitude relationship is consistent with IP behavior, where there is a significant change in brightness over time. Additionally, the declining slope suggests that it could be a type II IP, which typically shows a rapid decrease in luminosity.\n\nGiven the",
+      ",18.34+/-0.18) (+53.9d,r,18.34+/-0.18) (+53.9d,r,18.34+/-0.18) (+53.9d,r,18.34+/-"
+    ]
+  },
+  "Qwen2.5-1.5B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.0464,
+      "balanced_acc": 0.1723,
+      "accuracy": 0.0806,
+      "rare_macro_f1": 0.0259,
+      "macro_auprc": 0.1704,
+      "ece": 0.4987,
+      "brier": 1.1354,
+      "per_class_f1": {
+        "SN Ia": 0.1738,
+        "SN CC": 0.0,
+        "SLSN": 0.0288,
+        "TDE": 0.023,
+        "AGN": 0.0,
+        "CV": 0.0526
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.32,
+      "worst_class_coverage": 0.0495,
+      "worst_stratum_coverage": 0.2879,
+      "mean_set_size": 2.5619,
+      "singleton_rate": 0.0857,
+      "per_class_coverage": {
+        "SN Ia": 0.4134,
+        "SN CC": 0.0495,
+        "SLSN": 1.0,
+        "TDE": 1.0,
+        "AGN": 0.1053,
+        "CV": 0.0667
+      },
+      "per_stratum_coverage": {
+        "1": 0.3305,
+        "2": 0.2879
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.5903,
+        "auroc_ci95": [
+          0.5026,
+          0.6782
+        ],
+        "auprc": 0.0606,
+        "tpr_at_1pct_far": 0.0377,
+        "tpr_at_5pct_far": 0.1509,
+        "tpr_at_10pct_far": 0.2075,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.06
+          },
+          "B100": {
+            "found": 9,
+            "recall": 0.1698,
+            "purity": 0.09
+          },
+          "B150": {
+            "found": 10,
+            "recall": 0.1887,
+            "purity": 0.0667
+          },
+          "B250": {
+            "found": 16,
+            "recall": 0.3019,
+            "purity": 0.064
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.5398,
+        "auroc_ci95": [
+          0.3898,
+          0.6846
+        ],
+        "auprc": 0.0132,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.012
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.6122,
+        "auroc_ci95": [
+          0.505,
+          0.718
+        ],
+        "auprc": 0.0554,
+        "tpr_at_1pct_far": 0.0541,
+        "tpr_at_5pct_far": 0.1892,
+        "tpr_at_10pct_far": 0.2432,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.06
+          },
+          "B100": {
+            "found": 7,
+            "recall": 0.1892,
+            "purity": 0.07
+          },
+          "B150": {
+            "found": 8,
+            "recall": 0.2162,
+            "purity": 0.0533
+          },
+          "B250": {
+            "found": 13,
+            "recall": 0.3514,
+            "purity": 0.052
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.5263,
+      "pvpr_at_correct": 0.0603,
+      "axis_measurement_fidelity": 0.8047,
+      "axis_morphological_consistency": 0.8805,
+      "axis_pitfall_immunity": 0.9108,
+      "axis_missingness_invariance": 0.9177,
+      "violation_breakdown": {
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 310,
+        "MF_SPAN_MISMATCH": 473,
+        "MF_UNPARSABLE_CLASS": 310,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 5,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 172,
+        "PI_OFF_NUCLEAR_TDE": 47,
+        "MC_FAST_TRANSIENT_AS_SLSN": 49,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 28,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    },
+    "sample_rationales": [
+      "Observations span from +0.0 to +39.0 days across 33 detections (SNR=9.3-24.5), showing a broad range in AB magnitudes but no clear trend indicative of any specific class like SN Ia, SN CC, SLSN, TDE, AGN,",
+      "Observations span from +0.0 to +27.0 days across 7 detections (SNR = 19.1-21.6). The light curve shows a gradual decrease in magnitude over time, which is characteristic of an AGN.\n\nFinal Class: AGN",
+      "Observations span 17.0d across 15 det (SNR=10.2), showing a gradual decline in magnitude over time.\nFinal Class: SLSN\n\nThe external context provides additional details such as host offset, apparent magnitudes, color indices, absolute galactic distance modulus, Milky Way absorption column density",
+      "To classify this transient, let's analyze the provided data:\n\n- **Observation Span**: The observations cover a time period from +0.0 to +34.0 days.\n- **Signal-to-Noise Ratio (SNR)**: The SNR varies significantly throughout the observation period, ranging from 0.06 to",
+      "Observations show a gradual decline in magnitude over time, indicating an evolving event rather than a single burst. The photometric data suggests a redshifted spectrum, which is characteristic of a Type Ia supernova (SN Ia). Given the color evolution from blue to red, it aligns more closely with a SN Ia compared to"
+    ]
+  },
+  "Qwen2.5-3B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.0828,
+      "balanced_acc": 0.1502,
+      "accuracy": 0.2533,
+      "rare_macro_f1": 0.016,
+      "macro_auprc": 0.1806,
+      "ece": 0.3655,
+      "brier": 0.9256,
+      "per_class_f1": {
+        "SN Ia": 0.4648,
+        "SN CC": 0.0,
+        "SLSN": 0.0319,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6883,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6872,
+      "mean_set_size": 2.1683,
+      "singleton_rate": 0.0165,
+      "per_class_coverage": {
+        "SN Ia": 0.986,
+        "SN CC": 0.0,
+        "SLSN": 1.0,
+        "TDE": 0.1,
+        "AGN": 0.0,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.6872,
+        "2": 0.6915
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3666,
+        "auroc_ci95": [
+          0.2879,
+          0.4465
+        ],
+        "auprc": 0.0288,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0943,
+        "tpr_at_10pct_far": 0.0943,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.06
+          },
+          "B100": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.05
+          },
+          "B150": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.0333
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.02
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3996,
+        "auroc_ci95": [
+          0.3054,
+          0.4965
+        ],
+        "auprc": 0.0226,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.1081,
+        "tpr_at_10pct_far": 0.1081,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.04
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.016
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.2903,
+        "auroc_ci95": [
+          0.1884,
+          0.4159
+        ],
+        "auprc": 0.0086,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0305,
+      "pvpr_at_correct": 0.021,
+      "axis_measurement_fidelity": 0.1582,
+      "axis_morphological_consistency": 0.5921,
+      "axis_pitfall_immunity": 0.9947,
+      "axis_missingness_invariance": 0.9106,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1441,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1354,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1285,
+        "MI_HIGH_MASK_SENSITIVITY": 147,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 2,
+        "PI_OFF_NUCLEAR_TDE": 10,
+        "MF_SPAN_MISMATCH": 1,
+        "PI_WISE_AGN_TORUS_AS_TDE": 2
+      }
+    },
+    "sample_rationales": [
+      "21.0d,g,20.09+/-0.20) (+21.1d,r,19.55+/-0.10) (+23.0d,g,20.21+/-0.22) (+23.1d,r,1",
+      "Given the provided photometric data and context, let's analyze the characteristics:\n\n- **Host Properties**: The host galaxy has a relatively low redshift (as indicated by the small offset from the center), a moderate color \\(g - r = 0.818\\), and a low interstellar extinction \\(mw_{Av} =",
+      "(+55.0d,g,18.20+/-0.10) (+55.1d,r,18.18+/-0.07) (+55.2d,g,18.15+/-0.10) (+55.3d,r,",
+      "Given the provided photometric data and context, let's analyze the characteristics:\n\n- **Host Properties**: The host galaxy has a redshift \\(z_{\\text{phot}} = 0.310\\) with an uncertainty of \\(0.058\\). The apparent magnitude in the r-band is \\(r = 2",
+      "+/-0.08) (+57.9d,g,19.44+/-0.16) (+58.9d,g,19.44+/-0.16) (+59.9d,g,19.44+/-0.16) (+"
+    ]
+  },
+  "Qwen2.5-3B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.0927,
+      "balanced_acc": 0.1633,
+      "accuracy": 0.2648,
+      "rare_macro_f1": 0.0156,
+      "macro_auprc": 0.1838,
+      "ece": 0.3512,
+      "brier": 0.8929,
+      "per_class_f1": {
+        "SN Ia": 0.4814,
+        "SN CC": 0.0,
+        "SLSN": 0.0311,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0435
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6952,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6931,
+      "mean_set_size": 2.1073,
+      "singleton_rate": 0.0108,
+      "per_class_coverage": {
+        "SN Ia": 0.9972,
+        "SN CC": 0.0,
+        "SLSN": 0.9583,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0222
+      },
+      "per_stratum_coverage": {
+        "1": 0.6931,
+        "2": 0.7018
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.34,
+        "auroc_ci95": [
+          0.2673,
+          0.4138
+        ],
+        "auprc": 0.0229,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0189,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.012
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.2988,
+        "auroc_ci95": [
+          0.2223,
+          0.3864
+        ],
+        "auprc": 0.0153,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.027,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.004
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4352,
+        "auroc_ci95": [
+          0.2853,
+          0.5756
+        ],
+        "auprc": 0.0092,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.008
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0286,
+      "pvpr_at_correct": 0.0184,
+      "axis_measurement_fidelity": 0.1554,
+      "axis_morphological_consistency": 0.5503,
+      "axis_pitfall_immunity": 0.9973,
+      "axis_missingness_invariance": 0.9125,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1394,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1406,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1415,
+        "MI_HIGH_MASK_SENSITIVITY": 147,
+        "PI_WISE_AGN_TORUS_AS_TDE": 1,
+        "PI_OFF_NUCLEAR_TDE": 4,
+        "MC_FAST_TRANSIENT_AS_SLSN": 1,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 2
+      }
+    },
+    "sample_rationales": [
+      "0.14) (+17.1d,r,19.75+/-0.12) (+19.1d,g,19.91+/-0.14) (+19.2d,r,19.93+/-0.12) (+21",
+      "Based on the provided data, we can analyze the characteristics of this transient:\n\n- **Detection Span**: The transient was detected over 33 days, which is relatively long for an astronomical event.\n- **Median Signal-to-Noise Ratio (median_SNR)**: It has a median_SNR of 7.3, indicating moderate signal",
+      "+/-0.08) (+33.8d,g,17.47+/-0.06) (+35.8d,r,17.56+/-0.07) (+35.8d,g,17.36+/-0.06) (+",
+      "Based on the provided data, the transient shows a relatively short detection span of 34 days, which is consistent with a Type Ia supernova (SN Ia). The decline rate of 0.050 mag/day is also typical for SN Ia events. Additionally, the color evolution from g-r = -0.",
+      ",18.14+/-0.11) (+54.9d,g,19.34+/-0.16) (+54.9d,r,18.14+/-0.11) (+55.9d,g,19.14+/-"
+    ]
+  },
+  "Qwen2.5-3B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.1586,
+      "balanced_acc": 0.1914,
+      "accuracy": 0.5924,
+      "rare_macro_f1": 0.0186,
+      "macro_auprc": 0.1719,
+      "ece": 0.1243,
+      "brier": 0.6346,
+      "per_class_f1": {
+        "SN Ia": 0.7685,
+        "SN CC": 0.0253,
+        "SLSN": 0.0373,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.1207
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.701,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6973,
+      "mean_set_size": 2.2349,
+      "singleton_rate": 0.2337,
+      "per_class_coverage": {
+        "SN Ia": 0.9963,
+        "SN CC": 0.013,
+        "SLSN": 0.4583,
+        "TDE": 0.5,
+        "AGN": 0.0,
+        "CV": 0.2889
+      },
+      "per_stratum_coverage": {
+        "1": 0.6973,
+        "2": 0.7121
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.5159,
+        "auroc_ci95": [
+          0.4359,
+          0.5951
+        ],
+        "auprc": 0.0427,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.0943,
+        "tpr_at_10pct_far": 0.1132,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.08
+          },
+          "B100": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.05
+          },
+          "B150": {
+            "found": 6,
+            "recall": 0.1132,
+            "purity": 0.04
+          },
+          "B250": {
+            "found": 10,
+            "recall": 0.1887,
+            "purity": 0.04
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4782,
+        "auroc_ci95": [
+          0.3308,
+          0.6293
+        ],
+        "auprc": 0.0158,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.125,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.25,
+            "purity": 0.016
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.5322,
+        "auroc_ci95": [
+          0.4386,
+          0.6241
+        ],
+        "auprc": 0.0327,
+        "tpr_at_1pct_far": 0.027,
+        "tpr_at_5pct_far": 0.0811,
+        "tpr_at_10pct_far": 0.1081,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.1622,
+            "purity": 0.024
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.4292,
+      "pvpr_at_correct": 0.2476,
+      "axis_measurement_fidelity": 0.7317,
+      "axis_morphological_consistency": 0.9836,
+      "axis_pitfall_immunity": 0.9833,
+      "axis_missingness_invariance": 0.8953,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 518,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 376,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 25,
+        "MI_HIGH_MASK_SENSITIVITY": 45,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 27,
+        "MC_TIMESCALE_MISMATCH": 2,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 27,
+        "MF_SPAN_MISMATCH": 4,
+        "PI_OFF_NUCLEAR_TDE": 13,
+        "MC_FAST_TRANSIENT_AS_SLSN": 4,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 2
+      }
+    },
+    "sample_rationales": [
+      "Response -> Observations span 39.0d across 20 det (SNR=10.2), showing a complex light-curve with multiple rises and declines, indicative of a multi-phase explosion.\nGiven the multi-phase nature of the light-curve and the lack of a clear single peak typical of SNe Ia",
+      "Based on the provided photometric data, the transient shows a relatively flat light curve with slight variations in magnitude over a timespan of 27 days. The color index r-g remains relatively constant, indicating that the source is not showing typical signs of an AGN outburst or significant variability characteristic of other supernova types.\n\nThe SNR",
+      "Observations span 85.8d across 21 detections (SNR=10.2), showing a clear light-curve rise followed by a gradual decline, indicative of a Type Ia supernova (SN Ia).\nFinal Class: SN Ia",
+      "Based on the provided photometric data, the transient shows a significant rise in magnitude over a short period of time, followed by a gradual decline. The rise is evident from day 0 to day 3 for both bands, with a notable increase in magnitude from r = 17.64 to 17.92 and",
+      "Based on the provided photometric data, the transient shows a rapid initial decline followed by a gradual rise in both the R and G bands, which is characteristic of a Classical Luminous Supernova (SLSN). The timescale for the observed changes is relatively short, suggesting a young event.\n\nThe SN Ia, SLSN"
+    ]
+  },
+  "Qwen2.5-3B__applecider_agent_loop": {
+    "classification": {
+      "macro_f1": 0.1769,
+      "balanced_acc": 0.2663,
+      "accuracy": 0.3168,
+      "rare_macro_f1": 0.0188,
+      "macro_auprc": 0.3208,
+      "ece": 0.3322,
+      "brier": 0.8335,
+      "per_class_f1": {
+        "SN Ia": 0.5401,
+        "SN CC": 0.0874,
+        "SLSN": 0.0376,
+        "TDE": 0.0,
+        "AGN": 0.0435,
+        "CV": 0.3529
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.7308,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.7095,
+      "mean_set_size": 1.9956,
+      "singleton_rate": 0.0616,
+      "per_class_coverage": {
+        "SN Ia": 0.9991,
+        "SN CC": 0.0781,
+        "SLSN": 0.9583,
+        "TDE": 0.0,
+        "AGN": 0.0263,
+        "CV": 0.5333
+      },
+      "per_stratum_coverage": {
+        "1": 0.7378,
+        "2": 0.7095
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3398,
+        "auroc_ci95": [
+          0.2649,
+          0.418
+        ],
+        "auprc": 0.0231,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0189,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.012
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3424,
+        "auroc_ci95": [
+          0.2518,
+          0.4374
+        ],
+        "auprc": 0.0166,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.027,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.008
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3339,
+        "auroc_ci95": [
+          0.2077,
+          0.4642
+        ],
+        "auprc": 0.0075,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.1384,
+      "pvpr_at_correct": 0.0813,
+      "axis_measurement_fidelity": 0.2052,
+      "axis_morphological_consistency": 0.5836,
+      "axis_pitfall_immunity": 0.9945,
+      "axis_missingness_invariance": 0.9153,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1315,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1320,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1309,
+        "MI_HIGH_MASK_SENSITIVITY": 72,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 6,
+        "MC_FAST_TRANSIENT_AS_SLSN": 3,
+        "PI_OFF_NUCLEAR_TDE": 8
+      }
+    },
+    "sample_rationales": [
+      "(+17.2d,g,19.84+/-0.18) (+17.3d,r,19.65+/-0.12) (+17.4d,g,19.94+/-0.20) (+17.5d,r,",
+      "Given the provided output from the Deterministic FLARE tool, the top probabilities are as follows:\n- SN CC: 0.956\n- SN Ia: 0.039\n- SLSN: 0.002\n\nBased on these probabilities, the most likely classification for the observed transient is",
+      "(+34.0d,r,17.74+/-0.06) (+34.1d,g,18.23+/-0.18) (+34.2d,r,17.73+/-0.06) (+34.3d,g,",
+      "Given the deterministic FLARE Tool output indicating the highest probability for a Cataclysmic Variable (CV) with a top probability of 0.906, and considering the provided photometric data, we can analyze the timescale and color morphology to support this classification.\n\nThe photometric data shows a rapid rise in the r-band from",
+      "8+/-0.08) (+54.9d,g,19.44+/-0.16) (+54.9d,g,19.66+/-0.22) (+54.9d,r,18.38+/-0.08)"
+    ]
+  },
+  "Qwen2.5-7B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.0955,
+      "balanced_acc": 0.1965,
+      "accuracy": 0.3029,
+      "rare_macro_f1": 0.0195,
+      "macro_auprc": 0.1742,
+      "ece": 0.3784,
+      "brier": 0.9242,
+      "per_class_f1": {
+        "SN Ia": 0.5292,
+        "SN CC": 0.0051,
+        "SLSN": 0.039,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6997,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6915,
+      "mean_set_size": 2.2857,
+      "singleton_rate": 0.0495,
+      "per_class_coverage": {
+        "SN Ia": 0.9721,
+        "SN CC": 0.0807,
+        "SLSN": 1.0,
+        "TDE": 0.1,
+        "AGN": 0.0526,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.7024,
+        "2": 0.6915
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3811,
+        "auroc_ci95": [
+          0.2992,
+          0.4663
+        ],
+        "auprc": 0.0262,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0189,
+        "tpr_at_10pct_far": 0.0755,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.1132,
+            "purity": 0.024
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.4241,
+        "auroc_ci95": [
+          0.3209,
+          0.5341
+        ],
+        "auprc": 0.0217,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.027,
+        "tpr_at_10pct_far": 0.1081,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.1622,
+            "purity": 0.024
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.2819,
+        "auroc_ci95": [
+          0.1875,
+          0.3877
+        ],
+        "auprc": 0.0068,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0102,
+      "pvpr_at_correct": 0.0063,
+      "axis_measurement_fidelity": 0.1223,
+      "axis_morphological_consistency": 0.5842,
+      "axis_pitfall_immunity": 0.9996,
+      "axis_missingness_invariance": 0.9184,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1485,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1426,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1307,
+        "MC_TIMESCALE_MISMATCH": 4,
+        "MI_HIGH_MASK_SENSITIVITY": 50,
+        "MF_IDENTITY_OR_MJD_LEAK": 5,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 1
+      }
+    },
+    "sample_rationales": [
+      "21.9d,g,20.08+/-0.18) (+21.9d,r,19.63+/-0.11) (+24.8d,g,20.25+/-0.18) (+24.8d,r,1",
+      "Based on the provided photometric data and context, we can analyze the transient's behavior to classify it. The transient shows a rapid decline in magnitude from the g-band to the r-band, which is characteristic of many types of transients. However, the specific pattern and timescale are key to distinguishing between different classes.\n\nThe transient shows a",
+      "(+60.9d,r,18.35+/-0.07) (+61.9d,g,19.00+/-0.12) (+63.9d,g,19.10+/-0.12) (+65.9d,g,",
+      "Based on the provided photometric data and the characteristics of the transient, we can analyze the behavior to classify it. The transient shows a rapid rise in magnitude followed by a slower decline, which is typical of supernovae (SNe). The rise time from the first measurement to the peak is around 3 days, which is relatively short",
+      "+/-0.07) (+57.9d,r,18.28+/-0.07) (+58.9d,r,18.22+/-0.07) (+59.9d,r,18.16+/-0.07) (+"
+    ]
+  },
+  "Qwen2.5-7B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.0732,
+      "balanced_acc": 0.1605,
+      "accuracy": 0.2121,
+      "rare_macro_f1": 0.0142,
+      "macro_auprc": 0.1883,
+      "ece": 0.4654,
+      "brier": 1.0567,
+      "per_class_f1": {
+        "SN Ia": 0.4106,
+        "SN CC": 0.0,
+        "SLSN": 0.0285,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6394,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6272,
+      "mean_set_size": 2.0095,
+      "singleton_rate": 0.0952,
+      "per_class_coverage": {
+        "SN Ia": 0.905,
+        "SN CC": 0.0312,
+        "SLSN": 0.9583,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.6433,
+        "2": 0.6272
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3906,
+        "auroc_ci95": [
+          0.3061,
+          0.4789
+        ],
+        "auprc": 0.0284,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0377,
+        "tpr_at_10pct_far": 0.0755,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.1132,
+            "purity": 0.024
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3626,
+        "auroc_ci95": [
+          0.2606,
+          0.4693
+        ],
+        "auprc": 0.0191,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.027,
+        "tpr_at_10pct_far": 0.0811,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.02
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4553,
+        "auroc_ci95": [
+          0.31,
+          0.5963
+        ],
+        "auprc": 0.0125,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0076,
+      "pvpr_at_correct": 0.0063,
+      "axis_measurement_fidelity": 0.1054,
+      "axis_morphological_consistency": 0.5387,
+      "axis_pitfall_immunity": 1.0,
+      "axis_missingness_invariance": 0.9179,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1519,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1451,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1451,
+        "MI_HIGH_MASK_SENSITIVITY": 61,
+        "MC_TIMESCALE_MISMATCH": 2,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1
+      }
+    },
+    "sample_rationales": [
+      "0.12) (+19.0d,r,19.85+/-0.08) (+21.0d,g,20.01+/-0.10) (+23.0d,r,20.13+/-0.08) (+25",
+      "The observed detection span of 33 days, combined with the median SNR of 7.3, indicates a relatively bright transient. The rapid rise to peak magnitude in about 6 days and the subsequent decline suggest a transient with a short timescale, which is characteristic of some types of supernovae (SNe) but also",
+      "+/-0.08) (+40.8d,r,17.94+/-0.08) (+41.8d,g,17.81+/-0.07) (+49.8d,g,18.00+/-0.07) (+",
+      "The observed detection span of 34 days, combined with the median SNR of 13.4, indicates a relatively bright transient. The peak magnitude of \\(m_{\\text{peak}} = 17.32\\) suggests it is not extremely faint, but also not extremely luminous. The decline rate of",
+      ",18.34+/-0.11) (+54.9d,g,19.44+/-0.16) (+54.9d,r,18.22+/-0.11) (+55.9d,g,19.36+/-"
+    ]
+  },
+  "Qwen2.5-7B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.1791,
+      "balanced_acc": 0.1804,
+      "accuracy": 0.6019,
+      "rare_macro_f1": 0.0135,
+      "macro_auprc": 0.1892,
+      "ece": 0.1615,
+      "brier": 0.6182,
+      "per_class_f1": {
+        "SN Ia": 0.7536,
+        "SN CC": 0.1959,
+        "SLSN": 0.027,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0984
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.894,
+      "worst_class_coverage": 0.0526,
+      "worst_stratum_coverage": 0.8586,
+      "mean_set_size": 3.0673,
+      "singleton_rate": 0.0463,
+      "per_class_coverage": {
+        "SN Ia": 0.9953,
+        "SN CC": 0.8073,
+        "SLSN": 0.8333,
+        "TDE": 0.2,
+        "AGN": 0.0526,
+        "CV": 0.1111
+      },
+      "per_stratum_coverage": {
+        "1": 0.9056,
+        "2": 0.8586
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3738,
+        "auroc_ci95": [
+          0.2946,
+          0.4478
+        ],
+        "auprc": 0.0252,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0189,
+        "tpr_at_10pct_far": 0.0377,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.016
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4602,
+        "auroc_ci95": [
+          0.3059,
+          0.6052
+        ],
+        "auprc": 0.0102,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3365,
+        "auroc_ci95": [
+          0.2508,
+          0.424
+        ],
+        "auprc": 0.0169,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.027,
+        "tpr_at_10pct_far": 0.027,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.012
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.5441,
+      "pvpr_at_correct": 0.3181,
+      "axis_measurement_fidelity": 0.7952,
+      "axis_morphological_consistency": 0.9931,
+      "axis_pitfall_immunity": 0.9955,
+      "axis_missingness_invariance": 0.9447,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 707,
+        "PI_OFF_NUCLEAR_TDE": 7,
+        "MC_FAST_TRANSIENT_AS_SLSN": 1,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 3,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 20,
+        "MF_SPAN_MISMATCH": 11,
+        "MC_TIMESCALE_MISMATCH": 7,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 2,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1
+      }
+    },
+    "sample_rationales": [
+      "Observations span 39.0d across 16 detections (SNR varies from 5.0 to 13.0), showing a gradual decline in magnitude over time without significant color changes. The light curve exhibits a smooth fading trend typical of supernovae, but the lack of significant color evolution and the relatively slow",
+      "Observations span 33.0d across 7 detections in the r-band and 1 in the g-band (median SNR not directly provided but can be inferred from errors). The light curve shows a significant decline in magnitude over time, particularly in the r-band, which is characteristic of supernova behavior. The color evolution (",
+      "Observations span 91.8 days across 23 detections (SNR not directly provided but inferred from photometric precision). The light curve shows a rapid decline followed by a slower decay, typical of supernova behavior. The color evolution indicates a transition from bluer to redder colors, which is characteristic of core-collapse supernov",
+      "Observations span 34.0d across 10 detections, with a median SNR not explicitly provided but inferred to be reasonable given the number of detections. The light curve shows a rapid rise to maximum around day 7.1 and a slower decline, with a color evolution from \\(g-r \\approx 0.3",
+      "Observations span 80.9 days across 22 detections (SNR varies from 7.5 to 10.5). The light curve shows a rapid decline followed by a slower decline, which is characteristic of a Type Ia supernova. The color evolution is also consistent with a Type Ia supernova,"
+    ]
+  },
+  "Qwen3-0.6B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.0708,
+      "balanced_acc": 0.172,
+      "accuracy": 0.1746,
+      "rare_macro_f1": 0.0159,
+      "macro_auprc": 0.1639,
+      "ece": 0.4516,
+      "brier": 1.0116,
+      "per_class_f1": {
+        "SN Ia": 0.3444,
+        "SN CC": 0.0,
+        "SLSN": 0.0318,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0488
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.694,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6922,
+      "mean_set_size": 2.1581,
+      "singleton_rate": 0.0006,
+      "per_class_coverage": {
+        "SN Ia": 0.9907,
+        "SN CC": 0.0,
+        "SLSN": 1.0,
+        "TDE": 0.1,
+        "AGN": 0.0526,
+        "CV": 0.0444
+      },
+      "per_stratum_coverage": {
+        "1": 0.6922,
+        "2": 0.6992
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3805,
+        "auroc_ci95": [
+          0.3024,
+          0.4579
+        ],
+        "auprc": 0.0272,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0566,
+        "tpr_at_10pct_far": 0.0943,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.0333
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.1132,
+            "purity": 0.024
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3862,
+        "auroc_ci95": [
+          0.298,
+          0.4842
+        ],
+        "auprc": 0.0195,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0541,
+        "tpr_at_10pct_far": 0.1081,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.02
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3673,
+        "auroc_ci95": [
+          0.2463,
+          0.506
+        ],
+        "auprc": 0.0108,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0,
+      "pvpr_at_correct": 0.0,
+      "axis_measurement_fidelity": 0.1509,
+      "axis_morphological_consistency": 0.491,
+      "axis_pitfall_immunity": 0.9817,
+      "axis_missingness_invariance": 0.9368,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1233,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1565,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1571,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 40,
+        "MI_HIGH_MASK_SENSITIVITY": 20,
+        "MC_FAST_TRANSIENT_AS_SLSN": 36,
+        "PI_OFF_NUCLEAR_TDE": 3,
+        "PI_WISE_AGN_TORUS_AS_TDE": 1,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    },
+    "sample_rationales": [
+      "0.0d,g,19.85+/-0.15) (+30.1d,r,19.88+/-0.14) (+31.1d,g,19.90+/-0.15) (+31.2d,r,19",
+      "Final Class: SLSN",
+      "63.0d,r,18.30+/-0.06) (+65.0d,g,19.30+/-0.06) (+65.0d,r,18.30+/-0.06) (+65.0d,g,1",
+      "Final Class: SLSN",
+      "/-0.07) (+57.9d,g,19.46+/-0.14) (+58.9d,g,19.38+/-0.12) (+59.9d,g,19.42+/-0.11) (+5"
+    ]
+  },
+  "Qwen3-0.6B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.0587,
+      "balanced_acc": 0.1604,
+      "accuracy": 0.1562,
+      "rare_macro_f1": 0.0144,
+      "macro_auprc": 0.1774,
+      "ece": 0.5061,
+      "brier": 1.0776,
+      "per_class_f1": {
+        "SN Ia": 0.3232,
+        "SN CC": 0.0,
+        "SLSN": 0.0288,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6654,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6627,
+      "mean_set_size": 2.0933,
+      "singleton_rate": 0.0273,
+      "per_class_coverage": {
+        "SN Ia": 0.9525,
+        "SN CC": 0.0,
+        "SLSN": 1.0,
+        "TDE": 0.0,
+        "AGN": 0.0263,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.6627,
+        "2": 0.6735
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4081,
+        "auroc_ci95": [
+          0.3178,
+          0.4895
+        ],
+        "auprc": 0.0284,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0377,
+        "tpr_at_10pct_far": 0.0755,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.04
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.02
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3444,
+        "auroc_ci95": [
+          0.2561,
+          0.4392
+        ],
+        "auprc": 0.017,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0541,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.012
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.5554,
+        "auroc_ci95": [
+          0.3889,
+          0.7135
+        ],
+        "auprc": 0.0163,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.125,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.012
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0171,
+      "pvpr_at_correct": 0.0013,
+      "axis_measurement_fidelity": 0.2651,
+      "axis_morphological_consistency": 0.673,
+      "axis_pitfall_immunity": 0.9898,
+      "axis_missingness_invariance": 0.9157,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1401,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1054,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1012,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 22,
+        "MC_FAST_TRANSIENT_AS_SLSN": 20,
+        "MI_HIGH_MASK_SENSITIVITY": 29,
+        "PI_OFF_NUCLEAR_TDE": 2,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    },
+    "sample_rationales": [
+      ".15) (+17.2d,g,19.65+/-0.14) (+17.3d,r,19.55+/-0.15) (+17.4d,g,19.70+/-0.16) (+17.",
+      "Final Class: SLSN",
+      "/-0.06) (+34.0d,r,17.60+/-0.06) (+34.0d,g,17.60+/-0.06) (+34.0d,r,17.60+/-0.06) (+3",
+      "Final Class: SLSN",
+      "18.34+/-0.08) (+53.9d,g,19.34+/-0.16) (+53.9d,g,19.36+/-0.18) (+53.9d,g,19.34+/-0"
+    ]
+  },
+  "Qwen3-0.6B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.1464,
+      "balanced_acc": 0.1829,
+      "accuracy": 0.527,
+      "rare_macro_f1": 0.0,
+      "macro_auprc": 0.1712,
+      "ece": 0.1145,
+      "brier": 0.6911,
+      "per_class_f1": {
+        "SN Ia": 0.7132,
+        "SN CC": 0.0153,
+        "SLSN": 0.0,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.15
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6997,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6941,
+      "mean_set_size": 2.4629,
+      "singleton_rate": 0.0102,
+      "per_class_coverage": {
+        "SN Ia": 0.9851,
+        "SN CC": 0.0104,
+        "SLSN": 0.625,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.5556
+      },
+      "per_stratum_coverage": {
+        "1": 0.7015,
+        "2": 0.6941
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.5006,
+        "auroc_ci95": [
+          0.4055,
+          0.5969
+        ],
+        "auprc": 0.0464,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.1132,
+        "tpr_at_10pct_far": 0.2075,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.08
+          },
+          "B100": {
+            "found": 8,
+            "recall": 0.1509,
+            "purity": 0.08
+          },
+          "B150": {
+            "found": 8,
+            "recall": 0.1509,
+            "purity": 0.0533
+          },
+          "B250": {
+            "found": 14,
+            "recall": 0.2642,
+            "purity": 0.056
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3381,
+        "auroc_ci95": [
+          0.2167,
+          0.4807
+        ],
+        "auprc": 0.0083,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.008
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.5709,
+        "auroc_ci95": [
+          0.4639,
+          0.676
+        ],
+        "auprc": 0.0451,
+        "tpr_at_1pct_far": 0.027,
+        "tpr_at_5pct_far": 0.1351,
+        "tpr_at_10pct_far": 0.2432,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.08
+          },
+          "B100": {
+            "found": 7,
+            "recall": 0.1892,
+            "purity": 0.07
+          },
+          "B150": {
+            "found": 7,
+            "recall": 0.1892,
+            "purity": 0.0467
+          },
+          "B250": {
+            "found": 12,
+            "recall": 0.3243,
+            "purity": 0.048
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.1771,
+      "pvpr_at_correct": 0.066,
+      "axis_measurement_fidelity": 0.5807,
+      "axis_morphological_consistency": 0.5897,
+      "axis_pitfall_immunity": 0.9556,
+      "axis_missingness_invariance": 0.8818,
+      "violation_breakdown": {
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1210,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1258,
+        "PI_OFF_NUCLEAR_TDE": 100,
+        "MI_HIGH_MASK_SENSITIVITY": 30,
+        "MF_SPAN_MISMATCH": 157,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 13,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 32,
+        "MC_FAST_TRANSIENT_AS_SLSN": 10,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1,
+        "PI_WISE_AGN_TORUS_AS_TDE": 2,
+        "MF_UNPARSABLE_CLASS": 1
+      }
+    },
+    "sample_rationales": [
+      "Final Class: TDE",
+      "Observations span 11.0d across 15 det (SNR=18.97), showing light-curve rise/decline morphology consistent with CV.\nFinal Class: CV",
+      "Final Class: SN Ia",
+      "Observations span 23.0d across 15 det (SNR=20.78), showing light-curve rise/decline morphology consistent with CV.\nFinal Class: CV",
+      "Final Class: SN Ia"
+    ]
+  },
+  "Qwen3-1.7B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.1195,
+      "balanced_acc": 0.1364,
+      "accuracy": 0.3873,
+      "rare_macro_f1": 0.0074,
+      "macro_auprc": 0.1763,
+      "ece": 0.2313,
+      "brier": 0.8149,
+      "per_class_f1": {
+        "SN Ia": 0.6094,
+        "SN CC": 0.0,
+        "SLSN": 0.0148,
+        "TDE": 0.0,
+        "AGN": 0.05,
+        "CV": 0.0426
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6965,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6922,
+      "mean_set_size": 2.1638,
+      "singleton_rate": 0.0305,
+      "per_class_coverage": {
+        "SN Ia": 0.9953,
+        "SN CC": 0.0,
+        "SLSN": 1.0,
+        "TDE": 0.0,
+        "AGN": 0.0789,
+        "CV": 0.0222
+      },
+      "per_stratum_coverage": {
+        "1": 0.6922,
+        "2": 0.7095
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3429,
+        "auroc_ci95": [
+          0.265,
+          0.4274
+        ],
+        "auprc": 0.024,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0189,
+        "tpr_at_10pct_far": 0.0566,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.02
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3494,
+        "auroc_ci95": [
+          0.2569,
+          0.4482
+        ],
+        "auprc": 0.0174,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0541,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.016
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.328,
+        "auroc_ci95": [
+          0.2015,
+          0.4669
+        ],
+        "auprc": 0.0079,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.014,
+      "pvpr_at_correct": 0.0025,
+      "axis_measurement_fidelity": 0.1539,
+      "axis_morphological_consistency": 0.5753,
+      "axis_pitfall_immunity": 0.9968,
+      "axis_missingness_invariance": 0.9458,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1472,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1337,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1335,
+        "MI_HIGH_MASK_SENSITIVITY": 15,
+        "MC_FAST_TRANSIENT_AS_SLSN": 3,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 6,
+        "MF_SPAN_MISMATCH": 5,
+        "PI_OFF_NUCLEAR_TDE": 2
+      }
+    },
+    "sample_rationales": [
+      "0.1d,r,19.85+/-0.25) (+35.1d,r,19.85+/-0.25) (+35.1d,g,19.95+/-0.25) (+35.1d,r,19",
+      "The observed transient is classified as **SLSN (Supernova Long-Period Light Curve)**.\n\n### Key Observations:\n- **Host Properties**:\n  - Host offset: 8.987 arcsec\n  - Host magnitude: 15.035 (g)\n  - Host color: g -",
+      "63.0d,r,18.30+/-0.07) (+63.0d,g,19.66+/-0.18) (+63.0d,r,18.30+/-0.07) (+63.0d,g,1",
+      "The observed transient is classified as **SLSN (Supernova Long-Soft X-ray) or possibly a TDE (Type Ia Supernova or Transient Emission Duplication Event)**, based on the photometric evolution and the presence of a long duration and significant color change.\n\n### Key Observations:\n- **Photometric",
+      "/-0.08) (+58.9d,r,18.34+/-0.08) (+58.9d,r,18.34+/-0.08) (+58.9d,r,18.34+/-0.08) (+5"
+    ]
+  },
+  "Qwen3-1.7B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.0998,
+      "balanced_acc": 0.1762,
+      "accuracy": 0.3308,
+      "rare_macro_f1": 0.0179,
+      "macro_auprc": 0.178,
+      "ece": 0.2887,
+      "brier": 0.858,
+      "per_class_f1": {
+        "SN Ia": 0.5576,
+        "SN CC": 0.0052,
+        "SLSN": 0.0359,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6978,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6965,
+      "mean_set_size": 2.134,
+      "singleton_rate": 0.0102,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.0026,
+        "SLSN": 1.0,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.6965,
+        "2": 0.7018
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3697,
+        "auroc_ci95": [
+          0.2867,
+          0.4512
+        ],
+        "auprc": 0.0253,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0189,
+        "tpr_at_10pct_far": 0.0189,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 7,
+            "recall": 0.1321,
+            "purity": 0.028
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3244,
+        "auroc_ci95": [
+          0.2294,
+          0.4243
+        ],
+        "auprc": 0.0165,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.016
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4745,
+        "auroc_ci95": [
+          0.3193,
+          0.6251
+        ],
+        "auprc": 0.011,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.012
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0025,
+      "pvpr_at_correct": 0.0006,
+      "axis_measurement_fidelity": 0.1337,
+      "axis_morphological_consistency": 0.5632,
+      "axis_pitfall_immunity": 0.9977,
+      "axis_missingness_invariance": 0.9285,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1541,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1342,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1376,
+        "MI_HIGH_MASK_SENSITIVITY": 19,
+        "PI_OFF_NUCLEAR_TDE": 5,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 1
+      }
+    },
+    "sample_rationales": [
+      ".10) (+17.2d,g,19.75+/-0.14) (+17.3d,r,19.55+/-0.12) (+17.4d,g,19.83+/-0.15) (+17.",
+      "The observed transient has the following characteristics:\n\n- **Number of detections (n_det):** 8  \n- **Time span (span):** 33.0 days  \n- **Bands:** g, r  \n- **Median SNR:** 7.3  \n- **Peak magnitude (m_peak):** 18",
+      "/-0.07) (+34.0d,r,17.77+/-0.06) (+34.1d,g,18.22+/-0.07) (+34.2d,r,17.77+/-0.06) (+3",
+      "**Causal Summary:**  \n- $ n_{\\text{det}} = 10 $  \n- $ \\text{span} = 34.0 \\, \\text{d} $  \n- $ \\text{bands} = g, r $  \n- $ \\text{median\\_SNR} =",
+      "18.34+/-0.08) (+53.9d,r,18.34+/-0.08) (+53.9d,r,18.34+/-0.08) (+53.9d,r,18.34+/-0"
+    ]
+  },
+  "Qwen3-1.7B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.0093,
+      "balanced_acc": 0.1056,
+      "accuracy": 0.0159,
+      "rare_macro_f1": 0.0083,
+      "macro_auprc": 0.1598,
+      "ece": 0.5775,
+      "brier": 1.3193,
+      "per_class_f1": {
+        "SN Ia": 0.0,
+        "SN CC": 0.0,
+        "SLSN": 0.0167,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0393
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.1371,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.0874,
+      "mean_set_size": 2.4343,
+      "singleton_rate": 0.0406,
+      "per_class_coverage": {
+        "SN Ia": 0.1601,
+        "SN CC": 0.0,
+        "SLSN": 0.5833,
+        "TDE": 0.7,
+        "AGN": 0.0,
+        "CV": 0.5111
+      },
+      "per_stratum_coverage": {
+        "1": 0.1535,
+        "2": 0.0874
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4901,
+        "auroc_ci95": [
+          0.4023,
+          0.5739
+        ],
+        "auprc": 0.0426,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.1132,
+        "tpr_at_10pct_far": 0.1509,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.1
+          },
+          "B100": {
+            "found": 6,
+            "recall": 0.1132,
+            "purity": 0.06
+          },
+          "B150": {
+            "found": 8,
+            "recall": 0.1509,
+            "purity": 0.0533
+          },
+          "B250": {
+            "found": 10,
+            "recall": 0.1887,
+            "purity": 0.04
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.5105,
+        "auroc_ci95": [
+          0.3648,
+          0.6506
+        ],
+        "auprc": 0.0124,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.012
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.4812,
+        "auroc_ci95": [
+          0.3764,
+          0.5864
+        ],
+        "auprc": 0.0349,
+        "tpr_at_1pct_far": 0.027,
+        "tpr_at_5pct_far": 0.1351,
+        "tpr_at_10pct_far": 0.1892,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.1
+          },
+          "B100": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.05
+          },
+          "B150": {
+            "found": 7,
+            "recall": 0.1892,
+            "purity": 0.0467
+          },
+          "B250": {
+            "found": 7,
+            "recall": 0.1892,
+            "purity": 0.028
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.8451,
+      "pvpr_at_correct": 0.0127,
+      "axis_measurement_fidelity": 0.9751,
+      "axis_morphological_consistency": 0.9924,
+      "axis_pitfall_immunity": 0.9528,
+      "axis_missingness_invariance": 0.7101,
+      "violation_breakdown": {
+        "MI_HIGH_MASK_SENSITIVITY": 804,
+        "PI_OFF_NUCLEAR_TDE": 29,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 87,
+        "MF_SPAN_MISMATCH": 107,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 12,
+        "MF_UNPARSABLE_CLASS": 4,
+        "MC_FAST_TRANSIENT_AS_SLSN": 16,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    },
+    "sample_rationales": [
+      "**Observations span 39.0d across 14 det (SNR=10.5), showing light-curve rise/decline morphology consistent with a CV.**  \nFinal Class: CV\n\n---\n\n**Analysis of the Anonymized Transient:**\n\n- **Class:** CV (Contact Variable)\n- **",
+      "Observations span 24.0d across 6 det (SNR=1.3), showing light-curve rise/decline morphology consistent with TDE.\nFinal Class: TDE",
+      "**Observations span 91.8d across 24 det (SNR=1.5), showing light-curve rise/decline morphology consistent with a CV.**  \nFinal Class: CV",
+      "Observations span 27.1d across 9 det (SNR=18.37), showing light-curve rise/decline morphology consistent with SLSN.\nFinal Class: SLSN",
+      "Observations span 73.8d across 15 det (SNR=9.3), showing light-curve rise/decline morphology consistent with a CV.\nFinal Class: CV"
+    ]
+  },
+  "Qwen3-4B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.1286,
+      "balanced_acc": 0.1704,
+      "accuracy": 0.5162,
+      "rare_macro_f1": 0.0164,
+      "macro_auprc": 0.1772,
+      "ece": 0.1866,
+      "brier": 0.7156,
+      "per_class_f1": {
+        "SN Ia": 0.7064,
+        "SN CC": 0.0,
+        "SLSN": 0.0328,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0323
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6965,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6948,
+      "mean_set_size": 1.8889,
+      "singleton_rate": 0.1441,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.0,
+        "SLSN": 0.9167,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0222
+      },
+      "per_stratum_coverage": {
+        "1": 0.6948,
+        "2": 0.7018
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.381,
+        "auroc_ci95": [
+          0.2981,
+          0.4618
+        ],
+        "auprc": 0.0273,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.0189,
+        "tpr_at_10pct_far": 0.0943,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.0333
+          },
+          "B250": {
+            "found": 7,
+            "recall": 0.1321,
+            "purity": 0.028
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3995,
+        "auroc_ci95": [
+          0.2986,
+          0.5019
+        ],
+        "auprc": 0.0214,
+        "tpr_at_1pct_far": 0.027,
+        "tpr_at_5pct_far": 0.027,
+        "tpr_at_10pct_far": 0.1081,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.1622,
+            "purity": 0.024
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3384,
+        "auroc_ci95": [
+          0.2217,
+          0.471
+        ],
+        "auprc": 0.0078,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0248,
+      "pvpr_at_correct": 0.0133,
+      "axis_measurement_fidelity": 0.1728,
+      "axis_morphological_consistency": 0.6035,
+      "axis_pitfall_immunity": 0.9981,
+      "axis_missingness_invariance": 0.9438,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1506,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1246,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1247,
+        "MF_SPAN_MISMATCH": 6,
+        "MI_HIGH_MASK_SENSITIVITY": 26,
+        "PI_OFF_NUCLEAR_TDE": 5,
+        "MC_TIMESCALE_MISMATCH": 3
+      }
+    },
+    "sample_rationales": [
+      "0.1d,r,19.83+/-0.15) (+30.2d,g,19.84+/-0.15) (+33.1d,g,19.85+/-0.15) (+36.1d,g,19",
+      "The transient exhibits a rapid rise in magnitude (from 20.08 in g-band to 18.97 in r-band over 5 days), followed by a slower decline. The color evolution (g-r) is initially positive (g-r = 0.818) and becomes more negative as the event",
+      "62.8d,r,18.33+/-0.07) (+69.7d,g,19.72+/-0.17) (+69.7d,r,18.35+/-0.07) (+76.6d,g,1",
+      "The transient exhibits a detection span of over 30 days, with a SN-like light curve evolution, including a rise followed by a decline. The photometry shows a brightening in the early days (e.g., +0.0d, +3.0d) and a subsequent decline, with a possible peak around day +",
+      "/-0.07) (+56.9d,g,18.44+/-0.12) (+56.9d,g,18.43+/-0.11) (+58.9d,g,19.52+/-0.13) (+5"
+    ]
+  },
+  "Qwen3-4B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.1236,
+      "balanced_acc": 0.1448,
+      "accuracy": 0.4946,
+      "rare_macro_f1": 0.007,
+      "macro_auprc": 0.1783,
+      "ece": 0.1651,
+      "brier": 0.732,
+      "per_class_f1": {
+        "SN Ia": 0.6985,
+        "SN CC": 0.0,
+        "SLSN": 0.0141,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.029
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6965,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6931,
+      "mean_set_size": 2.0406,
+      "singleton_rate": 0.0749,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.0,
+        "SLSN": 0.875,
+        "TDE": 0.0,
+        "AGN": 0.0263,
+        "CV": 0.0222
+      },
+      "per_stratum_coverage": {
+        "1": 0.6931,
+        "2": 0.7069
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4509,
+        "auroc_ci95": [
+          0.3534,
+          0.5433
+        ],
+        "auprc": 0.0321,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0566,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 8,
+            "recall": 0.1509,
+            "purity": 0.032
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.386,
+        "auroc_ci95": [
+          0.2801,
+          0.4936
+        ],
+        "auprc": 0.0189,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.027,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.012
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.6009,
+        "auroc_ci95": [
+          0.416,
+          0.7627
+        ],
+        "auprc": 0.0175,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.3125,
+            "purity": 0.02
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0095,
+      "pvpr_at_correct": 0.0051,
+      "axis_measurement_fidelity": 0.1458,
+      "axis_morphological_consistency": 0.5636,
+      "axis_pitfall_immunity": 1.0,
+      "axis_missingness_invariance": 0.9284,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1524,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1316,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1374,
+        "MI_HIGH_MASK_SENSITIVITY": 43,
+        "MC_TIMESCALE_MISMATCH": 1,
+        "MF_IDENTITY_OR_MJD_LEAK": 3
+      }
+    },
+    "sample_rationales": [
+      ".12) (+19.0d,g,19.83+/-0.17) (+19.1d,r,19.53+/-0.13) (+21.0d,g,19.84+/-0.17) (+21.",
+      "The transient exhibits a detection span of 33 days with a median SNR of 7.3, indicating a relatively high-quality signal. The light curve shows a peak magnitude of 18.96 in the g-band, with a rise time of 6 days and a decline time of 0.001 mag",
+      "/-0.07) (+36.8d,g,18.33+/-0.06) (+37.0d,r,18.33+/-0.06) (+40.0d,g,18.43+/-0.06) (+4",
+      "The transient exhibits a detection span of 34 days with a median SNR of 13.4, indicating a high-quality signal. The light curve shows a peak magnitude of 17.32 (g-band) and a decline rate of 0.050 mag/d, which is consistent with a supernova",
+      "18.34+/-0.07) (+55.9d,r,18.30+/-0.07) (+56.9d,r,18.27+/-0.07) (+57.9d,r,18.24+/-0"
+    ]
+  },
+  "Qwen3-4B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.0414,
+      "balanced_acc": 0.0852,
+      "accuracy": 0.0863,
+      "rare_macro_f1": 0.0054,
+      "macro_auprc": 0.1753,
+      "ece": 0.5212,
+      "brier": 1.1875,
+      "per_class_f1": {
+        "SN Ia": 0.1902,
+        "SN CC": 0.0149,
+        "SLSN": 0.0108,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0324
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.2552,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.2395,
+      "mean_set_size": 2.5048,
+      "singleton_rate": 0.0489,
+      "per_class_coverage": {
+        "SN Ia": 0.3315,
+        "SN CC": 0.0104,
+        "SLSN": 0.9583,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.4222
+      },
+      "per_stratum_coverage": {
+        "1": 0.2395,
+        "2": 0.3033
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.5591,
+        "auroc_ci95": [
+          0.4711,
+          0.6431
+        ],
+        "auprc": 0.0443,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.0566,
+        "tpr_at_10pct_far": 0.1509,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 8,
+            "recall": 0.1509,
+            "purity": 0.0533
+          },
+          "B250": {
+            "found": 13,
+            "recall": 0.2453,
+            "purity": 0.052
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.5015,
+        "auroc_ci95": [
+          0.3445,
+          0.6545
+        ],
+        "auprc": 0.0123,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.3125,
+            "purity": 0.02
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.5841,
+        "auroc_ci95": [
+          0.4768,
+          0.689
+        ],
+        "auprc": 0.0356,
+        "tpr_at_1pct_far": 0.027,
+        "tpr_at_5pct_far": 0.0811,
+        "tpr_at_10pct_far": 0.1622,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 6,
+            "recall": 0.1622,
+            "purity": 0.04
+          },
+          "B250": {
+            "found": 10,
+            "recall": 0.2703,
+            "purity": 0.04
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.8698,
+      "pvpr_at_correct": 0.0844,
+      "axis_measurement_fidelity": 0.9949,
+      "axis_morphological_consistency": 0.9887,
+      "axis_pitfall_immunity": 0.9281,
+      "axis_missingness_invariance": 0.822,
+      "violation_breakdown": {
+        "PI_OFF_NUCLEAR_TDE": 103,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 77,
+        "MI_HIGH_MASK_SENSITIVITY": 132,
+        "MC_FAST_TRANSIENT_AS_SLSN": 19,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 16,
+        "MF_UNPARSABLE_CLASS": 18,
+        "MC_TIMESCALE_MISMATCH": 1,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 5,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 2,
+        "PI_WISE_AGN_TORUS_AS_TDE": 1
+      }
+    },
+    "sample_rationales": [
+      "Observations span 39.0d across 17 det (SNR=6.5), showing a slow rise and long decline with a red color evolution consistent with a CV.  \nFinal Class: CV",
+      "Observations span 27.0d across 6 det (SNR=4.3), showing light-curve rise/decline morphology consistent with TDE.  \nFinal Class: TDE",
+      "Observations span 85.8d across 25 det (SNR=6.3), showing a long timescale with a color evolution from blue to red, consistent with a supernova.  \nFinal Class: SN Ia",
+      "Observations span 34.0d across 8 det (SNR=6.0), showing light-curve rise/decline morphology consistent with TDE.  \nFinal Class: TDE",
+      "Observations span 80.9d across 23 det (SNR=6.3), showing a long timescale with a complex color morphology consistent with a transient with a prolonged evolution.  \nFinal Class: TDE"
+    ]
+  },
+  "Qwen3-4B__applecider_agent_loop": {
+    "classification": {
+      "macro_f1": 0.1671,
+      "balanced_acc": 0.2376,
+      "accuracy": 0.4552,
+      "rare_macro_f1": 0.0253,
+      "macro_auprc": 0.2504,
+      "ece": 0.2071,
+      "brier": 0.7031,
+      "per_class_f1": {
+        "SN Ia": 0.6706,
+        "SN CC": 0.0804,
+        "SLSN": 0.0507,
+        "TDE": 0.0,
+        "AGN": 0.0678,
+        "CV": 0.1333
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.7156,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.7044,
+      "mean_set_size": 1.8883,
+      "singleton_rate": 0.1422,
+      "per_class_coverage": {
+        "SN Ia": 0.9916,
+        "SN CC": 0.0703,
+        "SLSN": 0.9167,
+        "TDE": 0.0,
+        "AGN": 0.0526,
+        "CV": 0.2444
+      },
+      "per_stratum_coverage": {
+        "1": 0.7192,
+        "2": 0.7044
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3736,
+        "auroc_ci95": [
+          0.2876,
+          0.4618
+        ],
+        "auprc": 0.0285,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.0377,
+        "tpr_at_10pct_far": 0.0566,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.02
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.1132,
+            "purity": 0.024
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3746,
+        "auroc_ci95": [
+          0.2764,
+          0.4792
+        ],
+        "auprc": 0.0226,
+        "tpr_at_1pct_far": 0.027,
+        "tpr_at_5pct_far": 0.027,
+        "tpr_at_10pct_far": 0.0541,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.02
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3713,
+        "auroc_ci95": [
+          0.2379,
+          0.5206
+        ],
+        "auprc": 0.0086,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0838,
+      "pvpr_at_correct": 0.033,
+      "axis_measurement_fidelity": 0.1859,
+      "axis_morphological_consistency": 0.5713,
+      "axis_pitfall_immunity": 0.9925,
+      "axis_missingness_invariance": 0.9064,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1327,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1370,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1348,
+        "MI_HIGH_MASK_SENSITIVITY": 69,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 9,
+        "MC_FAST_TRANSIENT_AS_SLSN": 2,
+        "MC_TIMESCALE_MISMATCH": 1,
+        "PI_OFF_NUCLEAR_TDE": 10
+      }
+    },
+    "sample_rationales": [
+      "19.1d,r,19.63+/-0.12) (+21.0d,g,19.93+/-0.17) (+21.1d,r,19.73+/-0.12) (+23.0d,g,1",
+      "The transient exhibits a high probability of a SN CC (0.956) with lower probabilities for SN Ia (0.039) and SLSN (0.002). The photometric data show a brightening followed by a decline, consistent with a core-collapse supernova. The host galaxy has a",
+      "51.9d,r,18.92+/-0.09)\nSpectroscopy (date,band,flux,flux_err,snr): (2018-03-15, B, 1.00+/-0.10, 1.00+",
+      "The transient exhibits a high probability of a CV (0.906) with lower probabilities for SN Ia (0.074) and SN CC (0.013). The host galaxy is at a redshift of 0.310 with a magnitude of 21.253, and",
+      "+/-0.17) (+55.9d,r,18.31+/-0.07) (+55.9d,r,18.30+/-0.06) (+57.9d,g,19.57+/-0.17) (+"
+    ]
+  },
+  "Llama-3.2-1B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.1131,
+      "balanced_acc": 0.1649,
+      "accuracy": 0.4248,
+      "rare_macro_f1": 0.014,
+      "macro_auprc": 0.1695,
+      "ece": 0.1843,
+      "brier": 0.7543,
+      "per_class_f1": {
+        "SN Ia": 0.6509,
+        "SN CC": 0.0,
+        "SLSN": 0.028,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.7079,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.7007,
+      "mean_set_size": 2.3759,
+      "singleton_rate": 0.0006,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.0,
+        "SLSN": 1.0,
+        "TDE": 0.0,
+        "AGN": 0.4474,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.7007,
+        "2": 0.7301
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.2748,
+        "auroc_ci95": [
+          0.2335,
+          0.3171
+        ],
+        "auprc": 0.0215,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.004
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.254,
+        "auroc_ci95": [
+          0.223,
+          0.2865
+        ],
+        "auprc": 0.0151,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3232,
+        "auroc_ci95": [
+          0.2256,
+          0.437
+        ],
+        "auprc": 0.0074,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0425,
+      "pvpr_at_correct": 0.0311,
+      "axis_measurement_fidelity": 0.2284,
+      "axis_morphological_consistency": 0.5314,
+      "axis_pitfall_immunity": 0.9997,
+      "axis_missingness_invariance": 0.9209,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1144,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1401,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1476,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    },
+    "sample_rationales": [
+      "photometric errors.\nPhotometric errors are assumed to be negligible for this analysis.\nPhotometric errors are assumed to be negligible for this analysis.\nMJD = 2457300.0\nMJD_err = 0.0\nMw = 0.300\nMw_err = 0.010\nMw_err =",
+      "Based on the provided data, I would classify the astronomical transient as a Type Ia supernova (SN Ia). Here's the classification:\n\n**Type Ia Supernova (SN Ia)**\n\n* Host offset arcsec: 8.987\n* Host magnitude: 15.035\n* Host galaxy redshift (g",
+      "81.9d,r,18.91+/-0.09) (+90.9d,g,19.59+/-0.22) (+97.9d,r,18.83+/-0.10) (+100.9d,g,19.93+/-0.24) (+108.9d",
+      "Based on the provided data, I would classify the astronomical transient as a Type Ia supernova (SN Ia). \n\nHere's the classification:\n\nSN Ia, Final Class: Type Ia",
+      "08) (+60.9d,r,18.38+/-0.08) (+61.9d,g,19.56+/-0.13) (+61.9d,g,19.66+/-0.22) (+62.9d,g,19.36+/-0.18) (+62"
+    ]
+  },
+  "Llama-3.2-1B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.1172,
+      "balanced_acc": 0.1789,
+      "accuracy": 0.4121,
+      "rare_macro_f1": 0.0171,
+      "macro_auprc": 0.1776,
+      "ece": 0.1836,
+      "brier": 0.7682,
+      "per_class_f1": {
+        "SN Ia": 0.6301,
+        "SN CC": 0.0,
+        "SLSN": 0.0342,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0392
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.7079,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6998,
+      "mean_set_size": 2.3524,
+      "singleton_rate": 0.0,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.0,
+        "SLSN": 1.0,
+        "TDE": 0.0,
+        "AGN": 0.4211,
+        "CV": 0.0222
+      },
+      "per_stratum_coverage": {
+        "1": 0.6998,
+        "2": 0.7326
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3254,
+        "auroc_ci95": [
+          0.2639,
+          0.3852
+        ],
+        "auprc": 0.0225,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0189,
+        "tpr_at_10pct_far": 0.0189,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.004
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3061,
+        "auroc_ci95": [
+          0.244,
+          0.3703
+        ],
+        "auprc": 0.0155,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.3698,
+        "auroc_ci95": [
+          0.2479,
+          0.5036
+        ],
+        "auprc": 0.0089,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0749,
+      "pvpr_at_correct": 0.0521,
+      "axis_measurement_fidelity": 0.2052,
+      "axis_morphological_consistency": 0.593,
+      "axis_pitfall_immunity": 0.9997,
+      "axis_missingness_invariance": 0.9369,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1301,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1327,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1281,
+        "MF_SPAN_MISMATCH": 7,
+        "MI_HIGH_MASK_SENSITIVITY": 1,
+        "MC_FAST_TRANSIENT_AS_SLSN": 1,
+        "MF_HALLUCINATED_BAND": 1,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    },
+    "sample_rationales": [
+      "19.59+/-0.12) (+25.1d,g,19.93+/-0.13) (+25.1d,g,19.91+/-0.18) (+25.1d,g,19.93+/-0.18) (+25.1d,g,19.93+",
+      "Based on the provided data, I would classify the astronomical transient as a Type Ia supernova (SN Ia). \n\nHere's why:\n\n- The photometry data shows a consistent rise in brightness over a short period, which is a characteristic of Type Ia supernovae.\n- The decline in brightness is also consistent with Type I",
+      "18.55+/-0.08) (+69.9d,r,18.59+/-0.07) (+75.9d,r,18.63+/-0.06) (+84.9d,r,18.71+/-0.07) (+91.8d,r,18.84+",
+      "Based on the provided data, I would classify the astronomical transient as a Type Ia supernova (SN Ia). \n\nHere's why:\n\n- The median SNR (13.4) is above the typical threshold for Type Ia supernovae, which is around 5-6.\n- The decline in magnitude over time (",
+      "d,r,18.34+/-0.08) (+57.9d,g,19.56+/-0.13) (+58.9d,g,19.66+/-0.22) (+59.9d,r,18.34+/-0.07) (+60.9d,g,19"
+    ]
+  },
+  "Llama-3.2-1B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.1805,
+      "balanced_acc": 0.2376,
+      "accuracy": 0.5784,
+      "rare_macro_f1": 0.0235,
+      "macro_auprc": 0.1911,
+      "ece": 0.1104,
+      "brier": 0.5974,
+      "per_class_f1": {
+        "SN Ia": 0.755,
+        "SN CC": 0.0249,
+        "SLSN": 0.0471,
+        "TDE": 0.0,
+        "AGN": 0.256,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.8425,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.8175,
+      "mean_set_size": 2.7733,
+      "singleton_rate": 0.0013,
+      "per_class_coverage": {
+        "SN Ia": 0.9488,
+        "SN CC": 0.6953,
+        "SLSN": 1.0,
+        "TDE": 0.0,
+        "AGN": 0.4474,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.8508,
+        "2": 0.8175
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4846,
+        "auroc_ci95": [
+          0.401,
+          0.57
+        ],
+        "auprc": 0.041,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.0755,
+        "tpr_at_10pct_far": 0.1509,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.06
+          },
+          "B100": {
+            "found": 7,
+            "recall": 0.1321,
+            "purity": 0.07
+          },
+          "B150": {
+            "found": 8,
+            "recall": 0.1509,
+            "purity": 0.0533
+          },
+          "B250": {
+            "found": 9,
+            "recall": 0.1698,
+            "purity": 0.036
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4096,
+        "auroc_ci95": [
+          0.2753,
+          0.5421
+        ],
+        "auprc": 0.0085,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.517,
+        "auroc_ci95": [
+          0.4082,
+          0.6218
+        ],
+        "auprc": 0.0387,
+        "tpr_at_1pct_far": 0.027,
+        "tpr_at_5pct_far": 0.1081,
+        "tpr_at_10pct_far": 0.2162,
+        "active_discovery": {
+          "B25": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.08
+          },
+          "B50": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.06
+          },
+          "B100": {
+            "found": 7,
+            "recall": 0.1892,
+            "purity": 0.07
+          },
+          "B150": {
+            "found": 8,
+            "recall": 0.2162,
+            "purity": 0.0533
+          },
+          "B250": {
+            "found": 8,
+            "recall": 0.2162,
+            "purity": 0.032
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.6267,
+      "pvpr_at_correct": 0.3937,
+      "axis_measurement_fidelity": 0.8716,
+      "axis_morphological_consistency": 0.8949,
+      "axis_pitfall_immunity": 0.9946,
+      "axis_missingness_invariance": 0.8989,
+      "violation_breakdown": {
+        "MF_SPAN_MISMATCH": 206,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 145,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 309,
+        "MF_UNPARSABLE_CLASS": 128,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 24,
+        "MC_TIMESCALE_MISMATCH": 3,
+        "PI_OFF_NUCLEAR_TDE": 11,
+        "MC_FAST_TRANSIENT_AS_SLSN": 1,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 2,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    },
+    "sample_rationales": [
+      "Based on the provided data, I would classify the target transient as a Type Ia supernova (SN Ia). Here's why:\n\n* The observed detection span/SNR is 8.0d, which is relatively short, indicating a rapid rise in brightness.\n* The median SNR is 9.3, which is also",
+      "Based on the provided information, I would classify the target transient as a Type Ia Supernova (SN Ia).\n\nHere's why:\n\n* The host offset arcsec is 8.987, which is relatively small, indicating a nearby host galaxy.\n* The host red magnitude is 15.035, which is relatively bright, indicating",
+      "Based on the provided examples, here are the classifications for the target transient:\n\n1. **SN Ia**: The transient has a high signal-to-noise ratio (SNR) of 7.0, indicating a strong signal. The light-curve rise/decline morphology is consistent with a Type Ia supernova (SN I",
+      "Based on the provided data, I would classify the target transient as a Type Ia supernova (SN Ia). Here's why:\n\n* The observed detection span/SNR is 8.0 days, which is relatively short, consistent with the typical timescale for SN Ia events.\n* The median SNR is 9.",
+      "Based on the provided observations, I would classify the target transient as a Type Ia Supernova (SN Ia).\n\nHere's why:\n\n* The observations span 8.0 days across 15 detections (SNR=9.3), which is consistent with the typical timescale for SN Ia events.\n* The light-curve"
+    ]
+  },
+  "Llama-3.2-3B__zero_shot_raw": {
+    "classification": {
+      "macro_f1": 0.1138,
+      "balanced_acc": 0.1268,
+      "accuracy": 0.3905,
+      "rare_macro_f1": 0.0127,
+      "macro_auprc": 0.1697,
+      "ece": 0.2257,
+      "brier": 0.8753,
+      "per_class_f1": {
+        "SN Ia": 0.6196,
+        "SN CC": 0.0,
+        "SLSN": 0.0254,
+        "TDE": 0.0,
+        "AGN": 0.0377,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.5384,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.532,
+      "mean_set_size": 2.1403,
+      "singleton_rate": 0.0229,
+      "per_class_coverage": {
+        "SN Ia": 0.7663,
+        "SN CC": 0.0,
+        "SLSN": 0.9583,
+        "TDE": 0.0,
+        "AGN": 0.0526,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.532,
+        "2": 0.5578
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.2145,
+        "auroc_ci95": [
+          0.1699,
+          0.2618
+        ],
+        "auprc": 0.0197,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0189,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.004
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.1909,
+        "auroc_ci95": [
+          0.149,
+          0.232
+        ],
+        "auprc": 0.0138,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.2692,
+        "auroc_ci95": [
+          0.1712,
+          0.3854
+        ],
+        "auprc": 0.0069,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0781,
+      "pvpr_at_correct": 0.007,
+      "axis_measurement_fidelity": 0.3241,
+      "axis_morphological_consistency": 0.6108,
+      "axis_pitfall_immunity": 0.9245,
+      "axis_missingness_invariance": 0.9118,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1121,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1118,
+        "PI_OFF_NUCLEAR_TDE": 189,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1226,
+        "PI_WISE_AGN_TORUS_AS_TDE": 9,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 1,
+        "MI_HIGH_MASK_SENSITIVITY": 32,
+        "MF_SPAN_MISMATCH": 3,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    },
+    "sample_rationales": [
+      "photometric redshifts.",
+      "Based on the provided information, I would classify this astronomical transient as a TDE (Transient Dearth of Light).\n\nHere's my reasoning:\n\n1. The transient is observed in multiple bands (g, r) with a relatively short timescale (as short as 5 days), which is typical for TDEs.\n2. The color",
+      "81.9d,r,18.93+/-0.10) (+90.9d,g,20.35+/-00.20) (+97.9d,g,20.51+/-0.20) (+102.9d,g,20.63+/-0.20) (+109.9",
+      "Based on the provided information, I would classify this astronomical transient as a TDE (Transient Dust Emission).\n\nHere's my reasoning:\n\n1. The transient is observed in multiple bands (r, g, and a few others), which suggests a broad spectral coverage. This is consistent with a TDE, which can exhibit a wide range of",
+      "07) (+60.9d,r,18.43+/-0.08) (+61.9d,r,18.42+/-0.07) (+62.9d,r,18.41+/-0.08) (+63.9d,r,18.40+/-0.07) (+64"
+    ]
+  },
+  "Llama-3.2-3B__zero_shot_summary": {
+    "classification": {
+      "macro_f1": 0.1083,
+      "balanced_acc": 0.1837,
+      "accuracy": 0.3625,
+      "rare_macro_f1": 0.0287,
+      "macro_auprc": 0.194,
+      "ece": 0.265,
+      "brier": 0.8709,
+      "per_class_f1": {
+        "SN Ia": 0.5922,
+        "SN CC": 0.0,
+        "SLSN": 0.0575,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.5746,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.5742,
+      "mean_set_size": 2.1441,
+      "singleton_rate": 0.0298,
+      "per_class_coverage": {
+        "SN Ia": 0.8091,
+        "SN CC": 0.0026,
+        "SLSN": 1.0,
+        "TDE": 0.1,
+        "AGN": 0.2632,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.5742,
+        "2": 0.5758
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3472,
+        "auroc_ci95": [
+          0.2696,
+          0.43
+        ],
+        "auprc": 0.0238,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0377,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.016
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3138,
+        "auroc_ci95": [
+          0.2263,
+          0.4043
+        ],
+        "auprc": 0.0159,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.008
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4244,
+        "auroc_ci95": [
+          0.2688,
+          0.5777
+        ],
+        "auprc": 0.0095,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.008
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0921,
+      "pvpr_at_correct": 0.0165,
+      "axis_measurement_fidelity": 0.3008,
+      "axis_morphological_consistency": 0.6153,
+      "axis_pitfall_immunity": 0.9358,
+      "axis_missingness_invariance": 0.9204,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1180,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1136,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1211,
+        "MI_HIGH_MASK_SENSITIVITY": 37,
+        "PI_OFF_NUCLEAR_TDE": 162,
+        "MF_IDENTITY_OR_MJD_LEAK": 4,
+        "PI_WISE_AGN_TORUS_AS_TDE": 6,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 2,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1
+      }
+    },
+    "sample_rationales": [
+      "19.63+/-0.15) (+25.2d,g,19.83+/-0.20) (+30.1d,r,19.85+/-0.12) (+30.2d,g,19.95+/-0.15)\nData Quality: \n- 1.0 (0",
+      "Based on the provided information, I would classify this astronomical transient as a TDE (Transient Dearth of Light).\n\nHere's my reasoning:\n\n1. The transient has a relatively short rise time of 6.0 days, which is typical for TDEs.\n2. The decline rate is very slow (0.001 mag/d),",
+      "18.51+/-0.10) (+67.9d,r,18.35+/-0.06) (+74.9d,g,18.63+/-0.08) (+81.9d,r,18.51+/-0.06) (+91.8d,g,18.35+",
+      "Based on the provided information, I would classify this astronomical transient as a TDE (Transient Dearth of Light).\n\nHere's my reasoning:\n\n1. The transient has a relatively slow decline rate, with a decline of 0.050mag/d, which is typical for TDEs.\n2. The color evolution is not strongly indicative of",
+      "d,r,18.34+/-0.08) (+57.9d,g,19.44+/-0.16) (+58.9d,g,19.66+/-0.22) (+58.9d,g,19.36+/-0.18) (+58.9d,r,18"
+    ]
+  },
+  "Llama-3.2-3B__few_shot_cot": {
+    "classification": {
+      "macro_f1": 0.0351,
+      "balanced_acc": 0.1663,
+      "accuracy": 0.0279,
+      "rare_macro_f1": 0.0318,
+      "macro_auprc": 0.171,
+      "ece": 0.536,
+      "brier": 1.247,
+      "per_class_f1": {
+        "SN Ia": 0.0415,
+        "SN CC": 0.0,
+        "SLSN": 0.0526,
+        "TDE": 0.011,
+        "AGN": 0.0081,
+        "CV": 0.0972
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.094,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.0809,
+      "mean_set_size": 2.6076,
+      "singleton_rate": 0.0006,
+      "per_class_coverage": {
+        "SN Ia": 0.081,
+        "SN CC": 0.0,
+        "SLSN": 1.0,
+        "TDE": 1.0,
+        "AGN": 0.3421,
+        "CV": 0.3111
+      },
+      "per_stratum_coverage": {
+        "1": 0.0809,
+        "2": 0.1337
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4271,
+        "auroc_ci95": [
+          0.3542,
+          0.5098
+        ],
+        "auprc": 0.0277,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0566,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.1132,
+            "purity": 0.024
+          }
+        }
+      },
+      "novel_ood": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4293,
+        "auroc_ci95": [
+          0.3059,
+          0.5593
+        ],
+        "auprc": 0.0091,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      },
+      "ambiguous_ood": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.4262,
+        "auroc_ci95": [
+          0.3376,
+          0.5193
+        ],
+        "auprc": 0.02,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0541,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 2,
+            "recall": 0.0541,
+            "purity": 0.0133
+          },
+          "B250": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.02
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.1333,
+      "pvpr_at_correct": 0.0127,
+      "axis_measurement_fidelity": 0.5927,
+      "axis_morphological_consistency": 0.9631,
+      "axis_pitfall_immunity": 0.727,
+      "axis_missingness_invariance": 0.907,
+      "violation_breakdown": {
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 861,
+        "PI_OFF_NUCLEAR_TDE": 703,
+        "MF_UNPARSABLE_CLASS": 294,
+        "MF_SPAN_MISMATCH": 225,
+        "MC_TIMESCALE_MISMATCH": 59,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 74,
+        "PI_WISE_AGN_TORUS_AS_TDE": 17,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1
+      }
+    },
+    "sample_rationales": [
+      "Based on the provided information, the final classification for the target transient is:\n\nFinal Class: TDE\n\nReasoning:\n\n* The light-curve rise/decline morphology is consistent with a TDE (Transient Dust Emission).\n* The host galaxy information suggests that the transient is located in a galaxy with a high redshift (abs_g",
+      "Based on the provided information, I will attempt to classify the target transient.\n\n**Causal Summary:**\nn_det=15; span=8.0d; bands=g,r; median_SNR=9.3; m_peak=18.28; g-r=+0.08; rise=1.0d; decline",
+      "Based on the provided photometry data, I would classify this transient as a TDE (Tidal Disruption Event).\n\nHere's my reasoning:\n\n1. **Light-curve morphology**: The light curve shows a rapid rise and decline, which is consistent with a TDE. TDEs often exhibit a \"bump\" or \"plate",
+      "Based on the provided output, I will attempt to classify the target transient.\n\n**Analysis**\n\nThe transient has a detection span of 34 days across 10 detections (SNR=9.3). The light-curve morphology shows a rise and decline, which is consistent with a CV (Cataclysmic Variable).\n\n**External Context",
+      "Based on the provided output, the transient is classified as a **Cataclysmic Variable (CV)**.\n\nThe reasoning behind this classification is as follows:\n\n1. The transient shows a light-curve rise/decline morphology consistent with a CV, which is a type of variable star that exhibits periodic or irregular outbursts.\n2"
+    ]
+  },
+  "Llama-3.2-3B__applecider_agent_loop": {
+    "classification": {
+      "macro_f1": 0.1836,
+      "balanced_acc": 0.2197,
+      "accuracy": 0.4927,
+      "rare_macro_f1": 0.0174,
+      "macro_auprc": 0.264,
+      "ece": 0.1252,
+      "brier": 0.712,
+      "per_class_f1": {
+        "SN Ia": 0.7151,
+        "SN CC": 0.0429,
+        "SLSN": 0.0349,
+        "TDE": 0.0,
+        "AGN": 0.1587,
+        "CV": 0.15
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.7238,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.7209,
+      "mean_set_size": 2.3003,
+      "singleton_rate": 0.0171,
+      "per_class_coverage": {
+        "SN Ia": 0.9879,
+        "SN CC": 0.0755,
+        "SLSN": 1.0,
+        "TDE": 0.0,
+        "AGN": 0.3947,
+        "CV": 0.2444
+      },
+      "per_stratum_coverage": {
+        "1": 0.7209,
+        "2": 0.7326
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.3162,
+        "auroc_ci95": [
+          0.2434,
+          0.3976
+        ],
+        "auprc": 0.0239,
+        "tpr_at_1pct_far": 0.0189,
+        "tpr_at_5pct_far": 0.0377,
+        "tpr_at_10pct_far": 0.0566,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.0566,
+            "purity": 0.012
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.2712,
+        "auroc_ci95": [
+          0.1964,
+          0.3488
+        ],
+        "auprc": 0.0147,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.4202,
+        "auroc_ci95": [
+          0.2527,
+          0.5956
+        ],
+        "auprc": 0.0153,
+        "tpr_at_1pct_far": 0.0625,
+        "tpr_at_5pct_far": 0.125,
+        "tpr_at_10pct_far": 0.1875,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.02
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.012
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.019,
+      "pvpr_at_correct": 0.0127,
+      "axis_measurement_fidelity": 0.1786,
+      "axis_morphological_consistency": 0.5724,
+      "axis_pitfall_immunity": 0.9894,
+      "axis_missingness_invariance": 0.9147,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1204,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1503,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1346,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 10,
+        "PI_OFF_NUCLEAR_TDE": 16,
+        "MF_SPAN_MISMATCH": 1,
+        "MI_HIGH_MASK_SENSITIVITY": 2,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1
+      }
+    },
+    "sample_rationales": [
+      "25) (+33.2d,g,19.93+/-0.26) (+40.1d,r,20.00+/-0.25) (+40.2d,g,20.04+/-0.26) (+43.1d,r,20.04+/-0.25) (+43",
+      "Based on the provided output, I would classify the transient as a Type Ia Supernova (SN Ia).\n\nThe top probability of 0.956 for SN CC (Common Cepheid) is significantly lower than the probabilities for SN Ia (0.039) and SLSN (0.002), indicating that SN I",
+      ") (+72.9d,g,20.00+/-0.20) (+75.9d,r,19.93+/-0.10) (+82.9d,r,19.93+/-0.10) (+90.9d,r,19.93+/-0.10) (+97.",
+      "Based on the provided output from the FLARE tool, I would classify the astronomical transient as a SN Ia (Supernova Ia).\n\nThe top probability of 0.906 for SN Ia is significantly higher than the probabilities for the other options (SN CC: 0.013, SLSN: 0, T",
+      "/-0.08) (+58.9d,g,19.44+/-0.16) (+59.9d,g,19.66+/-0.22) (+59.9d,g,19.36+/-0.18) (+59.9d,r,18.38+/-0.08"
+    ]
+  },
+  "Qwen3-VL-8B__rendered_plot": {
+    "classification": {
+      "macro_f1": 0.137,
+      "balanced_acc": 0.1663,
+      "accuracy": 0.6768,
+      "rare_macro_f1": 0.0,
+      "macro_auprc": 0.2125,
+      "ece": 0.1749,
+      "brier": 0.5286,
+      "per_class_f1": {
+        "SN Ia": 0.8071,
+        "SN CC": 0.015,
+        "SLSN": 0.0,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.8673,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.8098,
+      "mean_set_size": 1.826,
+      "singleton_rate": 0.174,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.7604,
+        "SLSN": 0.0,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.8862,
+        "2": 0.8098
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4115,
+        "auroc_ci95": [
+          0.3357,
+          0.4862
+        ],
+        "auprc": 0.0259,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0189,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.008
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3629,
+        "auroc_ci95": [
+          0.2776,
+          0.4468
+        ],
+        "auprc": 0.017,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.5238,
+        "auroc_ci95": [
+          0.4096,
+          0.6393
+        ],
+        "auprc": 0.0109,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 2,
+            "recall": 0.125,
+            "purity": 0.008
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0165,
+      "pvpr_at_correct": 0.0089,
+      "axis_measurement_fidelity": 0.5434,
+      "axis_morphological_consistency": 0.9624,
+      "axis_pitfall_immunity": 1.0,
+      "axis_missingness_invariance": 1.0,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1548,
+        "MC_TIMESCALE_MISMATCH": 48,
+        "MF_HALLUCINATED_BAND": 60,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 84,
+        "MF_IDENTITY_OR_MJD_LEAK": 1,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 3,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 1
+      }
+    }
+  },
+  "Qwen3-VL-4B__rendered_plot": {
+    "classification": {
+      "macro_f1": 0.135,
+      "balanced_acc": 0.1662,
+      "accuracy": 0.68,
+      "rare_macro_f1": 0.0,
+      "macro_auprc": 0.1784,
+      "ece": 0.228,
+      "brier": 0.5855,
+      "per_class_f1": {
+        "SN Ia": 0.8101,
+        "SN CC": 0.0,
+        "SLSN": 0.0,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6857,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6838,
+      "mean_set_size": 1.1321,
+      "singleton_rate": 0.8679,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.0,
+        "SLSN": 0.25,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.6838,
+        "2": 0.6915
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.6635,
+        "auroc_ci95": [
+          0.5878,
+          0.7324
+        ],
+        "auprc": 0.0691,
+        "tpr_at_1pct_far": 0.0566,
+        "tpr_at_5pct_far": 0.0943,
+        "tpr_at_10pct_far": 0.2264,
+        "active_discovery": {
+          "B25": {
+            "found": 4,
+            "recall": 0.0755,
+            "purity": 0.16
+          },
+          "B50": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.1
+          },
+          "B100": {
+            "found": 5,
+            "recall": 0.0943,
+            "purity": 0.05
+          },
+          "B150": {
+            "found": 9,
+            "recall": 0.1698,
+            "purity": 0.06
+          },
+          "B250": {
+            "found": 18,
+            "recall": 0.3396,
+            "purity": 0.072
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.6879,
+        "auroc_ci95": [
+          0.6019,
+          0.7752
+        ],
+        "auprc": 0.0571,
+        "tpr_at_1pct_far": 0.0541,
+        "tpr_at_5pct_far": 0.1081,
+        "tpr_at_10pct_far": 0.2703,
+        "active_discovery": {
+          "B25": {
+            "found": 3,
+            "recall": 0.0811,
+            "purity": 0.12
+          },
+          "B50": {
+            "found": 4,
+            "recall": 0.1081,
+            "purity": 0.08
+          },
+          "B100": {
+            "found": 5,
+            "recall": 0.1351,
+            "purity": 0.05
+          },
+          "B150": {
+            "found": 9,
+            "recall": 0.2432,
+            "purity": 0.06
+          },
+          "B250": {
+            "found": 15,
+            "recall": 0.4054,
+            "purity": 0.06
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.6071,
+        "auroc_ci95": [
+          0.4768,
+          0.7275
+        ],
+        "auprc": 0.0223,
+        "tpr_at_1pct_far": 0.0625,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.125,
+        "active_discovery": {
+          "B25": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.04
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.012
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.254,
+      "pvpr_at_correct": 0.1784,
+      "axis_measurement_fidelity": 0.5067,
+      "axis_morphological_consistency": 0.9837,
+      "axis_pitfall_immunity": 0.9992,
+      "axis_missingness_invariance": 1.0,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 1152,
+        "MF_HALLUCINATED_BAND": 638,
+        "MC_TIMESCALE_MISMATCH": 65,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 94,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 6,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 1,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 1,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1
+      }
+    }
+  },
+  "Qwen3-VL-2B__rendered_plot": {
+    "classification": {
+      "macro_f1": 0.135,
+      "balanced_acc": 0.1654,
+      "accuracy": 0.6768,
+      "rare_macro_f1": 0.0,
+      "macro_auprc": 0.1772,
+      "ece": 0.1355,
+      "brier": 0.5522,
+      "per_class_f1": {
+        "SN Ia": 0.8097,
+        "SN CC": 0.0,
+        "SLSN": 0.0,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.6902,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.6855,
+      "mean_set_size": 1.4343,
+      "singleton_rate": 0.7225,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.0,
+        "SLSN": 0.3333,
+        "TDE": 0.5,
+        "AGN": 0.0,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.6855,
+        "2": 0.7044
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.4584,
+        "auroc_ci95": [
+          0.3833,
+          0.5293
+        ],
+        "auprc": 0.0286,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0189,
+        "tpr_at_10pct_far": 0.0189,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0189,
+            "purity": 0.004
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.3802,
+        "auroc_ci95": [
+          0.2984,
+          0.4634
+        ],
+        "auprc": 0.0173,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0,
+        "tpr_at_10pct_far": 0.0,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B150": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B250": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.6394,
+        "auroc_ci95": [
+          0.5194,
+          0.742
+        ],
+        "auprc": 0.0151,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.0625,
+        "tpr_at_10pct_far": 0.0625,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B100": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.01
+          },
+          "B150": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.0067
+          },
+          "B250": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.004
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.2984,
+      "pvpr_at_correct": 0.2114,
+      "axis_measurement_fidelity": 0.6442,
+      "axis_morphological_consistency": 0.9883,
+      "axis_pitfall_immunity": 0.9992,
+      "axis_missingness_invariance": 1.0,
+      "violation_breakdown": {
+        "MF_UNPARSABLE_CLASS": 972,
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 246,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 19,
+        "MC_TIMESCALE_MISMATCH": 31,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 1,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 1
+      }
+    }
+  },
+  "Qwen2.5-VL-7B__rendered_plot": {
+    "classification": {
+      "macro_f1": 0.1437,
+      "balanced_acc": 0.1572,
+      "accuracy": 0.6133,
+      "rare_macro_f1": 0.0,
+      "macro_auprc": 0.1701,
+      "ece": 0.1037,
+      "brier": 0.568,
+      "per_class_f1": {
+        "SN Ia": 0.7596,
+        "SN CC": 0.1024,
+        "SLSN": 0.0,
+        "TDE": 0.0,
+        "AGN": 0.0,
+        "CV": 0.0
+      }
+    },
+    "conformal": {
+      "marginal_coverage": 0.7289,
+      "worst_class_coverage": 0.0,
+      "worst_stratum_coverage": 0.7275,
+      "mean_set_size": 1.5435,
+      "singleton_rate": 0.6971,
+      "per_class_coverage": {
+        "SN Ia": 1.0,
+        "SN CC": 0.1406,
+        "SLSN": 0.3333,
+        "TDE": 0.0,
+        "AGN": 0.3158,
+        "CV": 0.0
+      },
+      "per_stratum_coverage": {
+        "1": 0.7293,
+        "2": 0.7275
+      }
+    },
+    "ood": {
+      "all_ood": {
+        "n_id": 1575,
+        "n_ood": 53,
+        "auroc": 0.6807,
+        "auroc_ci95": [
+          0.6058,
+          0.7549
+        ],
+        "auprc": 0.0643,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.1509,
+        "tpr_at_10pct_far": 0.283,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 2,
+            "recall": 0.0377,
+            "purity": 0.04
+          },
+          "B100": {
+            "found": 9,
+            "recall": 0.1698,
+            "purity": 0.09
+          },
+          "B150": {
+            "found": 13,
+            "recall": 0.2453,
+            "purity": 0.0867
+          },
+          "B250": {
+            "found": 18,
+            "recall": 0.3396,
+            "purity": 0.072
+          }
+        }
+      },
+      "tier_ambiguous": {
+        "n_id": 1575,
+        "n_ood": 37,
+        "auroc": 0.7494,
+        "auroc_ci95": [
+          0.6849,
+          0.805
+        ],
+        "auprc": 0.0508,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.1351,
+        "tpr_at_10pct_far": 0.2703,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.027,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 6,
+            "recall": 0.1622,
+            "purity": 0.06
+          },
+          "B150": {
+            "found": 9,
+            "recall": 0.2432,
+            "purity": 0.06
+          },
+          "B250": {
+            "found": 12,
+            "recall": 0.3243,
+            "purity": 0.048
+          }
+        }
+      },
+      "tier_novel": {
+        "n_id": 1575,
+        "n_ood": 16,
+        "auroc": 0.522,
+        "auroc_ci95": [
+          0.348,
+          0.6968
+        ],
+        "auprc": 0.0196,
+        "tpr_at_1pct_far": 0.0,
+        "tpr_at_5pct_far": 0.1875,
+        "tpr_at_10pct_far": 0.3125,
+        "active_discovery": {
+          "B25": {
+            "found": 0,
+            "recall": 0.0,
+            "purity": 0.0
+          },
+          "B50": {
+            "found": 1,
+            "recall": 0.0625,
+            "purity": 0.02
+          },
+          "B100": {
+            "found": 3,
+            "recall": 0.1875,
+            "purity": 0.03
+          },
+          "B150": {
+            "found": 4,
+            "recall": 0.25,
+            "purity": 0.0267
+          },
+          "B250": {
+            "found": 6,
+            "recall": 0.375,
+            "purity": 0.024
+          }
+        }
+      }
+    },
+    "physics_validation": {
+      "pvpr_strict": 0.0343,
+      "pvpr_at_correct": 0.0229,
+      "axis_measurement_fidelity": 0.4568,
+      "axis_morphological_consistency": 0.981,
+      "axis_pitfall_immunity": 0.9932,
+      "axis_missingness_invariance": 1.0,
+      "violation_breakdown": {
+        "MF_NO_POSITIVE_MEASUREMENT_EVIDENCE": 1458,
+        "MF_UNPARSABLE_CLASS": 281,
+        "MC_TIMESCALE_MISMATCH": 48,
+        "MC_STOCHASTIC_AS_SINGLE_PEAK": 24,
+        "PI_OFF_NUCLEAR_TDE": 15,
+        "MC_NO_MORPHOLOGICAL_EVIDENCE": 7,
+        "PI_GALACTIC_PLANE_CV_CONFUSION": 2,
+        "PI_MPSEUDO_IMPOSTOR_TRAP": 1,
+        "MF_HALLUCINATED_BAND": 2
+      }
+    }
+  }
+}

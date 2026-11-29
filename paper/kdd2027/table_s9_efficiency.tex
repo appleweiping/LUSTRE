@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Single-seed ($s=42$) hyperparameter sensitivity on Qwen2.5-1.5B (Suite~S9) and single-GPU Tier-1 latency / peak memory ($10^3$\,MB) across model scales (Suite~S7).}
+\label{tab:s9_efficiency}
+\resizebox{0.99\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Setting / Backbone & Macro-F1 & WSCC & OOD & ms/alert & $10^3$\,MB \\
+\midrule
+$M_{\mathrm{seq}}=6$ patches & 0.7846 & 0.9280 & 0.8194 & 6.18 & 2.52 \\
+$M_{\mathrm{seq}}=12$ (run A) & 0.8382 & 0.9306 & 0.8676 & 6.89 & 2.57 \\
+$M_{\mathrm{seq}}=24$ patches & 0.7836 & 0.9334 & 0.8571 & 8.26 & 2.65 \\
+\midrule
+$\lambda_{\mathrm{CPVA}}=0.00$ & 0.8339 & 0.9177 & 0.8636 & 4.00 & 2.11 \\
+$\lambda_{\mathrm{CPVA}}=0.15$ & 0.8197 & 0.9306 & 0.8466 & 5.59 & 2.57 \\
+$\lambda_{\mathrm{CPVA}}=0.35$ & 0.7966 & 0.9332 & 0.8555 & 5.63 & 2.57 \\
+$\lambda_{\mathrm{CPVA}}=0.70$ & 0.8035 & 0.9254 & 0.8581 & 5.56 & 2.57 \\
+\midrule
+LoRA rank $r=4$ & 0.8064 & 0.9075 & 0.8680 & 6.53 & 2.53 \\
+LoRA rank $r=8$ & 0.8032 & 0.9469 & 0.8516 & 4.94 & 2.54 \\
+LoRA rank $r=16$ (run B) & 0.7864 & 0.9393 & 0.8599 & 6.44 & 2.57 \\
+LoRA rank $r=32$ & 0.8279 & 0.9177 & 0.7980 & 4.41 & 2.62 \\
+\midrule
+Scale: Qwen2.5-0.5B & 0.8229 & 0.9351 & 0.8425 & 1.74 & 1.65 \\
+Scale: Qwen3-4B & 0.8427 & 0.9049 & 0.8340 & 13.49 & 3.76 \\
+Scale: Qwen2.5-7B & 0.8496 & 0.9229 & 0.8556 & 7.30 & 6.53 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

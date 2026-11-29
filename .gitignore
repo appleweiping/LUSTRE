@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+
+# Virtual environments & caches
+.venv/
+venv/
+env/
+.hf_cache/
+.cache/
+
+# Large raw datasets & model checkpoints (synced via scripts/download_data.py)
+data/raw/
+data/processed/*.pt
+data/processed/*.npz
+data/plasticc/raw/
+checkpoints/
+models/
+*.safetensors
+*.bin
+*.gguf
+
+# LaTeX build intermediates (keep compiled main .pdf deliverables)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# OS files
+.DS_Store
+Thumbs.db

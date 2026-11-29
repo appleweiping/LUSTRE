@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Authentic ZTF-BTS test-alert rationales and \texttt{PhysicsResponseValidator} (PRV) outcomes from Suite~S8 ($\texttt{use\_observed\_lead=True}$, where \texttt{[Lead]} denotes the deterministic observed input header and italicized text denotes LLM-decoded continuation; corpus-wide PVPR-Strict $= 0.9949$, PVPR@Correct $= 0.8838$).}
+\label{tab:s8_rationales}
+\scriptsize
+\begin{tabular}{p{2.2cm}p{5.1cm}p{7.2cm}}
+\toprule
+Alert / True Class & Zero-Shot \texttt{Qwen2.5-1.5B} (Suite~S1/S8) & \textsc{LUSTRE} Tier-1 Triage \& Tier-2 Decoded Rationale (Suite~S8) \\
+\midrule
+\texttt{ZTF21acjbedo} \newline True: \texttt{SN Ia} \newline ($M_{\mathrm{pseudo}}=-24.84$ photo-$z$ impostor) & \emph{``...observations cover a wide range of magnitudes from g to r bands... Magnitude Bands: g, r, g, g''} \newline PRV: score $= 0.6375$ (\texttt{passed=False}, unparsable class) & Tier-1 $p(\text{SN Ia})=0.9241$, $90\%$ set $\{\text{SN Ia}, \text{SLSN}\}$. \newline \texttt{[Lead]} Observations record 21 detections in [g,r] spanning 32.9 days (median SNR=13.8, g-r=-0.10 mag, rise=9.0d, decline=0.055 mag/d). \emph{``These timescale and color measurements support single-peaked thermonuclear ejecta cooling trajectory consistent with SN Ia. Final Class: SN Ia''} (PRV $= 1.00$, \texttt{True}) \\
+\midrule
+\texttt{ZTF22aaigqsr} \newline True: \texttt{TDE} \newline (Nuclear flare; FLARE pred: \texttt{SN Ia} $0.3508$) & \emph{``...Redshift (z): The highest z value is 59.0, indicating these galaxies are among the most distant in our observable universe''} \newline PRV: score $= 0.8875$ (\texttt{passed=False}, unparsable class; text also confuses span$\to z$) & Tier-1 $p(\text{TDE})=0.3918$, $90\%$ set $\{\text{SLSN, TDE, AGN, CV}\}$. \newline \texttt{[Lead]} Observations record 30 detections in [g,r,i] spanning 59.0 days (median SNR=19.3, g-r=-0.12 mag, rise=8.0d, decline=0.011 mag/d). \emph{``These timescale and color measurements support the extended core-collapse supernova profile... Final Class: TDE''} (Tier-1 \texttt{TDE} preserved; tail-class body phrase drift noted in \S\ref{sec:qualitative}) \\
+\midrule
+\texttt{ZTF19aadypig} \newline True: \texttt{SN CC} \newline (Photometric degeneracy) & \emph{``...Redshift (z): The highest z value is 91.8, indicating these galaxies...''} \newline PRV: score $= 0.8875$ (\texttt{passed=False}, unparsable class) & Tier-1 $p(\text{SN Ia})=0.6333$, $p(\text{SN CC})=0.3659$ (FLARE $p(\text{SN Ia})=0.6738$); DCTC $90\%$ set $\{\text{SN Ia, SN CC}\} \ni \text{SN CC}$. \newline \texttt{[Lead]} Observations record 24 detections in [g,r] spanning 91.8 days... \emph{``Host offset=2.53 arcsec rules out a central nuclear flare... Final Class: SN Ia''} \\
+\bottomrule
+\end{tabular}
+\end{table*}

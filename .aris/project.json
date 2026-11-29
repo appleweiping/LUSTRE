@@ -1,0 +1,21 @@
+{
+  "project_name": "LUSTRE",
+  "full_title": "LUSTRE: Light-Curve Uncertainty-Stratified Token Reprogramming and Evidence Alignment for Open Language Models",
+  "framework": "Auto-claude-code-research-in-sleep (ARIS)",
+  "created_at": "2026-11-27",
+  "primary_executor": "Antigravity Agent Family",
+  "adversarial_reviewer": "Antigravity Native Subagent Reviewer (aris-reviewer, max thinking)",
+  "target_venues_2027": [
+    "ICML 2027",
+    "KDD 2027",
+    "ACL 2027"
+  ],
+  "upstream_integration_target": "applecider-ml/applecider-agents",
+  "github_repo": "appleweiping/LUSTRE",
+  "stages": {
+    "stage_1_idea_discovery": "in_progress",
+    "stage_2_experiment_bridge": "pending",
+    "stage_3_auto_review_loop": "pending",
+    "stage_4_paper_writing_and_audits": "pending"
+  }
+}
