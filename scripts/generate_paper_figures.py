@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
 from PIL import Image, ImageDraw
+from framework_diagram import build_framework_diagram as _build_vector_framework_diagram
 
 ROOT = Path("E:/LUSTRE")
 RESULTS_DIR = ROOT / "results"
@@ -162,58 +163,8 @@ def _render_open_transformer_icon(width_px: int, height_px: int) -> Image.Image:
 
 
 def build_framework_diagram() -> None:
-    """Composite real ZTF dataset curves & open-weight Transformer icons onto pure-#FFFFFF framework diagram."""
-    FIG_DIR.mkdir(parents=True, exist_ok=True)
-    raw_artifact = Path(r"C:\Users\admin\.gemini\antigravity\brain\2f44a52d-a1aa-4c3b-b76d-52e4d8a0f64a\lustre_framework_raw_v3_1795946490600.jpg")
-    raw_copy = FIG_DIR / "lustre_framework_raw.jpg"
-    if raw_artifact.exists():
-        shutil.copy2(raw_artifact, raw_copy)
-    base = Image.open(raw_copy).convert("RGB")
-    arr = np.array(base, dtype=np.uint8)
-
-    # 1. Remove faint bottom-right AI sparkle watermark ONLY outside outer dashed border (x>=1342, y>=736) & snap near-white background to #FFFFFF
-    arr[736:, 1342:] = 255
-    near_white = (arr[:, :, 0] >= 248) & (arr[:, :, 1] >= 248) & (arr[:, :, 2] >= 248)
-    arr[near_white] = 255
-    canvas = Image.fromarray(arr)
-    draw = ImageDraw.Draw(canvas)
-
-    # 2. Composite REAL ZTF multi-band light curve (ZTF22aaigqsr, TDE in g/r/i) into `Real ZTF Light Curve` box (x=65..219, y=568..649)
-    lc_main = _render_mini_lc_pil("ZTF22aaigqsr", width_px=153, height_px=80, show_axes=True)
-    canvas.paste(lc_main, (65, 568))
-    draw.rectangle([64, 567, 219, 649], outline="#9CA3AF", width=1)
-
-    # 3. Replace top-left 2x2 AI-drawn `Survey Alerts` thumbnails (x=113..229, y=129..274) with 4 REAL ZTF dataset curves!
-    draw.rectangle([110, 127, 232, 276], fill="#FFFFFF")
-    grid_objs = [
-        ("ZTF20aavpnlv", 113, 130),
-        ("ZTF20acphdcg", 173, 130),
-        ("ZTF22aaigqsr", 113, 203),
-        ("ZTF24abzxalv", 173, 203),
-    ]
-    for oid, gx, gy in grid_objs:
-        mini_im = _render_mini_lc_pil(oid, width_px=55, height_px=68, show_axes=False)
-        canvas.paste(mini_im, (gx, gy))
-
-    # 4. Replace both OpenAI-style swirl logos cleanly inside box interiors without touching box borders!
-    draw.rectangle([342, 145, 412, 226], fill="#FFFFFF")
-    tf_top = _render_open_transformer_icon(66, 74)
-    canvas.paste(tf_top, (344, 149))
-
-    # Keep arrow tip at x<=601 intact; clear full swirl including bottom arc (y=556..643)
-    draw.rectangle([603, 556, 678, 643], fill="#FFFFFF")
-    tf_bot = _render_open_transformer_icon(72, 78)
-    canvas.paste(tf_bot, (604, 559))
-
-    png_out = FIG_DIR / "lustre_framework.png"
-    pdf_out = FIG_DIR / "lustre_framework.pdf"
-    canvas.save(png_out, format="PNG", dpi=(300, 300))
-    canvas.save(pdf_out, format="PDF", resolution=300.0)
-    for pdir in PAPER_DIRS:
-        pdir.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(png_out, pdir / "lustre_framework.png")
-        shutil.copy2(pdf_out, pdir / "lustre_framework.pdf")
-    print(f"[SAVED] {png_out.name} + {pdf_out.name} ({canvas.size})")
+    """Delegate to pure-vector + real-survey-cutout diagram builder (`framework_diagram.py`)."""
+    _build_vector_framework_diagram()
 
 
 def build_fig1_intro_diagnostic() -> None:
