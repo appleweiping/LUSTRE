@@ -199,3 +199,46 @@ def test_hla_exact_balanced_posterior_and_pipt_eval_batch_invariance() -> None:
         hla_tr["ell_g"].detach().numpy(), hla_tr["probs_coarse"].detach().numpy(), n_classes=6,
     )
     assert det.score(hla_tr["h_norm"].detach().numpy(), hla_tr["ell_g"].detach().numpy(), hla_tr["probs_coarse"].detach().numpy()).shape == (n,)
+
+
+def test_flare_and_blind_imports_and_empty_causal_prefix() -> None:
+    from lustre import (
+        anonymous_ids,
+        fetched_rows_to_causal_events,
+        load_causal_ztf_events,
+        serialize_blind_lightcurve,
+        summarize_causal_prefix,
+    )
+    from lustre.blind import NAME_PATTERNS
+    from applecider_agents.core.blind import NAME_PATTERNS as UPSTREAM_PATTERNS
+
+    assert NAME_PATTERNS == UPSTREAM_PATTERNS
+    anon = anonymous_ids(["ZTF22aaigqsr", "ZTF20aavpnlv"], seed=7)
+    assert len(anon) == 2 and all(v.startswith("obj_") for v in anon.values())
+
+    # Empty-prefix bug regression test: detections outside [0, horizon] MUST return an empty prefix (never raw[:1])
+    out_of_window = np.zeros((3, 15), dtype=np.float32)
+    out_of_window[:, COL["dt"]] = np.array([12.5, 18.0, 24.0], dtype=np.float32)
+    out_of_window[:, COL["band_id"]] = np.array([0, 1, 0], dtype=np.float32)
+    out_of_window[:, COL["logflux"]] = 2.1
+    out_of_window[:, COL["logflux_err"]] = 0.04
+    empty_arr, empty_summ = summarize_causal_prefix(out_of_window, horizon_days=5.0)
+    assert empty_arr.shape == (0, 15) and empty_summ["n_det"] == 0 and empty_summ["m_peak_ab"] is None
+
+    neg_window = out_of_window.copy()
+    neg_window[:, COL["dt"]] = np.array([-4.0, -1.5, 15.0], dtype=np.float32)
+    empty_arr2, empty_summ2 = summarize_causal_prefix(neg_window, horizon_days=10.0)
+    assert len(empty_arr2) == 0 and empty_summ2["n_det"] == 0
+    empty_prompt, _ = serialize_blind_lightcurve(neg_window, horizon_days=10.0)
+    assert "n=0): none" in empty_prompt and leak_scan(empty_prompt) == []
+
+    # Verify direct delegation to `flare.fetch.to_events` and `flare.data.load_events` + `recompute_colors`
+    rows = [(60000.0, 1, 18.5, 0.05), (60001.1, 2, 18.3, 0.04), (60030.0, 1, 19.2, 0.08)]
+    ev_fetched = fetched_rows_to_causal_events(rows, horizon_days=10.0)
+    assert ev_fetched.shape == (2, 15) and ev_fetched[0, COL["has_g_r"]] == 1.0
+
+    sample_npz = Path("E:/LUSTRE/data/sample_ztf_events/ZTF22aaigqsr.npz")
+    if sample_npz.exists():
+        ev_stored = load_causal_ztf_events(sample_npz, horizon_days=20.0)
+        assert len(ev_stored) > 0 and np.all(ev_stored[:, 0] <= 20.0)
+

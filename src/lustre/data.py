@@ -22,6 +22,12 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 from sklearn.model_selection import StratifiedKFold
+from flare.data import (
+    COLOR_WINDOW_DAYS,
+    load_events as flare_load_events,
+    recompute_colors as flare_recompute_colors,
+)
+from flare.fetch import to_events as flare_to_events
 
 from lustre.blind import leak_scan
 from lustre.taxonomy import (
@@ -37,7 +43,6 @@ from lustre.taxonomy import (
 )
 
 LOG_CONST = 1.0 / np.log(10.0)
-COLOR_WINDOW_DAYS = 1.5
 LSST_WAVELENGTHS = np.array([3670.69, 4826.85, 6223.24, 7545.98, 8590.90, 9710.28], dtype=np.float64)
 
 COL = {
@@ -222,7 +227,24 @@ def recompute_colors(
     color_window_days: float = COLOR_WINDOW_DAYS,
     band_pairs: tuple[tuple[str, int, int], ...] = (("g_r", 0, 1), ("r_i", 1, 2)),
 ) -> np.ndarray:
-    """Rebuild g-r and r-i strictly from >=2.5-sigma positive detections inside the truncated prefix [0, h]."""
+    """Delegate 3-band ZTF 1.5 d prefix color pairing directly to `flare.data.recompute_colors`;
+    generalizes to 6-band signed-flux LSST PLAsTiCC arrays when needed."""
+    raw = np.asarray(events)
+    if raw.ndim == 2 and len(raw) == 0:
+        return _ensure_16col(raw)
+    is_standard_ztf = (
+        band_pairs == (("g_r", 0, 1), ("r_i", 1, 2))
+        and abs(color_window_days - float(COLOR_WINDOW_DAYS)) < 1e-9
+        and (raw.shape[1] == 15 or np.all(raw[:, COL["signed_flux_ujy"]] > 0.0))
+    )
+    if is_standard_ztf:
+        c15 = np.asarray(flare_recompute_colors(raw[:, :15]), dtype=np.float32)
+        if raw.shape[1] == 15:
+            return _ensure_16col(c15)
+        out16 = raw.astype(np.float32).copy()
+        out16[:, :15] = c15
+        return out16
+
     a = _ensure_16col(events)
     if len(a) == 0:
         return a
@@ -773,12 +795,9 @@ def load_ztf_bts_bundle(
 
     for i in range(n_total):
         fpath = bdir / str(merged.filepath.iloc[i])
-        with np.load(fpath, allow_pickle=False) as npz:
-            arr_full = npz["data"].astype(np.float32)
-        arr_trunc = arr_full[(arr_full[:, 0] >= 0.0) & (arr_full[:, 0] <= horizon_days)]
-        if len(arr_trunc) == 0:
-            arr_trunc = arr_full[:1]
-        arr_causal = recompute_colors(arr_trunc)
+        arr_loaded = flare_load_events(str(fpath), horizon_days=horizon_days)
+        arr_trunc = arr_loaded[arr_loaded[:, 0] >= 0.0]
+        arr_causal = recompute_colors(arr_trunc) if len(arr_trunc) > 0 else _ensure_16col(arr_trunc)
         raw_arrays.append(arr_causal)
 
         sx, sm = build_sequence_tensor(arr_causal, max_len=max_seq_len, n_bands=3)

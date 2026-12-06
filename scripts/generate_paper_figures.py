@@ -168,7 +168,7 @@ def build_framework_diagram() -> None:
 
 
 def build_fig1_intro_diagnostic() -> None:
-    """Fig 1: (a) Real ZTF multi-band TDE light curve + failure contrast; (b) S1 34-cell diagnostic scatter vs LUSTRE."""
+    """Fig 1: (a) Real ZTF multi-band TDE light curve + failure contrast; (b) S1 31-cell diagnostic scatter vs LUSTRE."""
     s1 = json.loads((RESULTS_DIR / "s1_open_llm_diagnostic.json").read_text(encoding="utf-8"))
     s2 = json.loads((RESULTS_DIR / "s2_s3_benchmarks_and_controls.json").read_text(encoding="utf-8"))
     s7 = json.loads((RESULTS_DIR / "s7_backbone_scaling.json").read_text(encoding="utf-8"))
@@ -202,17 +202,15 @@ def build_fig1_intro_diagnostic() -> None:
         "Zero-Shot Raw / Summary (18)": ([], [], "#64748B", "o"),
         "6-Shot CoT Surface Imitation (9)": ([], [], "#E69F00", "^"),
         "Rendered-Plot VLMs (4)": ([], [], "#CC79A7", "D"),
-        "AppleCiDEr + FLARE Agent (3)": ([], [], "#D55E00", "s"),
     }
     for k, v in s1.items():
+        if "agent_loop" in k:
+            continue
         f1 = v["classification"]["macro_f1"]
         pv = v["physics_validation"]["pvpr_strict"]
         if "VL" in k:
             groups["Rendered-Plot VLMs (4)"][0].append(pv)
             groups["Rendered-Plot VLMs (4)"][1].append(f1)
-        elif "agent_loop" in k:
-            groups["AppleCiDEr + FLARE Agent (3)"][0].append(pv)
-            groups["AppleCiDEr + FLARE Agent (3)"][1].append(f1)
         elif "few_shot_cot" in k:
             groups["6-Shot CoT Surface Imitation (9)"][0].append(pv)
             groups["6-Shot CoT Surface Imitation (9)"][1].append(f1)
@@ -238,7 +236,7 @@ def build_fig1_intro_diagnostic() -> None:
     ax2.scatter([lu7_pv], [lu7_f1], facecolors="none", edgecolors=PAL["lustre"], marker="*", s=105, linewidths=1.3, label="LUSTRE 7B (seed=42)")
 
     ax2.axhspan(0.0, 0.22, color="#FEE2E2", alpha=0.32, zorder=0)
-    ax2.text(0.46, 0.07, "Off-the-Shelf Macro-F1 Collapse (<= 0.184)", fontsize=7.2, color="#991B1B", ha="center")
+    ax2.text(0.46, 0.07, "Off-the-Shelf Macro-F1 Collapse (<= 0.181)", fontsize=7.2, color="#991B1B", ha="center")
     ax2.text(0.02, 0.95, "(b) ZTF-BTS Diagnostic (n=1,575)", transform=ax2.transAxes, va="top", ha="left", fontsize=8.2, fontweight="bold")
     ax2.set_xlim(-0.05, 1.03)
     ax2.set_ylim(0.0, 0.95)

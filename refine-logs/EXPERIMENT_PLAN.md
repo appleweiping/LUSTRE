@@ -28,7 +28,7 @@
 8. **`PatchTST`** (Nie et al., ICLR 2023; channel-independent patched Transformer).
 9. **`MOMENT`** (Goswami et al., ICML 2024; patched time-series foundation encoder).
 10. **`Zero-Shot & Few-Shot CoT Open LLMs`** (`Qwen2.5-0.5B/1.5B/3B/7B`, `Qwen3-0.6B/1.7B/4B/8B`, `Llama-3.2-1B/3B` on raw photometry vs. causal summary prompts).
-11. **`AppleCiDEr-Agents` Open-LLM Loop (`v0.2.0`)** & **`Rendered Plot VLMs` (`Qwen2.5-VL-7B`, `Qwen3-VL-8B`)**.
+11. **`Rendered Plot VLMs` (`Qwen2.5-VL-7B`, `Qwen3-VL-8B`)**.
 12. **`Vanilla Text-QLoRA SFT` & `Vanilla Text-DPO`** (serialized light-curve fine-tuning of open LLMs without `PIPT`/`CPVA`/`DCTC`).
 
 ### B. 5 Killer Controls (Isolating Representation, Backbone Priors, Loss Parity, and Calibration)

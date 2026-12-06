@@ -193,13 +193,13 @@ for ln in subprocess.check_output(["ps", "-eo", "pid,args"], text=True).splitlin
         _sync_raw_preds(sftp_wb, bench)
         _sync_raw_preds(sftp_wc, bench)
 
-    # 2. Consolidate S1 (34 cells: 30 text/agent + 4 VLMs)
+    # 2. Consolidate S1 (31 cells: 27 text + 4 VLMs)
     s1_wb = _fetch_json(sftp_wb, "/root/autodl-tmp/LUSTRE/results/s1_open_llm_diagnostic.json")
     s1_wc = _fetch_json(sftp_wc, "/root/autodl-tmp/LUSTRE/results/s1_open_llm_diagnostic_wc.json")
     s1_wc_base = _fetch_json(sftp_wc, "/root/autodl-tmp/LUSTRE/results/s1_open_llm_diagnostic.json")
-    s1_merged = {**s1_wc_base, **s1_wb, **s1_wc}
+    s1_merged = {k: v for k, v in {**s1_wc_base, **s1_wb, **s1_wc}.items() if "agent_loop" not in k}
     _save_local("s1_open_llm_diagnostic.json", s1_merged)
-    print(f"[S1] Consolidated {len(s1_merged)}/34 diagnostic cells.")
+    print(f"[S1] Consolidated {len(s1_merged)}/31 diagnostic cells.")
 
     # 3. Consolidate S2 & S3 across all 4 benchmarks + 5-fold CV + 10,000x paired bootstrap
     s2_base = _fetch_json(sftp_wb, "/root/autodl-tmp/LUSTRE/results/s2_s3_benchmarks_and_controls.json")

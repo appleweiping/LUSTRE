@@ -30,7 +30,7 @@
 - Hybrid `real_gt` (`ZTF-BTS` spectroscopic BTC labels), interventional missingness shift on `real_gt` (`ZTF-BTS-LC`, `Suite S6`), `official_simulation_challenge_gt` (`PLAsTiCC-DDF`, `PLAsTiCC-WFD`), and `programmatic_rule_verifier` (`PVPR-Strict` via `PhysicsResponseValidator`).
 
 ## Claim Impact (`C1–C5`)
-- **Claim C1** *(Open-LLM / VLM / Agent Diagnostic Failure Taxonomy)*: `supported` (`YES`)
+- **Claim C1** *(Open-LLM & VLM Diagnostic Failure Taxonomy)*: `supported` (`YES`)
 - **Claim C2** *(Multi-Benchmark Performance, `K2/K3` Attribution, & Scaling)*: `supported` (`YES`)
 - **Claim C3** *(Within-LLM Missingness-Orthogonal Reprogramming, Prop. 1)*: `supported` (`YES`)
 - **Claim C4** *(Max-Mondrian Conformal & Disguise OOD Triage, Prop. 2)*: `supported` (`YES`)

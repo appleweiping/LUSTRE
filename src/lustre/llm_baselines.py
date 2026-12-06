@@ -416,17 +416,11 @@ def evaluate_open_llm_diagnostic(
                 )
         few_shot_prefix = "\n".join(exemplars) + "\nNow analyze the target transient:\n"
 
-    def _build_prompt_list(indices: np.ndarray, f_probs: np.ndarray | None) -> list[str]:
+    def _build_prompt_list(indices: np.ndarray) -> list[str]:
         plist = []
-        for pos, idx in enumerate(indices):
+        for idx in indices:
             base_p = bundle.prompts[idx] if mode == "zero_shot_summary" else bundle.raw_prompts[idx]
-            if mode == "applecider_agent_loop" and f_probs is not None:
-                p_row = f_probs[pos]
-                top_str = ", ".join(f"{bundle.classes[c]}:{p_row[c]:.3f}" for c in np.argsort(-p_row)[:3])
-                tool_json = f"Deterministic FLARE Tool Output: {{top_probabilities: [{top_str}]}}\n"
-                plist.append(tool_json + base_p)
-            else:
-                plist.append(few_shot_prefix + base_p)
+            plist.append(few_shot_prefix + base_p)
         return plist
 
     in_dev = llm.get_input_embeddings().weight.device
@@ -492,7 +486,7 @@ def evaluate_open_llm_diagnostic(
         tok.truncation_side = prev_trunc_side
         return texts_all
 
-    ev_prompts = _build_prompt_list(eval_idx, flare_probs_eval)
+    ev_prompts = _build_prompt_list(eval_idx)
     p_ev, e_ev = _score_multitoken_classes(llm, tok, ev_prompts, bundle.classes, dev, batch_size=score_bs, max_len=score_maxlen)
     rat_ev = _generate_texts(ev_prompts)
 
@@ -521,7 +515,7 @@ def evaluate_open_llm_diagnostic(
         "rationale_eval_idx": eval_idx[: len(rat_ev)],
     }
     if ood_idx is not None and len(ood_idx) > 0:
-        ood_p = _build_prompt_list(ood_idx, flare_probs_ood)
+        ood_p = _build_prompt_list(ood_idx)
         p_o, e_o = _score_multitoken_classes(llm, tok, ood_p, bundle.classes, dev, batch_size=score_bs, max_len=score_maxlen)
         out.update(probs_ood=p_o, ood_score_ood=e_o)
     return out

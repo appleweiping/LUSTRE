@@ -293,8 +293,6 @@ def run_s1_diagnostic(args: argparse.Namespace) -> None:
         if not (m_path / "config.json").exists():
             continue
         modes = ["zero_shot_raw", "zero_shot_summary", "few_shot_cot"]
-        if m_label in ("Qwen2.5-3B", "Qwen3-4B", "Llama-3.2-3B"):
-            modes.append("applecider_agent_loop")
         pending_modes = [mode for mode in modes if f"{m_label}__{mode}" not in existing]
         if not pending_modes:
             for mode in modes:

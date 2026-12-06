@@ -283,8 +283,10 @@ def build_s8_rationales_table(s8: dict) -> str:
 def build_appendix_full_tables(s1: dict, s2: dict, s7: dict, s9: dict) -> str:
     chunks: list[str] = []
 
-    chunks.append("\\begin{table*}[t]\n\\centering\n\\caption{Complete Suite~S1 diagnostic across all 34 off-the-shelf open-LLM, VLM, and neuro-symbolic agent configurations on ZTF-BTS ($1{,}575$ test + $53$ OOD alerts; matched $\\texttt{max\\_len}=960$ across ID and OOD for 6-shot CoT).}\n\\label{tab:app_s1_full}\n\\scriptsize\n\\begin{tabular}{llccccc}\n\\toprule\nBackbone & Evaluation Mode & Macro-F1 & Bal.\\ Acc. & Rare-F1 & OOD AUROC & PVPR-Strict \\\\\n\\midrule")
+    chunks.append("\\begin{table*}[t]\n\\centering\n\\caption{Complete Suite~S1 diagnostic across all 31 off-the-shelf open-LLM and rendered-plot VLM configurations on ZTF-BTS ($1{,}575$ test + $53$ OOD alerts; matched $\\texttt{max\\_len}=960$ across ID and OOD for 6-shot CoT).}\n\\label{tab:app_s1_full}\n\\scriptsize\n\\begin{tabular}{llccccc}\n\\toprule\nBackbone & Evaluation Mode & Macro-F1 & Bal.\\ Acc. & Rare-F1 & OOD AUROC & PVPR-Strict \\\\\n\\midrule")
     for k in sorted(s1.keys()):
+        if "agent_loop" in k:
+            continue
         v = s1[k]
         bb, md = k.split("__", 1)
         md_clean = md.replace("_", "\\_")

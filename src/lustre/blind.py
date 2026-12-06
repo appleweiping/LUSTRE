@@ -1,13 +1,25 @@
-"""Zero-leakage anonymization and audit utilities compatible with applecider-agents."""
+"""Zero-leakage anonymization and audit utilities importing `applecider_agents.core.blind`."""
 
 from __future__ import annotations
 
 import re
 from typing import Any
 
-_ID_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("ZTF_ID", re.compile(r"\bZTF\d{2}[a-zA-Z]{5,9}\b")),
-    ("AT_SN_ID", re.compile(r"\b(?:AT|SN)\s?\d{4}[a-zA-Z]{1,5}\b")),
+from applecider_agents.core.blind import (
+    NAME_PATTERNS,
+    SAFE_HISTORY_KEYS,
+    anonymous_ids,
+    leak_scan as agent_tool_leak_scan,
+    model_metadata_dates,
+    register,
+    sanitise_history,
+)
+
+# Extend `applecider_agents.core.blind.NAME_PATTERNS` with cross-survey catalog IDs for free-text prompts/rationales
+_CORE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
+    (f"CORE_BLIND_{i}", re.compile(pat)) for i, pat in enumerate(NAME_PATTERNS)
+)
+_EXTRA_ID_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("TNS_ID", re.compile(r"\bTNS\s?\d{4}[a-zA-Z]{1,5}\b")),
     ("LSST_OBJ_ID", re.compile(r"\bPLASTICC_\d{4,12}\b")),
     ("GAIA_ID", re.compile(r"\bGaia\s+DR[123]\s+\d{8,22}\b", re.IGNORECASE)),
@@ -16,11 +28,11 @@ _ID_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("SURVEY_ID", re.compile(r"\b(?:ASASSN|OGLE|ATLAS|MASTER|CRTS|PTF|iPTF)[-\s]?\d{2}[a-zA-Z0-9\-]{2,10}\b")),
     ("J2000_NAME", re.compile(r"\bJ\d{6}(?:\.\d+)?[+-]\d{6}(?:\.\d+)?\b")),
 )
+_ALL_ID_PATTERNS = _CORE_PATTERNS + _EXTRA_ID_PATTERNS
 
-# Calendar Modified Julian Dates (1968--2058 span roughly MJD 40000--70000)
-_MJD_PATTERN = re.compile(r"(?<![\d.])([456]\d{4}(?:\.\d+)?)(?![\d])")
+# Matches the exact MJD 40000--70000 check in `applecider_agents.core.blind.leak_scan`
+_MJD_PATTERN = re.compile(r"(?<![\d.])(-?\d+\.\d+|\b\d{5}\b)(?![\d])")
 
-# Explicit equatorial coordinate markers & sexagesimal pairs
 _RADEC_PATTERN = re.compile(
     r"(?:\b(?:RA|Dec|right\s+ascension|declination)\s*[:=]\s*[-+]?\d{1,3}\.\d+"
     r"|\b\d{2}:\d{2}:\d{2}(?:\.\d+)?\s+[+-]\d{2}:\d{2}:\d{2}(?:\.\d+)?)",
@@ -28,16 +40,31 @@ _RADEC_PATTERN = re.compile(
 )
 
 
-def leak_scan(text: str) -> list[str]:
-    """Scan serialized prompt or generated rationale for Memorization/ID/MJD/Coord leaks."""
+def leak_scan(
+    text: str,
+    *,
+    real_id: str | None = None,
+    ra: float | None = None,
+    dec: float | None = None,
+    allowed: set[str] | None = None,
+) -> list[str]:
+    """Scan serialized prompt or rationale text using `applecider_agents.core.blind` patterns."""
+    allowed_set = allowed or set()
     leaks: list[str] = []
-    for tag, pat in _ID_PATTERNS:
+    if real_id and real_id in text:
+        leaks.append("REAL_ID:real_id")
+    for tag, pat in _ALL_ID_PATTERNS:
         for m in pat.finditer(text):
-            leaks.append(f"{tag}:{m.group(0)}")
+            hit = m.group(0)
+            if hit not in allowed_set:
+                leaks.append(f"{tag}:{hit}")
     for m in _MJD_PATTERN.finditer(text):
         val = float(m.group(1))
         if 40000.0 < abs(val) < 70000.0:
             leaks.append(f"MJD:{m.group(1)}")
+    for label, v in (("ra", ra), ("dec", dec)):
+        if v is not None and re.search(re.escape(f"{v:.3f}"), text):
+            leaks.append(f"COORD:{label}:{v:.3f}")
     for m in _RADEC_PATTERN.finditer(text):
         leaks.append(f"COORD:{m.group(0)}")
     return leaks
@@ -46,7 +73,7 @@ def leak_scan(text: str) -> list[str]:
 def blind_text(text: str, placeholder: str = "OBJ-ANON") -> str:
     """Strip survey identifiers, calendar MJDs, and equatorial coordinates from text."""
     out = text
-    for _, pat in _ID_PATTERNS:
+    for _, pat in _ALL_ID_PATTERNS:
         out = pat.sub(placeholder, out)
     out = _RADEC_PATTERN.sub("[COORD_REDACTED]", out)
 
@@ -70,7 +97,21 @@ def blind_context_dict(ctx: dict[str, Any]) -> dict[str, Any]:
     }
     clean: dict[str, Any] = {}
     for k, v in ctx.items():
-        if k.lower() in forbidden:
+        if k.lower() in forbidden or k.startswith("_"):
             continue
         clean[k] = blind_text(v) if isinstance(v, str) else v
     return clean
+
+
+__all__ = [
+    "NAME_PATTERNS",
+    "SAFE_HISTORY_KEYS",
+    "agent_tool_leak_scan",
+    "anonymous_ids",
+    "blind_context_dict",
+    "blind_text",
+    "leak_scan",
+    "model_metadata_dates",
+    "register",
+    "sanitise_history",
+]

@@ -22,11 +22,11 @@
       "detail": "'0.5903' found in E:\\LUSTRE\\results\\s1_open_llm_diagnostic.json"
     },
     {
-      "id": "C1_agent_llama3b",
-      "value": "0.1836",
+      "id": "C1_cot_llama1b",
+      "value": "0.1805",
       "source": "E:\\LUSTRE\\results\\s1_open_llm_diagnostic.json",
       "status": "verified",
-      "detail": "'0.1836' found in E:\\LUSTRE\\results\\s1_open_llm_diagnostic.json"
+      "detail": "'0.1805' found in E:\\LUSTRE\\results\\s1_open_llm_diagnostic.json"
     },
     {
       "id": "C1_vlm_qwen25_7b",

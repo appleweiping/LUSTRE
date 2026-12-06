@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Complete Suite~S1 diagnostic across all 34 off-the-shelf open-LLM, VLM, and neuro-symbolic agent configurations on ZTF-BTS ($1{,}575$ test + $53$ OOD alerts; matched $\texttt{max\_len}=960$ across ID and OOD for 6-shot CoT).}
+\caption{Complete Suite~S1 diagnostic across all 31 off-the-shelf open-LLM and rendered-plot VLM configurations on ZTF-BTS ($1{,}575$ test + $53$ OOD alerts; matched $\texttt{max\_len}=960$ across ID and OOD for 6-shot CoT).}
 \label{tab:app_s1_full}
 \scriptsize
 \begin{tabular}{llccccc}
@@ -13,8 +13,6 @@ Llama-3.2-1B & \texttt{few\_shot\_cot} & 0.1805 & 0.2376 & 0.0235 & 0.4846 & 0.6
 Llama-3.2-1B & \texttt{zero\_shot\_raw} & 0.1131 & 0.1649 & 0.0140 & 0.2748 & 0.0425 \\
 
 Llama-3.2-1B & \texttt{zero\_shot\_summary} & 0.1172 & 0.1789 & 0.0171 & 0.3254 & 0.0749 \\
-
-Llama-3.2-3B & \texttt{applecider\_agent\_loop} & 0.1836 & 0.2197 & 0.0174 & 0.3162 & 0.0190 \\
 
 Llama-3.2-3B & \texttt{few\_shot\_cot} & 0.0351 & 0.1663 & 0.0318 & 0.4271 & 0.1333 \\
 
@@ -33,8 +31,6 @@ Qwen2.5-1.5B & \texttt{few\_shot\_cot} & 0.0464 & 0.1723 & 0.0259 & 0.5903 & 0.5
 Qwen2.5-1.5B & \texttt{zero\_shot\_raw} & 0.0983 & 0.1853 & 0.0196 & 0.3937 & 0.0565 \\
 
 Qwen2.5-1.5B & \texttt{zero\_shot\_summary} & 0.0767 & 0.1491 & 0.0127 & 0.3629 & 0.0108 \\
-
-Qwen2.5-3B & \texttt{applecider\_agent\_loop} & 0.1769 & 0.2663 & 0.0188 & 0.3398 & 0.1384 \\
 
 Qwen2.5-3B & \texttt{few\_shot\_cot} & 0.1586 & 0.1914 & 0.0186 & 0.5159 & 0.4292 \\
 
@@ -61,8 +57,6 @@ Qwen3-1.7B & \texttt{few\_shot\_cot} & 0.0093 & 0.1056 & 0.0083 & 0.4901 & 0.845
 Qwen3-1.7B & \texttt{zero\_shot\_raw} & 0.1195 & 0.1364 & 0.0074 & 0.3429 & 0.0140 \\
 
 Qwen3-1.7B & \texttt{zero\_shot\_summary} & 0.0998 & 0.1762 & 0.0179 & 0.3697 & 0.0025 \\
-
-Qwen3-4B & \texttt{applecider\_agent\_loop} & 0.1671 & 0.2376 & 0.0253 & 0.3736 & 0.0838 \\
 
 Qwen3-4B & \texttt{few\_shot\_cot} & 0.0414 & 0.0852 & 0.0054 & 0.5591 & 0.8698 \\
 
