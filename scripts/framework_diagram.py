@@ -24,16 +24,12 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 
-ROOT = Path("E:/LUSTRE")
+ROOT = Path(__file__).resolve().parents[1]
 SAMPLES_DIR = ROOT / "data" / "sample_ztf_events"
 CUTOUTS_DIR = SAMPLES_DIR / "cutouts"
 FIG_DIR = ROOT / "figures"
 ASSETS_DIR = FIG_DIR / "assets"
 PAPER_DIRS = [ROOT / "paper" / v / "figures" for v in ("icml2027", "kdd2027", "acl2027")]
-
-RAW_ARTIFACT = Path(
-    r"C:\Users\admin\.gemini\antigravity\brain\2f44a52d-a1aa-4c3b-b76d-52e4d8a0f64a\lustre_framework_v3_1796336084807.jpg"
-)
 
 
 def _load_ztf_curve(obj_id: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
@@ -254,11 +250,7 @@ def build_framework_diagram() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
     base_asset = ASSETS_DIR / "lustre_temporac_base.png"
-    if RAW_ARTIFACT.exists():
-        raw_im = Image.open(RAW_ARTIFACT).convert("RGB")
-        raw_im.save(base_asset, format="PNG")
-    else:
-        raw_im = Image.open(base_asset).convert("RGB")
+    raw_im = Image.open(base_asset).convert("RGB")
 
     # 1. Upsample 2x to 2752 x 1536 high-DPI publication resolution & snap near-white to pure #FFFFFF
     W2, H2 = raw_im.width * 2, raw_im.height * 2

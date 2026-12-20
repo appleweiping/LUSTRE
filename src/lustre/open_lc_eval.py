@@ -1,8 +1,7 @@
 """Standalone open-model light-curve serialization and validator-in-the-loop evaluation.
 
-Imports causal truncation and 1.5 d paired-color recomputation directly from `flare`
-(`flare.fetch.to_events`, `flare.data.load_events`, `flare.data.recompute_colors`)
-and identifier/epoch leak scanning from `applecider_agents.core.blind` via `lustre.blind`.
+Provides causal prefix truncation, 1.5 d paired-color recomputation, and zero-leakage
+identifier/epoch scanning via `lustre.blind` and `lustre.data`.
 """
 
 from __future__ import annotations
@@ -14,12 +13,12 @@ from typing import Any, Sequence
 import urllib.request
 
 import numpy as np
-from flare.data import (
-    HORIZON_DAYS,
-    load_events as flare_load_events,
-    recompute_colors as flare_recompute_colors,
+from lustre.data import (
+    flare_load_events,
+    flare_recompute_colors,
+    flare_to_events,
 )
-from flare.fetch import to_events as flare_to_events
+HORIZON_DAYS = 100.0
 
 from lustre.blind import blind_context_dict, leak_scan
 from lustre.taxonomy import ZTF_CLASSES

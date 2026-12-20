@@ -25,7 +25,7 @@ def _env_ssh_cfg(prefix: str) -> tuple[str, int, str, str]:
     return (host, port, user, pwd)
 
 
-LOCAL_RESULTS = Path("E:/LUSTRE/results")
+LOCAL_RESULTS = Path(__file__).resolve().parents[1] / "results"
 
 
 def _ssh(cfg: tuple[str, int, str, str]) -> paramiko.SSHClient:

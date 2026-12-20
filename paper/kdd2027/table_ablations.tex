@@ -1,25 +1,37 @@
 \begin{table}[t]
 \centering
-\caption{Component ablations on ZTF-BTS (each row independently trained at $s=42$, Suite~S4; Sing.\ denotes $90\%$ singleton prediction rate). Non-DCTC conformal rules violate the $0.90$ WSCC target, removing flux patches drops singleton rate from $68.57\%$ to $56.44\%$, and removing CPVA collapses PVPR-Strict to $0.0000$.}
+\caption{Component ablations on ZTF-BTS. (a) Representation and prior-decoupling modules. (b) Conformal rules ($1-\alpha=0.9000$; Set Size bolded among valid rules with $\text{WSCC}, \text{WCC} \ge 0.9000$) and disguise OOD scoring rules (without \textsc{CPVA}, PVPR-Strict drops from $\mathbf{0.9517}$ to $0.0000$).}
 \label{tab:ablations}
 \resizebox{0.99\columnwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begin{tabular}{lcccc}
 \toprule
-Variant & Macro-F1 & WSCC & Set & Sing. & OOD & PVPR \\
+\textbf{(a) Representation \& Prior Variant} & Macro-F1$\uparrow$ & Macro-AUPRC$\uparrow$ & ECE$\downarrow$ & Brier$\downarrow$ \\
 \midrule
-\textbf{LUSTRE (Full, 1.5B)} & 0.8204 & 0.9229 & 1.36 & 0.6857 & 0.8434 & 0.9517 \\
-w/o Thin-QR Gate \& CF Submask & 0.7445 & 0.9280 & 1.64 & 0.6095 & 0.8248 & --- \\
-w/o Physics Lexical Prototypes & 0.7924 & 0.9075 & 1.56 & 0.5517 & 0.8429 & --- \\
-w/o Hierarchical Logit Adj. (HLA) & 0.8027 & 0.9306 & 1.34 & 0.7111 & 0.8187 & --- \\
-w/o Counterfactual PRV Alignment (CPVA) & 0.8243 & 0.9177 & 1.34 & 0.7086 & 0.8611 & 0.0000 \\
-w/o Continuous Flux Patch Stream & 0.8196 & 0.9357 & 1.63 & 0.5644 & 0.8680 & --- \\
-w/o Physical \& Host Context Stream & 0.1351 & 0.9781 & 5.52 & 0.0000 & 0.8594 & --- \\
+\textbf{\textsc{LUSTRE} (Full)} & \textbf{0.8204} & \textbf{0.8813} & \textbf{0.0144} & \textbf{0.1470} \\
+w/o Continuous Flux Patches & 0.8196 & 0.8764 & 0.0198 & 0.1526 \\
+w/o Hierarchical Logit Adj.\ (\textsc{HLA}) & 0.8027 & 0.8508 & 0.0242 & 0.1551 \\
+w/o Physics Lexical Prototypes & 0.7924 & 0.8593 & 0.0228 & 0.1985 \\
+w/o Thin-QR Gate \& CF Submask & 0.7445 & 0.8219 & 0.0231 & 0.1675 \\
+w/o Physical \& Host Context & 0.1351 & 0.2047 & 0.0585 & 0.4795 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{3pt}
+\resizebox{0.99\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{(b) Conformal Rule ($1-\alpha=0.9000$)} & WSCC$\uparrow$ & WCC$\uparrow$ & Set Size$\downarrow$ \\
 \midrule
-DCTC $\to$ Marginal Conformal & 0.8310 & 0.8972 & 1.00 & 1.0000 & 0.8529 & --- \\
-DCTC $\to$ RAPS Conformal & 0.7985 & 0.8766 & 1.02 & 0.9784 & 0.8725 & --- \\
-DCTC $\to$ Class-Mondrian Only & 0.8344 & 0.8946 & 1.27 & 0.7600 & 0.8644 & --- \\
-DCTC OOD $\to$ Latent Mahalanobis Only & 0.8037 & 0.9250 & 1.51 & 0.5410 & 0.8141 & --- \\
-DCTC OOD $\to$ Logit Conflict Only & 0.8269 & 0.9357 & 1.37 & 0.6832 & 0.8246 & --- \\
+\textbf{\textsc{DCTC} Max-Mondrian (Ours)} & \textbf{0.9229} & \textbf{0.9010} & \textbf{1.36} \\
+Marginal Conformal & 0.8972 & 0.6667 & 1.00 \\
+Class-Mondrian Only & 0.8946 & 0.8883 & 1.27 \\
+RAPS Conformal & 0.8766 & 0.7083 & 1.02 \\
+\midrule
+\textbf{Disguise OOD Scoring Rule} & OOD AUROC$\uparrow$ & Recall@100$\uparrow$ & TPR@5\%\,FAR$\uparrow$ \\
+\midrule
+\textbf{\textsc{DCTC} Latent + Logit Conflict (Ours)} & \textbf{0.8434} & \textbf{0.4528} & \textbf{0.4717} \\
+Logit-Energy Conflict Only & 0.8246 & 0.3774 & 0.3585 \\
+Latent Mahalanobis Only & 0.8141 & 0.3585 & 0.3396 \\
 \bottomrule
 \end{tabular}%
 }

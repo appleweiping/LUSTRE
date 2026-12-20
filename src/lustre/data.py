@@ -22,12 +22,49 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 from sklearn.model_selection import StratifiedKFold
-from flare.data import (
-    COLOR_WINDOW_DAYS,
-    load_events as flare_load_events,
-    recompute_colors as flare_recompute_colors,
-)
-from flare.fetch import to_events as flare_to_events
+try:
+    from flare.data import (
+        COLOR_WINDOW_DAYS,
+        load_events as flare_load_events,
+        recompute_colors as flare_recompute_colors,
+    )
+    from flare.fetch import to_events as flare_to_events
+    _HAS_FLARE = True
+except ImportError:
+    COLOR_WINDOW_DAYS = 1.5
+    _HAS_FLARE = False
+
+    def flare_load_events(filepath: str | Path, horizon_days: float = 100.0) -> np.ndarray:
+        z = np.load(filepath, allow_pickle=True)
+        arr = np.asarray(z["data"], dtype=np.float32)
+        if arr.ndim == 2 and len(arr) > 0:
+            arr = arr[arr[:, 0] <= float(horizon_days)]
+        return arr
+
+    def flare_recompute_colors(events: np.ndarray) -> np.ndarray:
+        return recompute_colors(events, color_window_days=COLOR_WINDOW_DAYS)[:, :15]
+
+    def flare_to_events(rows: list[tuple[float, int, float, float]], horizon_days: float = 100.0) -> np.ndarray:
+        if not rows:
+            return np.empty((0, 15), dtype=np.float32)
+        pts = sorted(rows, key=lambda r: float(r[0]))
+        t0 = float(pts[0][0])
+        kept = [r for r in pts if 0.0 <= float(r[0]) - t0 <= float(horizon_days)]
+        if not kept:
+            return np.empty((0, 15), dtype=np.float32)
+        out = np.zeros((len(kept), 15), dtype=np.float32)
+        prev_t = 0.0
+        for idx, (mjd, fid, mag, magerr) in enumerate(kept):
+            dt = float(mjd) - t0
+            b = max(0, min(2, int(fid) - 1))
+            out[idx, 0] = dt
+            out[idx, 1] = dt - prev_t if idx > 0 else 0.0
+            out[idx, 2] = float(b)
+            out[idx, 3] = (23.9 - float(mag)) / 2.5
+            out[idx, 4] = max(float(magerr) / 2.5, 1e-4)
+            out[idx, 5 + b] = 1.0
+            prev_t = dt
+        return recompute_colors(out, color_window_days=COLOR_WINDOW_DAYS)[:, :15]
 
 from lustre.blind import leak_scan
 from lustre.taxonomy import (
@@ -233,7 +270,8 @@ def recompute_colors(
     if raw.ndim == 2 and len(raw) == 0:
         return _ensure_16col(raw)
     is_standard_ztf = (
-        band_pairs == (("g_r", 0, 1), ("r_i", 1, 2))
+        _HAS_FLARE
+        and band_pairs == (("g_r", 0, 1), ("r_i", 1, 2))
         and abs(color_window_days - float(COLOR_WINDOW_DAYS)) < 1e-9
         and (raw.shape[1] == 15 or np.all(raw[:, COL["signed_flux_ujy"]] > 0.0))
     )

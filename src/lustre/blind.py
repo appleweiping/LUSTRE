@@ -1,21 +1,33 @@
-"""Zero-leakage anonymization and audit utilities importing `applecider_agents.core.blind`."""
+"""Standalone zero-leakage anonymization and identifier/epoch audit utilities."""
 
 from __future__ import annotations
 
+import hashlib
 import re
-from typing import Any
+from typing import Any, Iterable
 
-from applecider_agents.core.blind import (
-    NAME_PATTERNS,
-    SAFE_HISTORY_KEYS,
-    anonymous_ids,
-    leak_scan as agent_tool_leak_scan,
-    model_metadata_dates,
-    register,
-    sanitise_history,
+NAME_PATTERNS: tuple[str, ...] = (
+    r"\bZTF\d{2}[a-z]{7}\b",
+    r"\b(?:AT|SN)\s?\d{4}[a-zA-Z]{1,4}\b",
 )
 
-# Extend `applecider_agents.core.blind.NAME_PATTERNS` with cross-survey catalog IDs for free-text prompts/rationales
+SAFE_HISTORY_KEYS: frozenset[str] = frozenset(
+    {
+        "dt",
+        "band",
+        "mag",
+        "magerr",
+        "span_days",
+        "n_det",
+        "bands_present",
+        "median_snr",
+        "m_peak_ab",
+        "g_minus_r",
+        "rise_days",
+        "fade_rate_mag_day",
+    }
+)
+
 _CORE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
     (f"CORE_BLIND_{i}", re.compile(pat)) for i, pat in enumerate(NAME_PATTERNS)
 )
@@ -30,7 +42,6 @@ _EXTRA_ID_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 _ALL_ID_PATTERNS = _CORE_PATTERNS + _EXTRA_ID_PATTERNS
 
-# Matches the exact MJD 40000--70000 check in `applecider_agents.core.blind.leak_scan`
 _MJD_PATTERN = re.compile(r"(?<![\d.])(-?\d+\.\d+|\b\d{5}\b)(?![\d])")
 
 _RADEC_PATTERN = re.compile(
@@ -38,6 +49,30 @@ _RADEC_PATTERN = re.compile(
     r"|\b\d{2}:\d{2}:\d{2}(?:\.\d+)?\s+[+-]\d{2}:\d{2}:\d{2}(?:\.\d+)?)",
     re.IGNORECASE,
 )
+
+
+def anonymous_ids(obj_ids: Iterable[str], seed: int = 0) -> dict[str, str]:
+    """Deterministically map real survey object IDs to anonymized `obj_<hex>` tokens."""
+    out: dict[str, str] = {}
+    for oid in obj_ids:
+        digest = hashlib.sha256(f"{seed}:{oid}".encode("utf-8")).hexdigest()[:10]
+        out[str(oid)] = f"obj_{digest}"
+    return out
+
+
+def model_metadata_dates() -> dict[str, str]:
+    """Return neutral placeholder cutoff dates for offline blinded evaluations."""
+    return {}
+
+
+def register(mapping: dict[str, str]) -> dict[str, str]:
+    """Return a shallow copy of an anonymization mapping."""
+    return dict(mapping)
+
+
+def sanitise_history(record: dict[str, Any]) -> dict[str, Any]:
+    """Retain only safe causal summary keys from an alert history dictionary."""
+    return {k: v for k, v in record.items() if k in SAFE_HISTORY_KEYS}
 
 
 def leak_scan(
@@ -48,7 +83,7 @@ def leak_scan(
     dec: float | None = None,
     allowed: set[str] | None = None,
 ) -> list[str]:
-    """Scan serialized prompt or rationale text using `applecider_agents.core.blind` patterns."""
+    """Scan serialized prompt or rationale text for survey IDs, MJDs, and sky coordinates."""
     allowed_set = allowed or set()
     leaks: list[str] = []
     if real_id and real_id in text:
@@ -68,6 +103,9 @@ def leak_scan(
     for m in _RADEC_PATTERN.finditer(text):
         leaks.append(f"COORD:{m.group(0)}")
     return leaks
+
+
+agent_tool_leak_scan = leak_scan
 
 
 def blind_text(text: str, placeholder: str = "OBJ-ANON") -> str:

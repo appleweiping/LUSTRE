@@ -39,6 +39,17 @@ models/
 *.lof
 *.lot
 
-# OS files
+# OS & internal review / trace stage files
 .DS_Store
 Thumbs.db
+.aris/
+paper/.aris/
+idea-stage/
+refine-logs/
+review-stage/
+EXPERIMENT_AUDIT.*
+NARRATIVE_REPORT.md
+RESEARCH_BRIEF.md
+paper/KILL_ARGUMENT.*
+paper/PAPER_CLAIM_AUDIT.*
+paper/CITATION_AUDIT.*

@@ -9,7 +9,7 @@ Implements Coupling 3 and Proposition 2 from FINAL_PROPOSAL.md:
      Combines Ledoit-Wolf tied-covariance Mahalanobis distance on normalized `<DECISION>`
      hidden states (Regime I single-class impostors) with coarse-progenitor free energy
      and entropy (Regime II cross-family physical conflicts).
-  3. Drop-in `applecider-agents` / `SkyPortal` Report builder.
+  3. Structured `SkyPortal`-compatible alert triage report builder.
 """
 
 from __future__ import annotations
@@ -259,7 +259,7 @@ class LatentLogitDisguiseDetector:
         return z_conf
 
 
-def build_applecider_triage_report(
+def build_triage_report(
     probs: np.ndarray,
     conformal_mask: np.ndarray,
     disguise_score: float,
@@ -268,7 +268,7 @@ def build_applecider_triage_report(
     rationale: str,
     lc_summary: dict[str, Any],
 ) -> dict[str, Any]:
-    """Export an applecider-agents / SkyPortal compatible structured Report payload."""
+    """Export a SkyPortal-compatible structured alert triage report payload."""
     top_idx = int(np.argmax(probs))
     pred_cls = class_names[top_idx]
     conf_classes = [class_names[i] for i in np.flatnonzero(conformal_mask)]
