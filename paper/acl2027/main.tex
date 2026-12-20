@@ -32,6 +32,9 @@
 \begin{document}
 \emergencystretch=1em
 \maketitle
+\setlength{\abovedisplayskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 
 \begin{abstract}
 Grounding open-weight language models in irregular observational time series requires calibrating taxonomic decisions and physical explanations under noisy measurements, missing catalogs, and severe class skew. However, off-the-shelf open language models, rendered-plot vision-language models, and uniform-grid time-series reprogrammers suffer quantitative blindness and majority-prior collapse ($\text{Macro-F1} \le 0.1805$), whereas silent tabular classifiers lose worst-stratum coverage under catalog dropout and emit no physical explanations. To address these challenges, we propose \textsc{LUSTRE}, a two-tier token reprogramming and evidence-alignment framework for $0.5\text{B--}7\text{B}$ open language models. Specifically, Physics-Informed Photometric Tokenization (\textsc{PIPT}) projects Lupton asinh flux-SNR patches and causal summaries orthogonal to centered missingness masks via thin-QR decomposition, while Hierarchical Prior-Decoupled Logit Adjustment (\textsc{HLA}) and Counterfactual Pitfall-Verified Alignment (\textsc{CPVA}) decouple class skew and align rationales against astrophysical pitfalls. Furthermore, Disguise-Aware Conformal Triage Calibration (\textsc{DCTC}) intersects class and missingness-stratum quantiles alongside Mahalanobis and logit-conflict anomaly scoring. Across four frozen ZTF-BTS and LSST PLAsTiCC benchmarks ($62{,}290$ alerts), \textsc{LUSTRE} beats end-to-end serialized LLM and \textsc{Time-LLM} baselines by $+22.26\text{--}43.69$ Macro-F1 points ($0.8180$ at $1.5\text{B}$ and $0.8496$ at $7\text{B}$ on ZTF-BTS), sustains $\ge 91.64\%$ worst-stratum coverage, achieves $0.8579$ OOD AUROC, and raises rule verification ($\text{PVPR-Strict}$) from $0.0000$ to $0.9532$.
@@ -96,16 +99,14 @@ At causal observation horizon $h > 0$ days since first detection, an incoming al
 \label{sec:pipt}
 
 Replacing subword serialization, \textsc{PIPT} maps each detection into Lupton asinh flux-SNR space \citep{lupton1999asinh} with global and intra-band log-cadence lags:
-{\small
 \begin{equation}
 \label{eq:asinh}
 \begin{aligned}
   \tilde{\phi}_i &= \tfrac{1}{4}\operatorname{arcsinh}\!\bigl(\tfrac{F_i}{2\sigma_i}\bigr), \\
-  \Delta\tilde{t}_i^{\mathrm{glob}} &= \tfrac{1}{4}\log(1 + \Delta t_i), \;\;
-  \Delta\tilde{t}_i^{\mathrm{band}} = \tfrac{1}{4}\log(1 + \Delta t_{i,b_i}).
+  \Delta\tilde{t}_i^{\mathrm{glob}} &= \tfrac{1}{4}\log(1 + \Delta t_i), \\
+  \Delta\tilde{t}_i^{\mathrm{band}} &= \tfrac{1}{4}\log(1 + \Delta t_{i,b_i}).
 \end{aligned}
 \end{equation}
-}
 Concatenating Equation~\eqref{eq:asinh} with peak-relative log-flux, uncertainty $\log(1+10\sigma_{\log F,i})$, upper-limit indicator $\mathbb{I}[F_i/\sigma_i < \tau_{\mathrm{snr}}]$, causal color, and one-hot passband $\mathbf{e}_{b_i}$, a causal multi-scale 1D convolutional-attention encoder maps $\mathcal{S}_{\le h}$ into $M_{\mathrm{seq}}$ sequence patch tokens alongside two summary tokens for train-standardized $\tilde{\mathbf{f}}_{\le h}$ and $\tilde{\mathbf{c}}\odot\mathbf{m}$. To prevent the LLM from exploiting missing catalog blocks as spurious shortcuts, \textsc{PIPT} extracts a thin-QR orthonormal basis $Q_m = \operatorname{ThinQR}(B_m) \in \mathbb{R}^{d_{\mathrm{llm}} \times r_m}$ over centered missingness $\tilde{\mathbf{m}}(x) = \mathbf{m}(x) - \bar{\mathbf{m}}_{\mathrm{tr}}$, projects pre-attention tokens onto $(I - Q_m Q_m^{\top})$ with batch cross-covariance penalty $\mathcal{L}_{\mathrm{QR}} = \|\frac{1}{B}\sum_{b=1}^{B} \bar{\mathbf{z}}(x_b)\tilde{\mathbf{m}}(x_b)^{\top}\|_F^2$, and cross-attends to frozen physics lexical prototypes (\emph{``rise, plateau, blue continuum, host offset, nuclear flare''}) to emit $\mathbf{Z}_{\mathrm{PIPT}}(x) \in \mathbb{R}^{(M_{\mathrm{seq}}+2)\times d_{\mathrm{llm}}}$.
 
 \begin{proposition}[Pre-Attention Missingness Orthogonality and Submask Stability]
@@ -117,34 +118,32 @@ Prior to nonlinear cross-attention, projected tokens satisfy $\mathbf{v}^{\top}(
 \label{sec:hla}
 
 Feeding $[\mathbf{Z}_{\mathrm{PIPT}}(x); \mathbf{P}_{\mathrm{dec}}]$ through the LLM yields \texttt{<DECISION>} representation $\mathbf{h}_{\mathrm{dec}}(x)$ (fused with summary residual $\mathbf{h}_{\mathrm{phys}}(x)$), from which \textsc{HLA} computes superfamily logits $\boldsymbol{\ell}_{\mathrm{coarse}}(x) \in \mathbb{R}^{K}$ and fine class logits $\boldsymbol{\ell}_{\mathrm{fine}}(x) \in \mathbb{R}^{C}$ composed as $\ell_y^{\mathrm{hier}}(x) = \ell_{\mathrm{fine},y}(x) + \gamma \ell_{\mathrm{coarse},\pi(y)}(x)$, trained under two-level prior-shifted cross-entropy \citep{menon2021longtail} across coarse and fine taxonomies:
-{\small
 \begin{equation}
 \label{eq:hla}
 \begin{aligned}
-  \mathcal{L}_{\mathrm{HLA}}(x, y) &= -\log \frac{\exp(\ell_y^{\mathrm{hier}} + \tau \log \pi_y^{\mathrm{tr}})}{\sum_{c=1}^{C} \exp(\ell_c^{\mathrm{hier}} + \tau \log \pi_c^{\mathrm{tr}})} \\
-  &\quad - \lambda_c \log \frac{\exp(\ell_{\mathrm{coarse},\pi(y)} + \tau_c \log \pi_{\pi(y)}^{\mathrm{tr}})}{\sum_{k=1}^{K} \exp(\ell_{\mathrm{coarse},k} + \tau_c \log \pi_k^{\mathrm{tr}})}.
+  &\mathcal{L}_{\mathrm{HLA}}(x, y) = -\log \frac{\exp(\ell_y^{\mathrm{hier}} + \tau \log \pi_y^{\mathrm{tr}})}{\sum_{c=1}^{C} \exp(\ell_c^{\mathrm{hier}} + \tau \log \pi_c^{\mathrm{tr}})} \\
+  &\; - \lambda_c \log \frac{\exp(\ell_{\mathrm{coarse},\pi(y)} + \tau_c \log \pi_{\pi(y)}^{\mathrm{tr}})}{\sum_{k=1}^{K} \exp(\ell_{\mathrm{coarse},k} + \tau_c \log \pi_k^{\mathrm{tr}})}.
 \end{aligned}
 \end{equation}
-}
 Minimizing Equation~\eqref{eq:hla} decouples empirical survey skew $\pi^{\mathrm{tr}}$ across both coarse progenitor families and fine transient classes, yielding macro-balanced posteriors under uniform inference priors.
 
 \subsection{Counterfactual Alignment (CPVA)}
 \label{sec:cpva}
 
 To align scientific rationale generation without human annotations, our programmatic \texttt{PhysicsResponseValidator} (\textsc{PRV}; Appendix~\ref{app:manifests_prv}) evaluates candidate rationales $r \in [0,1]$ strictly against causal inputs $(x, \mathbf{m})$ across four axes: Axis~1 (\emph{Measurement Fidelity}: explicit class commitment, passband and time-span grounding), Axis~2 (\emph{Morphological Consistency}: color sign $g-r$ and rise/fade regime agreement), Axis~3 (\emph{Astrophysical Pitfall Immunity}: penalizing photo-$z$ luminosity-alone \texttt{SLSN} claims lacking slow blue curves, off-nuclear central \texttt{TDE} claims, and low-$|b|$ stellar extragalactic claims), and Axis~4 (\emph{Missingness Invariance}: zero fabricated host or redshift numbers when catalog blocks are masked). Strictly on training alerts, \textsc{PRV} synthesizes minimally edited counterfactual pairs $(r^{+}, r^{-})$ sharing identical measurement leads while contrasting valid mechanisms against domain pitfalls separated by positive verifier margin $\Delta_{\mathrm{PRV}}(r^{+}, r^{-}) > 0$. Defining $\Delta\ell_{\theta} = (\bar{\ell}_{\theta}(r^{+}\!\mid\! x) - \bar{\ell}_{\mathrm{ref}}(r^{+}\!\mid\! x)) - (\bar{\ell}_{\theta}(r^{-}\!\mid\! x) - \bar{\ell}_{\mathrm{ref}}(r^{-}\!\mid\! x))$ with adapter-disabled base policy $\pi_{\mathrm{ref}}$, \textsc{CPVA} minimizes
-{\small
 \begin{equation}
 \label{eq:cpva}
-  \mathcal{L}_{\mathrm{CPVA}} = -\Delta_{\mathrm{PRV}} \log \sigma(\beta\,\Delta\ell_{\theta} - \gamma_{\mathrm{pit}}) - \eta \bar{\ell}_{\theta}(r^{+}\!\mid\! x),
+\begin{aligned}
+  \mathcal{L}_{\mathrm{CPVA}} &= -\Delta_{\mathrm{PRV}} \log \sigma(\beta\,\Delta\ell_{\theta} - \gamma_{\mathrm{pit}}) \\
+  &\quad - \eta \bar{\ell}_{\theta}(r^{+}\!\mid\! x),
+\end{aligned}
 \end{equation}
-}
 where Equation~\eqref{eq:cpva} scales counterfactual preference margins by $\Delta_{\mathrm{PRV}}$ while anchoring positive grounded physical syntax.
 
 \subsection{Conformal and Anomaly Triage (DCTC)}
 \label{sec:dctc}
 
 \textsc{DCTC} calibrates training-standardized nonconformity scores $\tilde{s}(x, y)$ over $\mathcal{Y}=\{1,\dots,C\}$ via the conservative Max-Mondrian intersection of class and missingness-stratum quantiles:
-{\small
 \begin{equation}
 \label{eq:dctc_set}
 \begin{aligned}
@@ -152,7 +151,6 @@ where Equation~\eqref{eq:cpva} scales counterfactual preference margins by $\Del
   &\hat{q}_{1-\alpha}^{\mathrm{str}}(G(x))\bigr) \Bigr\}.
 \end{aligned}
 \end{equation}
-}
 
 \begin{proposition}[Simultaneous Class and Stratum Coverage]
 \label{prop:dctc}
@@ -165,15 +163,13 @@ To flag disguised out-of-taxonomy transients, \textsc{DCTC} sums median/IQR-stan
 \label{sec:optimization}
 
 Freezing 4-bit NF4 base weights \citep{dettmers2023qlora}, we train \textsc{PIPT}, \textsc{HLA}, and low-rank attention adapters \citep{hu2022lora} under the coupled multi-task objective
-{\small
 \begin{equation}
 \label{eq:total}
 \begin{aligned}
-  \mathcal{L}_{\mathrm{total}} &= \mathcal{L}_{\mathrm{HLA}} + \lambda_{\mathrm{cf}} \mathrm{JS}\bigl(p_{\theta}(\cdot\mid x,\mathbf{m}) \,\|\, p_{\theta}(\cdot\mid x,\mathbf{m}')\bigr) \\
-  &\quad + \lambda_{\mathrm{QR}} \mathcal{L}_{\mathrm{QR}} + \lambda_{\mathrm{CPVA}} \mathcal{L}_{\mathrm{CPVA}}.
+  \mathcal{L}_{\mathrm{total}} &= \mathcal{L}_{\mathrm{HLA}} + \lambda_{\mathrm{QR}} \mathcal{L}_{\mathrm{QR}} + \lambda_{\mathrm{CPVA}} \mathcal{L}_{\mathrm{CPVA}} \\
+  &\quad + \lambda_{\mathrm{cf}} \mathrm{JS}\bigl(p_{\theta}(\cdot\mid x,\mathbf{m}) \,\|\, p_{\theta}(\cdot\mid x,\mathbf{m}')\bigr).
 \end{aligned}
 \end{equation}
-}
 Minimizing Equation~\eqref{eq:total} jointly enforces missingness invariance, prior-decoupled decision representations, and pitfall-verified decoding. At inference, \textbf{Tier-1} executes a single non-autoregressive \texttt{<DECISION>} prefill over $N_{\mathrm{tok}} = M_{\mathrm{seq}} + 2 + |\mathbf{P}_{\mathrm{dec}}|$ tokens across $L_{\mathrm{llm}}$ layers in $\mathcal{O}(L_{\mathrm{llm}} N_{\mathrm{tok}} d_{\mathrm{llm}}^2)$ time. Selective \textbf{Tier-2} autoregressive decoding ($\mathcal{O}(L_{\mathrm{llm}} T_{\mathrm{gen}} d_{\mathrm{llm}}^2)$ on priority fraction $\rho \ll 1$; Appendix~\ref{app:manifests_prv}) supports two protocols: \emph{Mode~(i)} unanchored continuous-prefix decoding (\texttt{use\_observed\_lead=False}), testing qualitative regime grounding directly from $\mathbf{Z}_{\mathrm{PIPT}}(x)$, and \emph{Mode~(ii)} observed-header-anchored decoding (\texttt{use\_observed\_lead=True}), prepending the deterministic observed measurement lead conditioned on Tier-1's predicted class for exact numerical operator reporting.
 
 \section{EXPERIMENTS}
@@ -199,7 +195,7 @@ Moreover, on \textbf{PLAsTiCC-WFD}, \textsc{LUSTRE} reaches $0.5395 \pm 0.0036$ 
 \subsection{Ablation Study and Attribution Controls}
 \label{sec:ablations}
 
-Table~\ref{tab:ablations}a isolates representation and alignment components on ZTF-BTS, where \textsc{LUSTRE} (Full) leads all four metrics ($\text{Macro-F1} = 0.8204$, $\text{Macro-AUPRC} = 0.8813$, $\text{ECE} = 0.0144$, $\text{Brier} = 0.1470$). Specifically, causal functionals and catalog context anchor coarse taxonomic accuracy ($0.1351$ when removed), whereas adding continuous flux-SNR patches from Equation~\eqref{eq:asinh} ($0.8204$ vs.\ $0.8196$ Macro-F1; $\text{ECE}\ 0.0144$ vs.\ $0.0198$) sharpens posterior concentration, boosting the $90.00\%$ singleton triage rate by $+12.13$ percentage points ($0.5644 \to 0.6857$) and shrinking mean set size from $1.63$ to $1.36$. Furthermore, ablating thin-QR projection and counterfactual submask distillation drops Macro-F1 by $-7.59$ points ($0.8204 \to 0.7445$, $\text{Macro-AUPRC}\ 0.8813 \to 0.8219$), removing lexical prototypes ($-2.80$ pts, $\text{Brier}\ 0.1470 \to 0.1985$) or \textsc{HLA} ($-1.77$ pts, $\text{Macro-AUPRC}\ -3.05$ pts) degrades rare-family grounding, and ablating \textsc{CPVA} drops $\text{PVPR-Strict}$ to $0.0000$.
+Table~\ref{tab:ablations}a isolates representation and alignment components on ZTF-BTS, where \textsc{LUSTRE} (Full) leads all four metrics ($\text{Macro-F1} = 0.8204$, $\text{Macro-AUPRC} = 0.8813$, $\text{ECE} = 0.0144$, $\text{Brier} = 0.1470$). Specifically, causal functionals and catalog context anchor coarse taxonomic accuracy ($0.1351$ when removed), whereas adding continuous flux-SNR patches from Equation~\eqref{eq:asinh} ($0.8204$ vs.\ $0.8196$ Macro-F1; $\text{ECE}\ 0.0144$ vs.\ $0.0198$) sharpens posterior concentration, boosting the $90.00\%$ singleton triage rate by $+12.13$ percentage points ($0.5644 \to 0.6857$) and shrinking mean set size from $1.63$ to $1.36$. Furthermore, ablating thin-QR projection and counterfactual submask distillation drops Macro-F1 by $-7.59$ points ($0.8204 \to 0.7445$, $\text{Macro-AUPRC}\ 0.8813 \to 0.8219$), removing lexical prototypes ($-2.80$ pts, $\text{Brier}\ 0.1470 \to 0.1985$) or \textsc{HLA} ($-1.77$ pts, $\text{Macro-AUPRC}\ -3.05$ pts) degrades rare-family grounding, and ablating \textsc{CPVA} drops Mode~(i) $\text{PVPR-Strict}$ from $0.9517$ to $0.0000$.
 
 In contrast, Table~\ref{tab:ablations}b and Killer Controls \textsc{K2--K3b} (Appendix~\ref{app:attribution}) evaluate calibration rules and pretrained-LLM attribution. Replacing \textsc{DCTC} Max-Mondrian ($\text{WSCC}=0.9229$, $\text{WCC}=0.9010$, valid set size $1.36$) with Marginal ($0.8972$), Class-Mondrian ($0.8946$), or RAPS ($0.8766$) violates $0.9000$ stratum coverage, while combining latent Mahalanobis distance with coarse-fine logit conflict ($0.8434$ OOD AUROC, $0.4528$ Recall@100) exceeds either signal alone ($0.8141\text{--}0.8246$ AUROC; $0.3585\text{--}0.3774$ Recall@100). Comparing standalone 4-layer Transformer \textsc{K2} (significantly worse on 3 of 4 surveys, $p_{\mathrm{Holm}} \in [<10^{-4}, 0.0266]$) against deep frozen/random-init LLM controls \textsc{K3a/K3b} ($p_{\mathrm{Holm}} \in [0.9212, 1.0000]$) establishes transparent attribution: \textsc{PIPT} + deep Transformer + \textsc{HLA} drives classification, whereas pretrained LLM weights + LoRA + \textsc{CPVA} specifically enable rule-verified scientific rationale generation.
 

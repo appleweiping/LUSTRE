@@ -149,7 +149,6 @@ Prior to nonlinear cross-attention, projected tokens $\mathbf{z}^{\perp}(x) = (I
 \label{sec:hla}
 
 Appending a compact \texttt{<DECISION>} prompt embedding $\mathbf{P}_{\mathrm{dec}}$ to $\mathbf{Z}_{\mathrm{PIPT}}(x)$, a single causal forward pass through the open LLM extracts decision state $\mathbf{h}_{\mathrm{dec}}(x) \in \mathbb{R}^{d_{\mathrm{llm}}}$, fused with physical summary residual $\mathbf{h}_{\mathrm{phys}}(x)$. Rather than fitting a flat softmax head dominated by majority supernova priors, \textsc{HLA} parameterizes coarse superfamily logits $\boldsymbol{\ell}_{\mathrm{coarse}}(x) \in \mathbb{R}^{K}$ (\emph{Explosive Supernova}, \emph{Nuclear Accretion}, \emph{Galactic Compact Binary}) and fine class logits $\boldsymbol{\ell}_{\mathrm{fine}}(x) \in \mathbb{R}^{C}$, composing structurally coherent log-potentials $\ell_y^{\mathrm{hier}}(x) = \ell_{\mathrm{fine},y}(x) + \gamma \ell_{\mathrm{coarse},\pi(y)}(x)$. During training, \textsc{HLA} shifts both hierarchy levels by empirical training log-priors $\log \pi^{\mathrm{tr}}$ \citep{menon2021longtail}:
-{\small
 \begin{equation}
 \label{eq:hla}
 \begin{aligned}
@@ -157,26 +156,25 @@ Appending a compact \texttt{<DECISION>} prompt embedding $\mathbf{P}_{\mathrm{de
   &\quad - \lambda_c \log \frac{\exp(\ell_{\mathrm{coarse},\pi(y)} + \tau_c \log \pi_{\pi(y)}^{\mathrm{tr}})}{\sum_{k=1}^{K} \exp(\ell_{\mathrm{coarse},k} + \tau_c \log \pi_k^{\mathrm{tr}})}.
 \end{aligned}
 \end{equation}
-}
 Minimizing Equation~\eqref{eq:hla} trains $\ell_y^{\mathrm{hier}}(x)$ to estimate balanced log-likelihood ratios, yielding macro-balanced posteriors under uniform inference priors or survey-calibrated posteriors given $\log \pi^{\mathrm{target}}$.
 
 \subsection{Counterfactual Alignment (CPVA)}
 \label{sec:cpva}
 
 To align the language model's generative pathway without human rationale annotations, we design a deterministic four-axis programmatic verifier, \texttt{PhysicsResponseValidator} (\textsc{PRV}; Appendix~\ref{app:manifests_prv}), auditing candidate rationales strictly against causal inputs $(x, \mathbf{m})$ across measurement fidelity, color and timescale sign consistency, astrophysical impostor immunity (e.g., discounting noisy photo-$z$ luminosity inflation without slow blue photometry, or rejecting off-nuclear central \texttt{TDE} claims), and missing-context invariance. Strictly on training alerts, \textsc{PRV} constructs minimally edited counterfactual rationale pairs $(r^{+}, r^{-})$ sharing an identical observed measurement prefix while contrasting valid physical inference against a targeted domain pitfall separated by positive verifier margin $\Delta_{\mathrm{PRV}}(r^{+}, r^{-}) > 0$. Using the adapter-disabled base LLM $\pi_{\mathrm{ref}}$ as a zero-extra-memory reference policy over length-normalized log-likelihoods $\bar{\ell}_{\theta}(r \mid x)$, let $\Delta\ell_{\theta} = (\bar{\ell}_{\theta}(r^{+}\!\mid\! x) - \bar{\ell}_{\mathrm{ref}}(r^{+}\!\mid\! x)) - (\bar{\ell}_{\theta}(r^{-}\!\mid\! x) - \bar{\ell}_{\mathrm{ref}}(r^{-}\!\mid\! x))$. \textsc{CPVA} minimizes the margin-weighted preference objective
-{\small
 \begin{equation}
 \label{eq:cpva}
-  \mathcal{L}_{\mathrm{CPVA}} = -\Delta_{\mathrm{PRV}} \log \sigma(\beta\,\Delta\ell_{\theta} - \gamma_{\mathrm{pit}}) - \eta \bar{\ell}_{\theta}(r^{+}\!\mid\! x),
+\begin{aligned}
+  \mathcal{L}_{\mathrm{CPVA}} &= -\Delta_{\mathrm{PRV}} \log \sigma(\beta\,\Delta\ell_{\theta} - \gamma_{\mathrm{pit}}) \\
+  &\quad - \eta \bar{\ell}_{\theta}(r^{+}\!\mid\! x),
+\end{aligned}
 \end{equation}
-}
 where Equation~\eqref{eq:cpva} scales preference gradients proportionally to verifier severity $\Delta_{\mathrm{PRV}}$ while anchoring positive physical syntax via weight $\eta$.
 
 \subsection{Conformal and Anomaly Triage (DCTC)}
 \label{sec:dctc}
 
 Standard marginal conformal prediction achieves $1-\alpha$ average coverage by over-covering abundant clean-context supernovae while under-covering rare classes and catalog-incomplete alerts. Using training-standardized nonconformity scores $\tilde{s}(x, y)$ on a held-out calibration split, \textsc{DCTC} intersects class-conditional quantiles $\hat{q}_{1-\alpha}^{\mathrm{cls}}(y)$ and missingness-stratum quantiles $\hat{q}_{1-\alpha}^{\mathrm{str}}(G(x))$ via the conservative Max-Mondrian rule over $\mathcal{Y}=\{1,\dots,C\}$:
-{\small
 \begin{equation}
 \label{eq:dctc_set}
 \begin{aligned}
@@ -184,7 +182,6 @@ Standard marginal conformal prediction achieves $1-\alpha$ average coverage by o
   &\hat{q}_{1-\alpha}^{\mathrm{str}}(G(x))\bigr) \Bigr\}.
 \end{aligned}
 \end{equation}
-}
 
 \begin{proposition}[Simultaneous Class and Missingness-Stratum Coverage]
 \label{prop:dctc}
@@ -197,7 +194,6 @@ To detect out-of-taxonomy transients disguised inside in-distribution softmax re
 \label{sec:optimization}
 
 We quantize open-LLM base weights to 4-bit NF4 \citep{dettmers2023qlora} and freeze all base parameters, updating only \textsc{PIPT}, \textsc{HLA}, and low-rank attention adapters \citep{hu2022lora} under the coupled multi-task objective
-{\small
 \begin{equation}
 \label{eq:total}
 \begin{aligned}
@@ -205,7 +201,6 @@ We quantize open-LLM base weights to 4-bit NF4 \citep{dettmers2023qlora} and fre
   &\quad + \lambda_{\mathrm{QR}} \mathcal{L}_{\mathrm{QR}} + \lambda_{\mathrm{CPVA}} \mathcal{L}_{\mathrm{CPVA}}.
 \end{aligned}
 \end{equation}
-}
 In Equation~\eqref{eq:total}, $\mathcal{L}_{\mathrm{QR}}$ and counterfactual submask divergence enforce Proposition~\ref{prop:pipt}, while $\mathcal{L}_{\mathrm{HLA}}$ and $\mathcal{L}_{\mathrm{CPVA}}$ jointly align the \texttt{<DECISION>} head and generative decoder. At deployment, \textbf{Tier-1} executes a single non-autoregressive prefill over $N_{\mathrm{tok}} = M_{\mathrm{seq}} + 2 + |\mathbf{P}_{\mathrm{dec}}|$ continuous embeddings across $L_{\mathrm{llm}}$ Transformer layers in $\mathcal{O}(L_{\mathrm{llm}} N_{\mathrm{tok}} d_{\mathrm{llm}}^2)$ time to emit $p_{\theta}(y\mid x)$, $\mathcal{C}_{\mathrm{DCTC}}(x)$, and $A_{\mathrm{DCTC}}(x)$ for every stream alert. Autoregressive \textbf{Tier-2} rationale generation of length $T_{\mathrm{gen}}$ incurs $\mathcal{O}(L_{\mathrm{llm}} T_{\mathrm{gen}} d_{\mathrm{llm}}^2)$ cost exclusively on high-priority rare or anomalous candidates (fraction $\rho \ll 1$), supporting either \emph{Mode~(i)} unanchored continuous-prefix decoding or \emph{Mode~(ii)} observed-header-anchored operator reporting (Appendix~\ref{app:manifests_prv}).
 
 \section{EXPERIMENTS}
