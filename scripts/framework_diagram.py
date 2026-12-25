@@ -13,6 +13,7 @@ observational survey assets from our frozen ZTF-BTS benchmark:
 from __future__ import annotations
 
 import io
+import math
 from pathlib import Path
 import shutil
 
@@ -22,6 +23,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
 import numpy as np
 from PIL import Image, ImageFilter
+from scipy import ndimage
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -308,7 +310,11 @@ def build_framework_diagram() -> None:
     icon_seesaw = _render_prior_seesaw_icon(160, 136)
     canvas.paste(icon_seesaw, (1888, 560))
 
-    # 5. Save 300-DPI PNG + PDF and copy to all 3 paper venue folders
+    # 5. Replace ALL raster dashed borders & 3 diagonal callout dashed arrows with phase-locked
+    #    uniform-length vector dashes (zero dots, zero short stubs, zero fused double-dashes)
+    canvas = _rebuild_phase_locked_dashed_borders(canvas)
+
+    # 6. Save 300-DPI PNG + PDF and copy to all 3 paper venue folders
     png_out = FIG_DIR / "lustre_framework.png"
     pdf_out = FIG_DIR / "lustre_framework.pdf"
     canvas.save(png_out, format="PNG", dpi=(300, 300))
@@ -319,6 +325,280 @@ def build_framework_diagram() -> None:
         shutil.copy2(png_out, pdir / "lustre_framework.png")
         shutil.copy2(pdf_out, pdir / "lustre_framework.pdf")
     print(f"[SAVED TEMPORAC-STYLE + REAL-DATA FRAMEWORK] {png_out} & {pdf_out} ({canvas.size})")
+
+
+def _rebuild_phase_locked_dashed_borders(canvas: Image.Image) -> Image.Image:
+    """Erase all 9 uneven/dotted raster dashed frames and 3 diagonal callout arrows via
+    protected connected-component deletion, then redraw every dashed frame with exact
+    closed-perimeter integer-period phase locking (100% uniform dash & gap lengths)."""
+    arr = np.array(canvas.convert("RGB"), dtype=np.uint8)
+    h, w, _ = arr.shape
+    gray = arr.mean(axis=2)
+
+    # Exact measured centerlines (x0, y0, x1, y1, radius) on 2752x1536 canvas
+    top_outer = (41.5, 117.5, 2708.5, 737.5, 46.0)
+    bot_outer = (43.5, 832.0, 2708.5, 1523.5, 46.0)
+    callouts = [
+        (128.5, 542.5, 946.5, 711.5, 34.0),
+        (997.5, 542.5, 1800.0, 711.5, 34.0),
+        (1854.5, 542.5, 2622.5, 711.5, 34.0),
+    ]
+    inner_boxes = [
+        (90.0, 996.5, 440.5, 1495.0, 38.0),    # Stage 1: Survey Inputs
+        (460.0, 996.5, 891.0, 1495.0, 38.0),   # Stage 1: Orthogonal Soft Prefix
+        (1408.5, 996.5, 1824.5, 1427.0, 38.0), # Stage 2: Alignment Objectives
+    ]
+    lex_box = (636.0, 1323.5, 869.5, 1376.0)   # Stage 1: Lexical dashed token bar (aligned flush with Thin-QR)
+
+    # Protect all interior content & Stage solid-gray cards so CC deletion only removes dashed borders
+    protect = np.zeros((h, w), dtype=bool)
+    protect[0:106, :] = True          # Top Band main title
+    protect[750:825, 850:1900] = True # Bottom Band 'Proposed Framework: LUSTRE' title ('p' descender reaches y=821!)
+    # Protect Stage 1..3 solid gray card borders (y=854..1507) except around inner_boxes perimeters
+    protect[140:515, 75:2665] = True  # Top pipeline row interiors (Survey Alerts..Biased Triage)
+    # Unprotect the 3 diagonal callout arrow corridors below the horizontal arrows (y=362..538)
+    for x0_c, y0_c, x1_c, y1_c in [
+        (567, 362, 732, 538),
+        (505, 507, 575, 538),
+        (1188, 362, 1365, 538),
+        (1130, 472, 1195, 538),
+        (2143, 362, 2325, 538),
+        (2070, 472, 2150, 538),
+    ]:
+        protect[y0_c:y1_c, x0_c:x1_c] = False
+
+    # Protect interior of Callouts 1..3 (inset by 13px from perimeter)
+    for x0, y0, x1, y1, _ in callouts:
+        protect[int(y0 + 13) : int(y1 - 13), int(x0 + 13) : int(x1 - 13)] = True
+
+    # Protect Stage 1, 2, 3 solid gray frames & non-dashed interiors
+    protect[850:1509, 62:2690] = True
+    # Unprotect narrow 12px SDF rings strictly around the 3 inner dashed boxes + lexical box
+    yy_all, xx_all = np.mgrid[0:h, 0:w]
+
+    def rrect_sdf_mask(x0: float, y0: float, x1: float, y1: float, r: float, band: float) -> np.ndarray:
+        cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+        hx = max(1.0, 0.5 * (x1 - x0) - r)
+        hy = max(1.0, 0.5 * (y1 - y0) - r)
+        qx = np.abs(xx_all - cx) - hx
+        qy = np.abs(yy_all - cy) - hy
+        sdf = np.hypot(np.maximum(qx, 0.0), np.maximum(qy, 0.0)) + np.minimum(np.maximum(qx, qy), 0.0) - r
+        return np.abs(sdf) <= band
+
+    inner_ring = np.zeros((h, w), dtype=bool)
+    for bx in inner_boxes:
+        inner_ring |= rrect_sdf_mask(*bx, band=10.5)
+    protect[inner_ring] = False
+    # Re-protect interior text/cutouts inside Stage 1 & Stage 2 inner boxes so zero letters are touched
+    protect[1008:1483, 103:428] = True    # Survey Inputs text + 2x2 cutouts + encoder
+    protect[1008:1483, 473:878] = True    # Orthogonal Soft Prefix text + ribbons
+    protect[1012:1415, 1428:1811] = True  # Alignment Objectives text + icons ('A' starts at x>=1436, ')' ends x<=1808)
+    # Unprotect Lexical dashed bar perimeter (starts at x=627, clear of 'Lexical' final 'l' at x<=623)
+    protect[1315:1384, 627:878] = False
+
+    # Seed all old dashed borders + 3 diagonal callout arrows
+    seed = np.zeros((h, w), dtype=bool)
+    seed |= rrect_sdf_mask(*top_outer, band=11.0)
+    seed |= rrect_sdf_mask(*bot_outer, band=11.0)
+    for bx in callouts:
+        seed |= rrect_sdf_mask(*bx, band=9.5)
+    seed |= inner_ring
+
+    # Seed the 3 diagonal dashed arrows
+    for x0_c, y0_c, x1_c, y1_c in [
+        (510, 365, 730, 538),
+        (1135, 365, 1360, 538),
+        (2075, 365, 2320, 538),
+    ]:
+        sub_mask = (~protect[y0_c:y1_c, x0_c:x1_c]) & (gray[y0_c:y1_c, x0_c:x1_c] < 150)
+        seed[y0_c:y1_c, x0_c:x1_c] |= sub_mask
+
+    fg = (~protect) & (arr.min(axis=2) < 245)
+    lbl, _ = ndimage.label(fg, structure=np.ones((3, 3), dtype=int))
+    hit_ids = set(np.unique(lbl[seed & (~protect)])) - {0}
+    del_mask = np.isin(lbl, list(hit_ids))
+    del_mask = ndimage.binary_dilation(del_mask, structure=np.ones((3, 3), dtype=bool), iterations=2) & (~protect)
+    arr[del_mask] = 255
+
+    # Clean Lexical box (x>=627 preserves 'Lexical' final 'l' 100%) and stray 3px tail sliver above Callout 1
+    arr[1316:1383, 627:877] = 255
+    arr[510:536, 520:568] = 255
+
+    # Render crisp phase-locked vector dashes on exact 2752x1536 @ 200 DPI Matplotlib canvas
+    dpi = 200.0
+    fig = plt.figure(figsize=(w / dpi, h / dpi), dpi=dpi, facecolor="#FFFFFF")
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0], frameon=False, facecolor="#FFFFFF")
+    ax.set_xlim(0.0, float(w))
+    ax.set_ylim(float(h), 0.0)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.imshow(arr, extent=(0.0, float(w), float(h), 0.0), interpolation="antialiased", zorder=1)
+
+    def pt_for_px(px: float) -> float:
+        return px * 72.0 / dpi
+
+    def draw_phase_locked_dashed_rbox(
+        x0: float,
+        y0: float,
+        x1: float,
+        y1: float,
+        r_px: float,
+        ec: str,
+        lw_px: float,
+        target_period_px: float,
+        visual_dash_px: float,
+        fc: str = "none",
+        zorder: int = 5,
+    ) -> None:
+        if fc != "none":
+            ax.add_patch(
+                FancyBboxPatch(
+                    (x0, y0),
+                    x1 - x0,
+                    y1 - y0,
+                    boxstyle=f"round,pad=0.0,rounding_size={r_px}",
+                    facecolor=fc,
+                    edgecolor="none",
+                    linewidth=0.0,
+                    zorder=zorder - 1,
+                )
+            )
+        top_len = max(0.0, (x1 - r_px) - (x0 + r_px))
+        right_len = max(0.0, (y1 - r_px) - (y0 + r_px))
+        arc_len = 0.5 * math.pi * r_px
+        perim = 2.0 * (top_len + right_len) + 4.0 * arc_len
+        segs = [
+            ("arc", (x0 + r_px, y0 + r_px), math.pi, 1.5 * math.pi, arc_len),
+            ("line", (x0 + r_px, y0), (x1 - r_px, y0), 0.0, top_len),
+            ("arc", (x1 - r_px, y0 + r_px), 1.5 * math.pi, 2.0 * math.pi, arc_len),
+            ("line", (x1, y0 + r_px), (x1, y1 - r_px), 0.0, right_len),
+            ("arc", (x1 - r_px, y1 - r_px), 0.0, 0.5 * math.pi, arc_len),
+            ("line", (x1 - r_px, y1), (x0 + r_px, y1), 0.0, top_len),
+            ("arc", (x0 + r_px, y1 - r_px), 0.5 * math.pi, math.pi, arc_len),
+            ("line", (x0, y1 - r_px), (x0, y0 + r_px), 0.0, right_len),
+        ]
+
+        def point_at_s(s_val: float) -> tuple[float, float]:
+            s_mod = s_val % perim
+            acc = 0.0
+            for kind, p_a, p_b, p_c, slen in segs:
+                if slen <= 1e-9:
+                    continue
+                if s_mod <= acc + slen + 1e-7:
+                    t = max(0.0, min(1.0, (s_mod - acc) / slen))
+                    if kind == "line":
+                        return (p_a[0] + t * (p_b[0] - p_a[0]), p_a[1] + t * (p_b[1] - p_a[1]))
+                    ang = p_b + t * (p_c - p_b)
+                    return (p_a[0] + r_px * math.cos(ang), p_a[1] + r_px * math.sin(ang))
+                acc += slen
+            return (x0, y0 + r_px)
+
+        n_dashes = max(6, int(round(perim / target_period_px)))
+        period = perim / n_dashes
+        center_dash_len = max(4.0, visual_dash_px - lw_px)
+        s_offset = (0.5 * arc_len - 0.5 * center_dash_len) if r_px > 2.0 else (0.5 * (period - center_dash_len))
+
+        for i in range(n_dashes):
+            s0 = s_offset + i * period
+            s1 = s0 + center_dash_len
+            n_pts = max(6, int(math.ceil(center_dash_len / 1.5)) + 1)
+            pts = [point_at_s(s0 + (s1 - s0) * (k / (n_pts - 1))) for k in range(n_pts)]
+            ax.plot(
+                [pt[0] for pt in pts],
+                [pt[1] for pt in pts],
+                color=ec,
+                linewidth=pt_for_px(lw_px),
+                solid_capstyle="round",
+                solid_joinstyle="round",
+                zorder=zorder,
+            )
+
+    def draw_phase_locked_dashed_arrow(
+        x0: float,
+        y0: float,
+        x1: float,
+        y1: float,
+        color: str = "#111827",
+        lw_px: float = 5.2,
+        n_dashes: int = 5,
+        gap_ratio: float = 0.55,
+        hl_px: float = 22.0,
+        hw_px: float = 20.0,
+        zorder: int = 6,
+    ) -> None:
+        dx, dy = x1 - x0, y1 - y0
+        dist = math.hypot(dx, dy)
+        ux, uy = dx / dist, dy / dist
+        px, py = -uy, ux
+        shaft_len = dist - hl_px * 0.82
+        d_len = shaft_len / (n_dashes + (n_dashes - 1) * gap_ratio)
+        g_len = d_len * gap_ratio
+        for i in range(n_dashes):
+            s = i * (d_len + g_len)
+            e = min(shaft_len, s + d_len)
+            ax.plot(
+                [x0 + ux * s, x0 + ux * e],
+                [y0 + uy * s, y0 + uy * e],
+                color=color,
+                linewidth=pt_for_px(lw_px),
+                solid_capstyle="butt",
+                zorder=zorder,
+            )
+        hx_b, hy_b = x1 - ux * hl_px, y1 - uy * hl_px
+        ax.add_patch(
+            Polygon(
+                [
+                    (x1, y1),
+                    (hx_b + px * (hw_px * 0.5), hy_b + py * (hw_px * 0.5)),
+                    (hx_b - px * (hw_px * 0.5), hy_b - py * (hw_px * 0.5)),
+                ],
+                closed=True,
+                facecolor=color,
+                edgecolor="none",
+                zorder=zorder + 1,
+            )
+        )
+
+    C_OUTER = "#8E96A0"
+    C_INNER = "#1E293B"
+
+    # Outer macro-containers (bold uniform dashes: 27px ink, 16px gap -> period 43px)
+    draw_phase_locked_dashed_rbox(*top_outer, ec=C_OUTER, lw_px=5.4, target_period_px=43.0, visual_dash_px=27.0)
+    draw_phase_locked_dashed_rbox(*bot_outer, ec=C_OUTER, lw_px=5.4, target_period_px=43.0, visual_dash_px=27.0)
+
+    # Top 3 Bottleneck callouts & Bottom 3 inner sub-boxes (22px ink, 15px gap -> period 37px)
+    for bx in callouts:
+        draw_phase_locked_dashed_rbox(*bx, ec=C_INNER, lw_px=4.8, target_period_px=37.0, visual_dash_px=22.0)
+    for bx in inner_boxes:
+        draw_phase_locked_dashed_rbox(*bx, ec=C_INNER, lw_px=4.8, target_period_px=37.0, visual_dash_px=22.0)
+
+    # Stage 1 Lexical soft-gray token bar (r=4px, 18px ink, 12px gap -> period 30px)
+    draw_phase_locked_dashed_rbox(
+        lex_box[0],
+        lex_box[1],
+        lex_box[2],
+        lex_box[3],
+        r_px=4.0,
+        ec=C_INNER,
+        lw_px=3.8,
+        target_period_px=30.0,
+        visual_dash_px=18.0,
+        fc="#B8C2CC",
+    )
+
+    # 3 Top Band corridor-clean diagonal dashed callout arrows (zero tail dots, zero corner grazing)
+    for p0, p1 in [
+        ((538.0, 532.0), (712.0, 382.0)),
+        ((1162.0, 532.0), (1336.0, 382.0)),
+        ((2110.0, 532.0), (2284.0, 382.0)),
+    ]:
+        draw_phase_locked_dashed_arrow(*p0, *p1, color="#111827", lw_px=5.0, n_dashes=5, gap_ratio=0.52)
+
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=dpi, facecolor="#FFFFFF", edgecolor="none")
+    plt.close(fig)
+    buf.seek(0)
+    return Image.open(buf).convert("RGB")
 
 
 if __name__ == "__main__":
