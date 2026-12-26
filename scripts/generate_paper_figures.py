@@ -212,7 +212,7 @@ def build_fig3_horizon_curves() -> None:
     ]
 
     for ax, bkey, panel_lbl, ylims in [
-        (ax1, "ztf_bts", f"(a) ZTF-BTS Fixed Cohort (n={n_ztf:,})", (0.52, 0.89)),
+        (ax1, "ztf_bts", f"(a) ZTF-BTS Fixed Cohort (n={n_ztf:,})", (0.40, 0.89)),
         (ax2, "plasticc_ddf", f"(b) PLAsTiCC-DDF Fixed Cohort (n={n_ddf:,})", (0.26, 0.77)),
     ]:
         for mkey, mlbl, col, sty, lw in specs:
@@ -227,7 +227,19 @@ def build_fig3_horizon_curves() -> None:
         ax.grid(True, linestyle=":", linewidth=0.5, alpha=0.55)
         ax.text(0.03, 0.96, panel_lbl, transform=ax.transAxes, va="top", ha="left", fontsize=8.1, fontweight="bold")
 
-    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#E5E7EB", fontsize=7.3)
+    ax1.set_yticks([0.45, 0.55, 0.65, 0.75, 0.85])
+    ax1.legend(
+        loc="lower right",
+        ncol=2,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.95,
+        edgecolor="#E5E7EB",
+        fontsize=6.5,
+        columnspacing=0.65,
+        handletextpad=0.3,
+        labelspacing=0.24,
+    )
     fig.tight_layout(pad=0.6)
     save_all_venues(fig, "fig3_horizon_curves")
 
@@ -274,21 +286,21 @@ def build_fig4_missingness_conformal() -> None:
         fontweight="bold",
     )
     ax1.set_xticks(xs)
-    ax1.set_xticklabels(xlabels, fontsize=7.4)
+    ax1.set_xticklabels(xlabels, fontsize=6.5)
     ax1.set_ylim(0.24, 0.90)
     ax1.set_ylabel("ZTF-BTS Macro-F1 (Single Train)")
     ax1.grid(True, linestyle=":", linewidth=0.5, alpha=0.55)
-    ax1.text(0.03, 0.96, "(a) Missingness Shift Macro-F1", transform=ax1.transAxes, va="top", ha="left", fontsize=8.3, fontweight="bold")
+    ax1.set_title("(a) Missingness Shift Macro-F1", loc="left", fontsize=8.2, fontweight="bold", pad=3.5)
     ax1.legend(loc="lower left", frameon=True, facecolor="white", edgecolor="#E5E7EB", fontsize=7.0)
 
     ax2.axhline(0.90, color="#DC2626", linestyle="--", linewidth=1.1, label=r"Nominal $1 - \alpha = 0.90$")
     ax2.set_xticks(xs)
-    ax2.set_xticklabels(xlabels, fontsize=7.4)
+    ax2.set_xticklabels(xlabels, fontsize=6.5)
     ax2.set_ylim(0.50, 0.96)
     ax2.set_ylabel("Worst-Stratum Coverage (WSCC)")
     ax2.grid(True, linestyle=":", linewidth=0.5, alpha=0.55)
-    ax2.text(0.03, 0.14, "(b) Stratum-Conditional Validity", transform=ax2.transAxes, va="bottom", ha="left", fontsize=8.3, fontweight="bold")
-    ax2.legend(loc="lower left", bbox_to_anchor=(0.01, 0.22), frameon=True, facecolor="white", edgecolor="#E5E7EB", fontsize=6.9)
+    ax2.set_title("(b) Stratum-Conditional Validity", loc="left", fontsize=8.2, fontweight="bold", pad=3.5)
+    ax2.legend(loc="lower left", frameon=True, facecolor="white", edgecolor="#E5E7EB", fontsize=6.9)
 
     fig.tight_layout(pad=0.6)
     save_all_venues(fig, "fig4_missingness_conformal")
@@ -327,7 +339,7 @@ def build_fig5_scaling_and_ood_yield() -> None:
     ax1.set_ylabel("ZTF-BTS Macro-F1")
     ax1.set_ylim(0.715, 0.875)
     ax1.grid(True, linestyle=":", linewidth=0.5, alpha=0.55)
-    ax1.text(0.03, 0.96, "(a) Open-LLM Scaling (n=1,575)", transform=ax1.transAxes, va="top", ha="left", fontsize=8.1, fontweight="bold")
+    ax1.text(0.03, 0.96, "(a) Open-LLM Scaling (n=1,575)", transform=ax1.transAxes, va="top", ha="left", fontsize=7.6, fontweight="bold")
     ax1.legend(loc="lower left", ncol=2, frameon=True, facecolor="white", framealpha=0.92, edgecolor="#E5E7EB", fontsize=6.0, columnspacing=0.55, handletextpad=0.25, labelspacing=0.2)
 
     # Panel (b): 5-Fold ZTF-BTS Out-of-Taxonomy Active Discovery Recall across follow-up budgets
@@ -364,7 +376,7 @@ def build_fig5_scaling_and_ood_yield() -> None:
     ax2.set_xlabel("Spectroscopic Follow-Up Budget B (Top Alerts)")
     ax2.set_ylabel("5-Fold OOD Recall (n=53)")
     ax2.grid(True, linestyle=":", linewidth=0.5, alpha=0.55)
-    ax2.text(0.03, 0.96, "(b) 5-Fold Active OOD Yield (AUROC)", transform=ax2.transAxes, va="top", ha="left", fontsize=8.0, fontweight="bold")
+    ax2.text(0.03, 0.96, "(b) 5-Fold Active OOD Yield (AUROC)", transform=ax2.transAxes, va="top", ha="left", fontsize=7.4, fontweight="bold")
     ax2.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.93, edgecolor="#E5E7EB", fontsize=6.7)
 
     fig.tight_layout(pad=0.6)
@@ -424,14 +436,22 @@ def write_latex_includes() -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate statistical figures for LUSTRE.")
     parser.add_argument("--rebuild-framework", action="store_true", help="Explicitly rebuild framework diagram (off by default to protect custom artwork).")
+    parser.add_argument("--only", nargs="*", choices=["fig1", "fig3", "fig4", "fig5", "fig6"], help="Optionally rebuild only selected statistical figures.")
     args = parser.parse_args()
     if args.rebuild_framework:
         from framework_diagram import build_framework_diagram
         build_framework_diagram()
-    build_fig1_intro_diagnostic()
-    build_fig3_horizon_curves()
-    build_fig4_missingness_conformal()
-    build_fig5_scaling_and_ood_yield()
-    build_fig6_case_studies()
-    write_latex_includes()
-    print("=== ALL 5 STATISTICAL PUBLICATION FIGURES GENERATED SUCCESSFULLY ===")
+    targets = set(args.only) if args.only else {"fig1", "fig3", "fig4", "fig5", "fig6"}
+    if "fig1" in targets:
+        build_fig1_intro_diagnostic()
+    if "fig3" in targets:
+        build_fig3_horizon_curves()
+    if "fig4" in targets:
+        build_fig4_missingness_conformal()
+    if "fig5" in targets:
+        build_fig5_scaling_and_ood_yield()
+    if "fig6" in targets:
+        build_fig6_case_studies()
+    if not args.only:
+        write_latex_includes()
+    print("=== STATISTICAL PUBLICATION FIGURES GENERATED SUCCESSFULLY ===")
