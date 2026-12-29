@@ -1,6 +1,6 @@
 """Leak-free causal dataset loaders, prefix color/context recomputation, and LLM serialization.
 
-Supports all four frozen benchmarks (with all Stage-1 & Stage-2 Audit Fixes):
+Supports all four frozen benchmarks:
   1. ZTF-BTS (10,497 in-taxonomy across 6 classes + 53 OOD; official split + 5-fold CV; h in {5,10,20,50,100}d)
   2. ZTF-BTS-LC (pure photometry, Survey-Block Missingness 0..4 blocks, & Adversarial Shortcut Inversion
      with strict plain-text prompt & validator_context synchronization!)
@@ -675,7 +675,7 @@ def _sync_context_to_prompts_and_summaries(
     new_ctx: np.ndarray,
     new_name: str,
 ) -> TransientDatasetBundle:
-    """Synchronize plain-text `raw_prompts`, `prompts`, and `validator_context` with `new_ctx` (Audit Fix #1!)."""
+    """Synchronize plain-text `raw_prompts`, `prompts`, and `validator_context` with `new_ctx`."""
     new_summaries = copy.deepcopy(bundle.lc_summaries)
     new_raw_p: list[str] = []
     new_full_p: list[str] = []

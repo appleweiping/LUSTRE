@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Multi-survey classification, stratum-conditional conformal coverage (WSCC at $1-\alpha=0.90$), out-of-taxonomy anomaly detection (OOD AUROC), and PLAsTiCC weighted log-loss (wLogLoss) across four frozen benchmarks (mean$\pm$SD over three independent runs; complete 27/26/23/23-method tables, ZTF open-LLM grounding with PVPR-Strict, and Killer Controls \textsc{K1--K5} in Appendix~\ref{app:full_tables}). Silent non-generative domain specialists are listed at top as reference ceilings; within the primary foundation and open-LLM reprogramming comparison, \textbf{bold} marks the best model, \underline{underline} marks the runner-up baseline, and red denotes percentage relative gain.}
+\caption{Multi-survey classification, worst-stratum conformal coverage (WSCC at $1-\alpha=0.90$), out-of-taxonomy anomaly detection (OOD AUROC), and PLAsTiCC class-weighted log-loss (wLogLoss) across four frozen benchmarks (three-run mean$\pm$SD). Non-generative domain classifiers are listed at top as reference ceilings; within the primary foundation and open-LLM reprogramming comparison, \textbf{bold} marks the best model and \underline{underline} marks the runner-up.}
 \label{tab:main_benchmarks}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccccc}
@@ -9,7 +9,7 @@
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}
 Method & Macro-F1$\uparrow$ & WSCC$\uparrow$ & OOD AUROC$\uparrow$ & Macro-F1$\uparrow$ & WSCC$\uparrow$ & Macro-F1$\uparrow$ & wLogLoss$\downarrow$ & Macro-F1$\uparrow$ & WSCC$\uparrow$ & wLogLoss$\downarrow$ \\
 \midrule
-\multicolumn{11}{l}{\textit{Reference: Silent Non-Generative Domain Specialists (no natural-language rationale capability)}} \\
+\multicolumn{11}{l}{\textit{Reference: Non-Generative Domain Classifiers (no natural-language rationale output)}} \\
 \textsc{ALeRCE-BRF} & 0.6676$\pm$0.0064 & 0.8800 & 0.5874 & 0.6008$\pm$0.0035 & 0.9060 & 0.5579$\pm$0.0236 & 0.99$\pm$0.02 & 0.4636$\pm$0.0155 & 0.7583 & 1.29$\pm$0.01 \\
 \textsc{Superphot+} & 0.6726$\pm$0.0040 & 0.8672 & 0.6089 & 0.6522$\pm$0.0019 & 0.9020 & 0.6956$\pm$0.0027 & 1.42$\pm$0.08 & 0.5050$\pm$0.0026 & 0.7781 & 1.63$\pm$0.04 \\
 \textsc{FLARE} & 0.8204$\pm$0.0083 & 0.8955 & 0.8039 & 0.6574$\pm$0.0142 & 0.9164 & 0.6446$\pm$0.0281 & 1.44$\pm$0.04 & 0.4846$\pm$0.0035 & 0.8171 & 1.77$\pm$0.03 \\
@@ -23,8 +23,6 @@ Method & Macro-F1$\uparrow$ & WSCC$\uparrow$ & OOD AUROC$\uparrow$ & Macro-F1$\u
 \textsc{Chronos-Bolt} & 0.7867$\pm$0.0117 & 0.8646 & \underline{0.7086} & \underline{0.6727$\pm$0.0231} & 0.9022 & 0.6266$\pm$0.0040 & \underline{1.18$\pm$0.14} & \underline{0.5243$\pm$0.0019} & \underline{0.8079} & \underline{1.50$\pm$0.09} \\
 \textsc{Time-LLM} & 0.5418$\pm$0.0314 & 0.8689 & 0.6150 & 0.4355$\pm$0.0347 & 0.8910 & 0.3272$\pm$0.0264 & 2.47$\pm$0.47 & 0.1075$\pm$0.0147 & 0.3298 & 2.45$\pm$0.13 \\
 \textbf{\textsc{LUSTRE} (Ours)} & \textbf{0.8180$\pm$0.0212} & \textbf{0.9267} & \textbf{0.8486} & \textbf{0.6797$\pm$0.0013} & \textbf{0.9551} & \textbf{0.7641$\pm$0.0232} & \textbf{0.74$\pm$0.18} & \textbf{0.5395$\pm$0.0036} & \textbf{0.8694} & \textbf{1.19$\pm$0.04} \\
-\midrule
-\textbf{Relative improvement} & \textcolor[HTML]{FF0000}{\textbf{+3.30\%}} & \textcolor[HTML]{FF0000}{\textbf{+4.49\%}} & \textcolor[HTML]{FF0000}{\textbf{+19.76\%}} & \textcolor[HTML]{FF0000}{\textbf{+1.04\%}} & \textcolor[HTML]{FF0000}{\textbf{+5.07\%}} & \textcolor[HTML]{FF0000}{\textbf{+21.56\%}} & \textcolor[HTML]{FF0000}{\textbf{+36.71\%}} & \textcolor[HTML]{FF0000}{\textbf{+2.90\%}} & \textcolor[HTML]{FF0000}{\textbf{+7.61\%}} & \textcolor[HTML]{FF0000}{\textbf{+20.85\%}} \\
 \bottomrule
 \end{tabular}%
 }

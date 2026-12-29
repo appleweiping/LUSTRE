@@ -1,4 +1,4 @@
-"""Unified CLI runner for all LUSTRE experimental suites (S0--S9) with Stage-2 Audit Fixes."""
+"""Unified CLI runner for all LUSTRE experimental suites (S0--S9)."""
 
 from __future__ import annotations
 
@@ -771,12 +771,12 @@ def run_s7_scaling_and_s9_sensitivity(args: argparse.Namespace) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--suite", required=True, choices=["s0", "s1", "s2_s3", "s4", "s5", "s6", "s7_s9", "all"])
-    ap.add_argument("--ztf-dir", default="/root/autodl-tmp/LUSTRE/data/ztf_bts")
-    ap.add_argument("--plasticc-dir", default="/root/autodl-tmp/LUSTRE/data/plasticc")
-    ap.add_argument("--models-dir", default="/root/autodl-tmp/LUSTRE/models")
+    ap.add_argument("--ztf-dir", default="data/ztf_bts")
+    ap.add_argument("--plasticc-dir", default="data/plasticc")
+    ap.add_argument("--models-dir", default="models")
     ap.add_argument("--extra-qwen3-8b", default="")
-    ap.add_argument("--cache-dir", default="/root/autodl-tmp/LUSTRE/data/cache")
-    ap.add_argument("--results-dir", default="/root/autodl-tmp/LUSTRE/results")
+    ap.add_argument("--cache-dir", default="data/cache")
+    ap.add_argument("--results-dir", default="results")
     ap.add_argument("--primary-backbone", default="Qwen2.5-1.5B-Instruct")
     ap.add_argument("--benchmarks", default="ztf_bts,ztf_bts_lc,plasticc_ddf,plasticc_wfd")
     ap.add_argument("--seeds", default="42,1042,2042")

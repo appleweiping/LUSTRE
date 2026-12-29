@@ -1,4 +1,4 @@
-"""Comprehensive CPU unit tests verifying all Stage-1 and Stage-2 audit fixes."""
+"""Comprehensive CPU unit tests verifying causal preprocessing, PIPT, HLA, PRV, and DCTC."""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def test_causal_recompute_colors_and_prompt_missingness_sync() -> None:
     p1 = serialize_transient_for_llm(full_c, summ, ctx_d, include_causal_summary=True)
     assert "host_offset_arcsec=1.200" in p0
 
-    # Verify Stage-2 Fix #1: dropping context blocks strips plain-text External Context from prompts!
+    # Verify causal context synchronization: dropping context blocks strips plain-text External Context from prompts!
     b_tiny = TransientDatasetBundle(
         name="tiny", horizon_days=100.0, classes=ZTF_CLASSES,
         coarse_classes=("E", "N", "G"), class_to_coarse=[ZTF_CLASS_TO_COARSE[c] for c in ZTF_CLASSES],
@@ -107,7 +107,7 @@ def test_validator_rejects_boilerplate_and_catches_pitfalls_a_and_c() -> None:
         "rise=2.5d, decline=0.18 mag/d). Committed as thermonuclear supernova.\nFinal Class: SN Ia"
     )
     assert prv.validate(bad_cv, summ, ctx_c).passed is False
-    # Stage-3 Audit Fix check: "multi-band" must NOT trigger false-positive "i-band" hallucination when i-band is absent!
+    # Regression check: "multi-band" must NOT trigger false-positive "i-band" hallucination when i-band is absent!
     multiband_ia = (
         "Observations record 10 detections in [g,r] spanning 12.0 days (median SNR=14.5, g-r=-0.12 mag, "
         "rise=2.5d, decline=0.18 mag/d), supporting multi-band thermonuclear SN Ia evolution.\nFinal Class: SN Ia"
@@ -140,7 +140,7 @@ def test_hla_exact_balanced_posterior_and_pipt_eval_batch_invariance() -> None:
         hierarchy=hier, class_names=ZTF_CLASSES, backbone_mode="standalone_transformer",
     )
 
-    # Stage-2 Fix #2 check: when coarse & fine weights/biases are zero and log_pi=0 (or equal raw likelihoods),
+    # Regression check: when coarse & fine weights/biases are zero and log_pi=0 (or equal raw likelihoods),
     # let's verify exact uniform [1/6..1/6] when ell_y_raw == -tau * log_pi_y_g and ell_g == 0!
     with torch.no_grad():
         model.hla_head.coarse_proj.weight.zero_()
@@ -156,7 +156,7 @@ def test_hla_exact_balanced_posterior_and_pipt_eval_batch_invariance() -> None:
         zero_out = model.hla_head(torch.zeros((2, 384)))
         assert np.allclose(zero_out["probs"].numpy(), np.full((2, 6), 1.0 / 6.0), atol=1e-6)
 
-    # Stage-2 Fix #3 check: train 1 step to populate EMA cross-cov, then verify B=1 == B=16 at eval()!
+    # Regression check: train 1 step to populate EMA cross-cov, then verify B=1 == B=16 at eval()!
     model.train()
     hla_tr, _, cov_loss = model.forward_decision(
         torch.from_numpy(seq_x), torch.from_numpy(seq_mask),

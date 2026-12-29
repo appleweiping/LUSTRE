@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Complete diagnostic benchmark across all 31 off-the-shelf open-LLM and rendered-plot VLM configurations on ZTF-BTS ($1{,}575$ test + $53$ OOD alerts; matched $\texttt{max\_len}=960$ across ID and OOD for 6-shot CoT).}
+\caption{Complete diagnostic benchmark across all 31 off-the-shelf open-LLM and rendered-plot VLM configurations on ZTF-BTS ($1{,}575$ test + $53$ OOD alerts; matched $\texttt{max\_len}=960$ across ID and OOD for 6-shot CoT; \textbf{bold} best, \underline{underline} runner-up).}
 \label{tab:app_s1_full}
 \scriptsize
 \begin{tabular}{llccccc}
@@ -14,13 +14,13 @@ Backbone & Evaluation Mode & Macro-F1$\uparrow$ & Bal.\ Acc.$\uparrow$ & Rare-F1
 
 \texttt{Llama-3.2-1B} & \texttt{zero\_shot\_summary} & 0.1172 & 0.1789 & 0.0171 & 0.3254 & 0.0749 \\
 
-\texttt{Llama-3.2-3B} & \texttt{few\_shot\_cot} & 0.0351 & 0.1663 & 0.0318 & 0.4271 & 0.1333 \\
+\texttt{Llama-3.2-3B} & \texttt{few\_shot\_cot} & 0.0351 & 0.1663 & \underline{0.0318} & 0.4271 & 0.1333 \\
 
 \texttt{Llama-3.2-3B} & \texttt{zero\_shot\_raw} & 0.1138 & 0.1268 & 0.0127 & 0.2145 & 0.0781 \\
 
 \texttt{Llama-3.2-3B} & \texttt{zero\_shot\_summary} & 0.1083 & 0.1837 & 0.0287 & 0.3472 & 0.0921 \\
 
-\texttt{Qwen2.5-0.5B} & \texttt{few\_shot\_cot} & 0.0575 & 0.2219 & \textbf{0.0625} & 0.4968 & 0.3371 \\
+\texttt{Qwen2.5-0.5B} & \texttt{few\_shot\_cot} & 0.0575 & \underline{0.2219} & \textbf{0.0625} & 0.4968 & 0.3371 \\
 
 \texttt{Qwen2.5-0.5B} & \texttt{zero\_shot\_raw} & 0.0688 & 0.1277 & 0.0120 & 0.3736 & 0.0305 \\
 
@@ -38,7 +38,7 @@ Backbone & Evaluation Mode & Macro-F1$\uparrow$ & Bal.\ Acc.$\uparrow$ & Rare-F1
 
 \texttt{Qwen2.5-3B} & \texttt{zero\_shot\_summary} & 0.0927 & 0.1633 & 0.0156 & 0.3400 & 0.0286 \\
 
-\texttt{Qwen2.5-7B} & \texttt{few\_shot\_cot} & 0.1791 & 0.1804 & 0.0135 & 0.3738 & 0.5441 \\
+\texttt{Qwen2.5-7B} & \texttt{few\_shot\_cot} & \underline{0.1791} & 0.1804 & 0.0135 & 0.3738 & 0.5441 \\
 
 \texttt{Qwen2.5-7B} & \texttt{zero\_shot\_raw} & 0.0955 & 0.1965 & 0.0195 & 0.3811 & 0.0102 \\
 
@@ -52,7 +52,7 @@ Backbone & Evaluation Mode & Macro-F1$\uparrow$ & Bal.\ Acc.$\uparrow$ & Rare-F1
 
 \texttt{Qwen3-0.6B} & \texttt{zero\_shot\_summary} & 0.0587 & 0.1604 & 0.0144 & 0.4081 & 0.0171 \\
 
-\texttt{Qwen3-1.7B} & \texttt{few\_shot\_cot} & 0.0093 & 0.1056 & 0.0083 & 0.4901 & 0.8451 \\
+\texttt{Qwen3-1.7B} & \texttt{few\_shot\_cot} & 0.0093 & 0.1056 & 0.0083 & 0.4901 & \underline{0.8451} \\
 
 \texttt{Qwen3-1.7B} & \texttt{zero\_shot\_raw} & 0.1195 & 0.1364 & 0.0074 & 0.3429 & 0.0140 \\
 
@@ -66,7 +66,7 @@ Backbone & Evaluation Mode & Macro-F1$\uparrow$ & Bal.\ Acc.$\uparrow$ & Rare-F1
 
 \texttt{Qwen3-VL-2B} & \texttt{rendered\_plot} & 0.1350 & 0.1654 & 0.0000 & 0.4584 & 0.2984 \\
 
-\texttt{Qwen3-VL-4B} & \texttt{rendered\_plot} & 0.1350 & 0.1662 & 0.0000 & 0.6635 & 0.2540 \\
+\texttt{Qwen3-VL-4B} & \texttt{rendered\_plot} & 0.1350 & 0.1662 & 0.0000 & \underline{0.6635} & 0.2540 \\
 
 \texttt{Qwen3-VL-8B} & \texttt{rendered\_plot} & 0.1370 & 0.1663 & 0.0000 & 0.4115 & 0.0165 \\
 
@@ -74,9 +74,10 @@ Backbone & Evaluation Mode & Macro-F1$\uparrow$ & Bal.\ Acc.$\uparrow$ & Rare-F1
 \end{tabular}
 \end{table*}
 
+\ifdefined\kddpromotedtables\else
 \begin{table*}[t]
 \centering
-\caption{Open-LLM grounding and Mode~(i) unanchored physical rule verification (PVPR-Strict) on ZTF-BTS ($N=10{,}550$). Every generative open-LLM baseline is evaluated across identical classification, conformal, OOD, and physical rule consistency axes.}
+\caption{Open-LLM grounding and Mode~(i) unanchored physical rule verification (PVPR-Strict) on ZTF-BTS ($N=10{,}550$; three-run primary means at $1.5\text{B}$ and controlled single-run scaling at $4\text{B}$/$7\text{B}$).}
 \label{tab:app_openllm}
 \small
 \begin{tabular}{lccccc}
@@ -90,15 +91,16 @@ Generative Open-LLM Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & WSCC$\upar
 
 \textsc{FLARE}$\to$OpenLLM (\textsc{K4}, 1.5B) & 0.8200 & 0.6467 & \textbf{0.9289} & 0.6405 & 0.0032 \\
 
-\textbf{\textsc{LUSTRE} (\texttt{Qwen2.5-1.5B})} & 0.8180 & 0.6667 & 0.9267 & 0.8486 & \textbf{0.9532} \\
+\textbf{\textsc{LUSTRE} (\texttt{Qwen2.5-1.5B})} & 0.8180 & 0.6667 & \underline{0.9267} & \underline{0.8486} & \textbf{0.9532} \\
 
-\textbf{\textsc{LUSTRE} (\texttt{Qwen3-4B})} & 0.8427 & 0.7249 & 0.9049 & 0.8340 & 0.9448 \\
+\textbf{\textsc{LUSTRE} (\texttt{Qwen3-4B})} & \underline{0.8427} & \underline{0.7249} & 0.9049 & 0.8340 & 0.9448 \\
 
-\textbf{\textsc{LUSTRE} (\texttt{Qwen2.5-7B})} & \textbf{0.8496} & \textbf{0.7399} & 0.9229 & \textbf{0.8556} & 0.9479 \\
+\textbf{\textsc{LUSTRE} (\texttt{Qwen2.5-7B})} & \textbf{0.8496} & \textbf{0.7399} & 0.9229 & \textbf{0.8556} & \underline{0.9479} \\
 
 \bottomrule
 \end{tabular}
 \end{table*}
+\fi
 
 \begin{table*}[t]
 \centering
@@ -116,9 +118,9 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & ECE$\downarrow$ & WCC$\uparrow
 
 \textsc{FLARE} & 0.8204$\pm$0.0083 & 0.6568 & 0.0157 & 0.8880 & 0.8955 & 1.29 & 0.8039$\pm$0.0059 & 1.0000 \\
 
-\textsc{FLARE-Parquet160} & \textbf{0.8370$\pm$0.0113} & 0.6938 & \textbf{0.0124} & 0.8947 & 0.9125 & 1.15 & 0.7869$\pm$0.0026 & 1.0000 \\
+\textsc{FLARE-Parquet160} & \textbf{0.8370$\pm$0.0113} & \underline{0.6938} & \textbf{0.0124} & 0.8947 & 0.9125 & 1.15 & 0.7869$\pm$0.0026 & 1.0000 \\
 
-\textsc{ATAT} & 0.8204$\pm$0.0223 & 0.6835 & 0.0366 & 0.6528 & 0.9003 & 1.01 & 0.7265$\pm$0.0257 & 0.3384 \\
+\textsc{ATAT} & 0.8204$\pm$0.0223 & 0.6835 & 0.0366 & 0.6528 & 0.9003 & \underline{1.01} & 0.7265$\pm$0.0257 & 0.3384 \\
 
 \textsc{ATAT+LA} & 0.8347$\pm$0.0218 & \textbf{0.6946} & 0.0355 & 0.8950 & 0.9032 & 1.49 & 0.7065$\pm$0.0348 & 0.5644 \\
 
@@ -128,7 +130,7 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & ECE$\downarrow$ & WCC$\uparrow
 
 \textsc{ORACLE-GRU} & 0.8280$\pm$0.0158 & 0.6742 & 0.0217 & 0.6910 & 0.8920 & \textbf{1.00} & 0.7683$\pm$0.0402 & 1.0000 \\
 
-\textsc{ORACLE-GRU+LA} & 0.8352$\pm$0.0256 & 0.6724 & 0.0292 & 0.8877 & 0.8906 & 1.24 & 0.7802$\pm$0.0662 & 0.6864 \\
+\textsc{ORACLE-GRU+LA} & \underline{0.8352$\pm$0.0256} & 0.6724 & 0.0292 & 0.8877 & 0.8906 & 1.24 & 0.7802$\pm$0.0662 & 0.6864 \\
 
 \textsc{PatchTST} & 0.7919$\pm$0.0070 & 0.6256 & 0.0411 & 0.6500 & 0.8758 & 1.05 & 0.7070$\pm$0.0372 & 1.0000 \\
 
@@ -138,7 +140,7 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & ECE$\downarrow$ & WCC$\uparrow
 
 \textsc{MOMENT+LA} & 0.7053$\pm$0.0253 & 0.4812 & 0.0374 & 0.8436 & 0.8912 & 1.73 & 0.7339$\pm$0.0303 & 0.8055 \\
 
-\textsc{Chronos-Bolt} & 0.7867$\pm$0.0117 & 0.5862 & 0.0366 & 0.6000 & 0.8646 & 1.01 & 0.7086$\pm$0.0120 & 1.0000 \\
+\textsc{Chronos-Bolt} & 0.7867$\pm$0.0117 & 0.5862 & 0.0366 & 0.6000 & 0.8646 & \underline{1.01} & 0.7086$\pm$0.0120 & 1.0000 \\
 
 \textsc{Chronos-Bolt+LA} & 0.7927$\pm$0.0087 & 0.6087 & 0.0395 & 0.8539 & 0.8895 & 1.41 & 0.6477$\pm$0.0254 & 1.0000 \\
 
@@ -154,15 +156,15 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & ECE$\downarrow$ & WCC$\uparrow
 
 \textsc{ATAT+HLA+DCTC} (\textsc{K1}) & 0.8137$\pm$0.0057 & 0.6590 & 0.0310 & 0.8982 & 0.9032 & 2.15 & 0.7287$\pm$0.0115 & 1.0000 \\
 
-\textsc{PIPT}+Standalone TF (\textsc{K2}) & 0.7121$\pm$0.0052 & 0.4080 & 0.0338 & 0.9117 & 0.9177 & 2.25 & 0.8271$\pm$0.0119 & 0.0266 \\
+\textsc{PIPT}+Standalone TF (\textsc{K2}) & 0.7121$\pm$0.0052 & 0.4080 & 0.0338 & 0.9117 & 0.9177 & 2.25 & \underline{0.8271$\pm$0.0119} & 0.0266 \\
 
-\textsc{LUSTRE} Frozen-LLM (\textsc{K3a}) & 0.7954$\pm$0.0165 & 0.6183 & 0.0168 & \textbf{0.9212} & 0.9267 & 1.49 & 0.8232$\pm$0.0218 & 0.9212 \\
+\textsc{LUSTRE} Frozen-LLM (\textsc{K3a}) & 0.7954$\pm$0.0165 & 0.6183 & 0.0168 & \textbf{0.9212} & \underline{0.9267} & 1.49 & 0.8232$\pm$0.0218 & 0.9212 \\
 
-\textsc{LUSTRE} Random-LLM (\textsc{K3b}) & 0.8136$\pm$0.0087 & 0.6564 & 0.0206 & 0.9125 & 0.9246 & 1.34 & 0.8107$\pm$0.0195 & 1.0000 \\
+\textsc{LUSTRE} Random-LLM (\textsc{K3b}) & 0.8136$\pm$0.0087 & 0.6564 & 0.0206 & \underline{0.9125} & 0.9246 & 1.34 & 0.8107$\pm$0.0195 & 1.0000 \\
 
 \textsc{FLARE}$\to$OpenLLM (\textsc{K4}) & 0.8200$\pm$0.0000 & 0.6467 & 0.0897 & 0.9002 & \textbf{0.9289} & 3.61 & 0.6405$\pm$0.0548 & 1.0000 \\
 
-\textbf{\textsc{LUSTRE} (Ours)} & 0.8180$\pm$0.0212 & 0.6667 & 0.0131 & 0.9076 & 0.9267 & 1.41 & \textbf{0.8486$\pm$0.0140} & --- \\
+\textbf{\textsc{LUSTRE} (Ours)} & 0.8180$\pm$0.0212 & 0.6667 & \underline{0.0131} & 0.9076 & \underline{0.9267} & 1.41 & \textbf{0.8486$\pm$0.0140} & --- \\
 
 \bottomrule
 \end{tabular}%
@@ -181,11 +183,11 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & ECE$\downarrow$ & WCC$\uparrow
 
 \textsc{ALeRCE-BRF} & 0.6008$\pm$0.0035 & 0.4336 & 0.2591 & 0.7500 & 0.9060 & 1.32 & 0.5606$\pm$0.0034 & 0.2924 \\
 
-\textsc{Superphot+} & 0.6522$\pm$0.0019 & 0.4315 & 0.0169 & 0.4583 & 0.9020 & 1.10 & 0.6343$\pm$0.0022 & 1.0000 \\
+\textsc{Superphot+} & 0.6522$\pm$0.0019 & 0.4315 & \underline{0.0169} & 0.4583 & 0.9020 & 1.10 & 0.6343$\pm$0.0022 & 1.0000 \\
 
 \textsc{FLARE} & 0.6574$\pm$0.0142 & 0.3724 & 0.0199 & 0.8684 & 0.9164 & 2.46 & 0.7577$\pm$0.0060 & 1.0000 \\
 
-\textsc{ATAT} & 0.6292$\pm$0.0145 & 0.3826 & 0.0404 & 0.4306 & 0.8946 & 1.08 & 0.7063$\pm$0.0472 & 1.0000 \\
+\textsc{ATAT} & 0.6292$\pm$0.0145 & 0.3826 & 0.0404 & 0.4306 & 0.8946 & \underline{1.08} & 0.7063$\pm$0.0472 & 1.0000 \\
 
 \textsc{ATAT+LA} & 0.6390$\pm$0.0172 & 0.3818 & 0.0500 & 0.8509 & 0.9124 & 1.86 & 0.6459$\pm$0.0343 & 1.0000 \\
 
@@ -193,9 +195,9 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & ECE$\downarrow$ & WCC$\uparrow
 
 \textsc{AppleCiDEr-PT+LA} & 0.1351$\pm$0.0000 & 0.0000 & 0.1941 & 0.8907 & 0.9244 & 5.43 & 0.4534$\pm$0.0532 & $<10^{-4}$ \\
 
-\textsc{ORACLE-GRU} & 0.6835$\pm$0.0139 & \textbf{0.4712} & \textbf{0.0163} & 0.4861 & 0.9052 & \textbf{1.07} & 0.7865$\pm$0.0022 & 1.0000 \\
+\textsc{ORACLE-GRU} & 0.6835$\pm$0.0139 & \textbf{0.4712} & \textbf{0.0163} & 0.4861 & 0.9052 & \textbf{1.07} & \underline{0.7865$\pm$0.0022} & 1.0000 \\
 
-\textsc{ORACLE-GRU+LA} & 0.6840$\pm$0.0035 & 0.4274 & 0.0222 & 0.8913 & 0.9078 & 2.23 & 0.7802$\pm$0.0100 & 1.0000 \\
+\textsc{ORACLE-GRU+LA} & \underline{0.6840$\pm$0.0035} & 0.4274 & 0.0222 & 0.8913 & 0.9078 & 2.23 & 0.7802$\pm$0.0100 & 1.0000 \\
 
 \textsc{PatchTST} & 0.6093$\pm$0.0348 & 0.3515 & 0.0892 & 0.2917 & 0.8956 & 1.13 & 0.7317$\pm$0.0173 & 1.0000 \\
 
@@ -205,9 +207,9 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & ECE$\downarrow$ & WCC$\uparrow
 
 \textsc{MOMENT+LA} & 0.4945$\pm$0.0108 & 0.2715 & 0.1561 & 0.8804 & 0.8891 & 3.71 & 0.6780$\pm$0.0315 & 0.1746 \\
 
-\textsc{Chronos-Bolt} & 0.6727$\pm$0.0231 & 0.4262 & 0.0217 & 0.5611 & 0.9022 & 1.08 & 0.6469$\pm$0.0834 & 1.0000 \\
+\textsc{Chronos-Bolt} & 0.6727$\pm$0.0231 & 0.4262 & 0.0217 & 0.5611 & 0.9022 & \underline{1.08} & 0.6469$\pm$0.0834 & 1.0000 \\
 
-\textsc{Chronos-Bolt+LA} & \textbf{0.6932$\pm$0.0121} & 0.4709 & 0.0199 & 0.8869 & 0.9103 & 2.21 & 0.6040$\pm$0.0425 & 1.0000 \\
+\textsc{Chronos-Bolt+LA} & \textbf{0.6932$\pm$0.0121} & \underline{0.4709} & 0.0199 & 0.8869 & 0.9103 & 2.21 & 0.6040$\pm$0.0425 & 1.0000 \\
 
 \textsc{Time-LLM} & 0.4355$\pm$0.0347 & 0.0962 & 0.0498 & 0.1222 & 0.8910 & 1.44 & 0.6070$\pm$0.0322 & $<10^{-4}$ \\
 
@@ -223,9 +225,9 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & ECE$\downarrow$ & WCC$\uparrow
 
 \textsc{PIPT}+Standalone TF (\textsc{K2}) & 0.5779$\pm$0.0278 & 0.2845 & 0.0475 & 0.8772 & 0.9424 & 2.85 & 0.7536$\pm$0.0356 & 0.1197 \\
 
-\textsc{LUSTRE} Frozen-LLM (\textsc{K3a}) & 0.6642$\pm$0.0063 & 0.4026 & 0.0255 & 0.8947 & 0.9522 & 2.52 & \textbf{0.7875$\pm$0.0213} & 1.0000 \\
+\textsc{LUSTRE} Frozen-LLM (\textsc{K3a}) & 0.6642$\pm$0.0063 & 0.4026 & 0.0255 & \underline{0.8947} & 0.9522 & 2.52 & \textbf{0.7875$\pm$0.0213} & 1.0000 \\
 
-\textsc{LUSTRE} Random-LLM (\textsc{K3b}) & 0.6604$\pm$0.0087 & 0.3824 & 0.0195 & 0.8772 & 0.9530 & 2.77 & 0.7493$\pm$0.0037 & 1.0000 \\
+\textsc{LUSTRE} Random-LLM (\textsc{K3b}) & 0.6604$\pm$0.0087 & 0.3824 & 0.0195 & 0.8772 & \underline{0.9530} & 2.77 & 0.7493$\pm$0.0037 & 1.0000 \\
 
 \textsc{FLARE}$\to$OpenLLM (\textsc{K4}) & 0.6678$\pm$0.0048 & 0.3992 & 0.1227 & 0.8709 & 0.9509 & 3.60 & 0.5514$\pm$0.1235 & 1.0000 \\
 
@@ -260,19 +262,19 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & wLogLoss$\downarrow$ & ECE$\do
 
 \textsc{AppleCiDEr-PT+LA} & 0.6005$\pm$0.2260 & 0.4515 & 1.06$\pm$0.48 & 0.0951 & 0.5303 & 0.8617 & 2.54 & 0.7461$\pm$0.0569 & 1.0000 \\
 
-\textsc{ORACLE-GRU} & \textbf{0.8228$\pm$0.0021} & 0.6488 & 0.49$\pm$0.01 & 0.0154 & 0.5185 & \textbf{0.9491} & \textbf{1.00} & 0.7661$\pm$0.0181 & 1.0000 \\
+\textsc{ORACLE-GRU} & \textbf{0.8228$\pm$0.0021} & 0.6488 & \underline{0.49$\pm$0.01} & 0.0154 & 0.5185 & \textbf{0.9491} & \textbf{1.00} & 0.7661$\pm$0.0181 & 1.0000 \\
 
-\textsc{ORACLE-GRU+LA} & 0.8199$\pm$0.0199 & 0.6728 & \textbf{0.45$\pm$0.06} & 0.0115 & \textbf{0.5556} & 0.8888 & 1.20 & 0.7258$\pm$0.0173 & 1.0000 \\
+\textsc{ORACLE-GRU+LA} & \underline{0.8199$\pm$0.0199} & 0.6728 & \textbf{0.45$\pm$0.06} & 0.0115 & \textbf{0.5556} & 0.8888 & 1.20 & 0.7258$\pm$0.0173 & 1.0000 \\
 
-\textsc{PatchTST} & 0.6286$\pm$0.0058 & 0.4915 & 1.72$\pm$0.41 & 0.0375 & 0.0000 & 0.8937 & 1.01 & 0.7153$\pm$0.0281 & 1.0000 \\
+\textsc{PatchTST} & 0.6286$\pm$0.0058 & 0.4915 & 1.72$\pm$0.41 & 0.0375 & 0.0000 & 0.8937 & \underline{1.01} & 0.7153$\pm$0.0281 & 1.0000 \\
 
-\textsc{PatchTST+LA} & 0.6887$\pm$0.0306 & 0.4700 & 1.05$\pm$0.23 & 0.0371 & 0.5536 & 0.9096 & 1.49 & 0.6845$\pm$0.0318 & 1.0000 \\
+\textsc{PatchTST+LA} & 0.6887$\pm$0.0306 & 0.4700 & 1.05$\pm$0.23 & 0.0371 & \underline{0.5536} & 0.9096 & 1.49 & 0.6845$\pm$0.0318 & 1.0000 \\
 
 \textsc{MOMENT} & 0.5309$\pm$0.0223 & 0.4495 & 2.44$\pm$0.33 & 0.0395 & 0.0000 & 0.8472 & 1.04 & 0.6637$\pm$0.0163 & 0.2256 \\
 
 \textsc{MOMENT+LA} & 0.5279$\pm$0.0085 & 0.4316 & 1.76$\pm$0.09 & 0.0489 & 0.0000 & 0.7361 & 1.81 & 0.7149$\pm$0.0544 & 0.0360 \\
 
-\textsc{Chronos-Bolt} & 0.6266$\pm$0.0040 & 0.6105 & 1.18$\pm$0.14 & 0.0166 & 0.0000 & 0.8611 & \textbf{1.00} & 0.8492$\pm$0.0121 & 1.0000 \\
+\textsc{Chronos-Bolt} & 0.6266$\pm$0.0040 & 0.6105 & 1.18$\pm$0.14 & 0.0166 & 0.0000 & 0.8611 & \textbf{1.00} & \underline{0.8492$\pm$0.0121} & 1.0000 \\
 
 \textsc{Chronos-Bolt+LA} & 0.6227$\pm$0.0117 & 0.6158 & 0.80$\pm$0.12 & \textbf{0.0100} & 0.0000 & 0.8972 & 1.60 & 0.8210$\pm$0.0081 & 0.0374 \\
 
@@ -286,9 +288,9 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & wLogLoss$\downarrow$ & ECE$\do
 
 \textsc{PIPT}+Standalone TF (\textsc{K2}) & 0.5221$\pm$0.0670 & 0.3643 & 1.37$\pm$0.28 & 0.0575 & 0.0000 & 0.8750 & 3.70 & 0.8305$\pm$0.0363 & $<10^{-4}$ \\
 
-\textsc{LUSTRE} Frozen-LLM (\textsc{K3a}) & 0.6529$\pm$0.0209 & 0.6906 & 1.95$\pm$0.55 & 0.0290 & 0.2593 & 0.8956 & 1.33 & 0.8075$\pm$0.0377 & 1.0000 \\
+\textsc{LUSTRE} Frozen-LLM (\textsc{K3a}) & 0.6529$\pm$0.0209 & \underline{0.6906} & 1.95$\pm$0.55 & 0.0290 & 0.2593 & 0.8956 & 1.33 & 0.8075$\pm$0.0377 & 1.0000 \\
 
-\textsc{LUSTRE} Random-LLM (\textsc{K3b}) & 0.6790$\pm$0.0520 & \textbf{0.6928} & 1.21$\pm$0.15 & 0.0111 & 0.4259 & 0.9242 & 1.97 & 0.8401$\pm$0.0122 & 1.0000 \\
+\textsc{LUSTRE} Random-LLM (\textsc{K3b}) & 0.6790$\pm$0.0520 & \textbf{0.6928} & 1.21$\pm$0.15 & \underline{0.0111} & 0.4259 & \underline{0.9242} & 1.97 & 0.8401$\pm$0.0122 & 1.0000 \\
 
 \textbf{\textsc{LUSTRE} (Ours)} & 0.7641$\pm$0.0232 & 0.6682 & 0.74$\pm$0.18 & 0.0132 & 0.4815 & 0.9093 & 1.33 & 0.8261$\pm$0.0099 & --- \\
 
@@ -309,7 +311,7 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & wLogLoss$\downarrow$ & ECE$\do
 
 \textsc{ALeRCE-BRF} & 0.4636$\pm$0.0155 & 0.2847 & 1.29$\pm$0.01 & 0.2393 & 0.3731 & 0.7583 & 2.11 & 0.5264$\pm$0.0108 & 0.0014 \\
 
-\textsc{Superphot+} & 0.5050$\pm$0.0026 & 0.3172 & 1.63$\pm$0.04 & 0.0920 & 0.0706 & 0.7781 & 1.29 & 0.5590$\pm$0.0032 & 0.0324 \\
+\textsc{Superphot+} & 0.5050$\pm$0.0026 & 0.3172 & 1.63$\pm$0.04 & 0.0920 & 0.0706 & 0.7781 & \underline{1.29} & 0.5590$\pm$0.0032 & 0.0324 \\
 
 \textsc{FLARE} & 0.4846$\pm$0.0035 & 0.3202 & 1.77$\pm$0.03 & 0.0787 & 0.5208 & 0.8171 & 3.21 & \textbf{0.7176$\pm$0.0015} & 0.0066 \\
 
@@ -321,9 +323,9 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & wLogLoss$\downarrow$ & ECE$\do
 
 \textsc{AppleCiDEr-PT+LA} & 0.3520$\pm$0.1815 & 0.2745 & 1.50$\pm$0.40 & 0.1001 & 0.5716 & \textbf{0.8921} & 4.38 & 0.5173$\pm$0.0226 & 1.0000 \\
 
-\textsc{ORACLE-GRU} & 0.5376$\pm$0.0102 & 0.4005 & 1.03$\pm$0.03 & \textbf{0.0319} & 0.3695 & 0.8112 & 1.58 & 0.6603$\pm$0.0458 & 1.0000 \\
+\textsc{ORACLE-GRU} & 0.5376$\pm$0.0102 & \underline{0.4005} & \underline{1.03$\pm$0.03} & \textbf{0.0319} & 0.3695 & 0.8112 & 1.58 & 0.6603$\pm$0.0458 & 1.0000 \\
 
-\textsc{ORACLE-GRU+LA} & 0.4851$\pm$0.0166 & 0.3650 & \textbf{0.99$\pm$0.07} & 0.0411 & 0.5031 & 0.8242 & 2.27 & 0.6725$\pm$0.0504 & 0.0014 \\
+\textsc{ORACLE-GRU+LA} & 0.4851$\pm$0.0166 & 0.3650 & \textbf{0.99$\pm$0.07} & \underline{0.0411} & 0.5031 & 0.8242 & 2.27 & 0.6725$\pm$0.0504 & 0.0014 \\
 
 \textsc{PatchTST} & 0.3490$\pm$0.0139 & 0.2253 & 3.36$\pm$0.35 & 0.3498 & 0.2598 & 0.7573 & 2.19 & 0.5732$\pm$0.0194 & $<10^{-4}$ \\
 
@@ -341,23 +343,24 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & wLogLoss$\downarrow$ & ECE$\do
 
 \textsc{Time-LLM+LA} & 0.0829$\pm$0.0270 & 0.0404 & 2.74$\pm$0.11 & 0.0490 & 0.0000 & 0.7283 & 6.87 & 0.4806$\pm$0.0218 & $<10^{-4}$ \\
 
-\textsc{FLARE+HLA+DCTC} (\textsc{K1}) & 0.4794$\pm$0.0106 & 0.3100 & 2.20$\pm$0.32 & 0.1172 & 0.5256 & 0.8767 & 4.40 & 0.6732$\pm$0.0125 & 0.0360 \\
+\textsc{FLARE+HLA+DCTC} (\textsc{K1}) & 0.4794$\pm$0.0106 & 0.3100 & 2.20$\pm$0.32 & 0.1172 & 0.5256 & 0.8767 & 4.40 & \underline{0.6732$\pm$0.0125} & 0.0360 \\
 
-\textsc{ATAT+HLA+DCTC} (\textsc{K1}) & 0.4728$\pm$0.0156 & 0.3275 & 1.94$\pm$0.16 & 0.2134 & 0.6977 & 0.8375 & 4.50 & 0.5837$\pm$0.0159 & 0.0014 \\
+\textsc{ATAT+HLA+DCTC} (\textsc{K1}) & 0.4728$\pm$0.0156 & 0.3275 & 1.94$\pm$0.16 & 0.2134 & \underline{0.6977} & 0.8375 & 4.50 & 0.5837$\pm$0.0159 & 0.0014 \\
 
-\textsc{PIPT}+Standalone TF (\textsc{K2}) & 0.5075$\pm$0.0146 & 0.3702 & 1.70$\pm$0.30 & 0.1552 & \textbf{0.7101} & 0.8804 & 4.57 & 0.5273$\pm$0.0315 & 0.0070 \\
+\textsc{PIPT}+Standalone TF (\textsc{K2}) & 0.5075$\pm$0.0146 & 0.3702 & 1.70$\pm$0.30 & 0.1552 & \textbf{0.7101} & \underline{0.8804} & 4.57 & 0.5273$\pm$0.0315 & 0.0070 \\
 
 \textsc{LUSTRE} Frozen-LLM (\textsc{K3a}) & 0.5376$\pm$0.0177 & 0.3821 & 1.13$\pm$0.04 & 0.0421 & 0.6382 & 0.8761 & 3.41 & 0.6287$\pm$0.0243 & 1.0000 \\
 
 \textsc{LUSTRE} Random-LLM (\textsc{K3b}) & 0.5340$\pm$0.0180 & 0.3791 & 1.18$\pm$0.04 & 0.0966 & 0.6490 & 0.8645 & 3.21 & 0.6264$\pm$0.0360 & 1.0000 \\
 
-\textbf{\textsc{LUSTRE} (Ours)} & 0.5395$\pm$0.0036 & 0.3732 & 1.19$\pm$0.04 & 0.0806 & 0.6753 & 0.8694 & 3.25 & 0.6564$\pm$0.0241 & --- \\
+\textbf{\textsc{LUSTRE} (Ours)} & \underline{0.5395$\pm$0.0036} & 0.3732 & 1.19$\pm$0.04 & 0.0806 & 0.6753 & 0.8694 & 3.25 & 0.6564$\pm$0.0241 & --- \\
 
 \bottomrule
 \end{tabular}%
 }
 \end{table*}
 
+\ifdefined\kddpromotedtables\else
 \begin{table*}[t]
 \centering
 \caption{Five-fold stratified out-of-fold cross-validation on ZTF-BTS ($N=10{,}497$ in-taxonomy + $53$ OOD; pooled OOF Macro-F1 difference \textsc{LUSTRE} $-$ \textsc{FLARE} $= -0.0200$, $95.00\%$ CI $[-0.0405, -0.0001]$, $p=0.0523$).}
@@ -368,20 +371,21 @@ Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & wLogLoss$\downarrow$ & ECE$\do
 Method & Macro-F1$\uparrow$ & Bal.\ Acc.$\uparrow$ & SLSN F1$\uparrow$ & TDE F1$\uparrow$ & OOD AUROC$\uparrow$ & Novel-16 AUROC$\uparrow$ \\
 \midrule
 
-\textsc{FLARE} & \textbf{0.8143$\pm$0.0273} & \textbf{0.8004$\pm$0.0348} & \textbf{0.5111$\pm$0.0318} & \textbf{0.7585$\pm$0.1052} & 0.8155$\pm$0.0031 & 0.7215$\pm$0.0119 \\
+\textsc{FLARE} & \textbf{0.8143$\pm$0.0273} & \textbf{0.8004$\pm$0.0348} & \textbf{0.5111$\pm$0.0318} & \textbf{0.7585$\pm$0.1052} & \underline{0.8155$\pm$0.0031} & \underline{0.7215$\pm$0.0119} \\
 
-\textsc{ATAT+LA} & 0.7779$\pm$0.0354 & 0.7987$\pm$0.0235 & 0.4774$\pm$0.0797 & 0.6394$\pm$0.1142 & 0.6765$\pm$0.0744 & 0.6473$\pm$0.1623 \\
+\textsc{ATAT+LA} & 0.7779$\pm$0.0354 & \underline{0.7987$\pm$0.0235} & 0.4774$\pm$0.0797 & 0.6394$\pm$0.1142 & 0.6765$\pm$0.0744 & 0.6473$\pm$0.1623 \\
 
-\textbf{\textsc{LUSTRE} (1.5B, Ours)} & 0.7961$\pm$0.0310 & 0.7947$\pm$0.0233 & 0.5043$\pm$0.0392 & 0.7131$\pm$0.1397 & \textbf{0.8579$\pm$0.0261} & \textbf{0.7331$\pm$0.0353} \\
+\textbf{\textsc{LUSTRE} (1.5B, Ours)} & \underline{0.7961$\pm$0.0310} & 0.7947$\pm$0.0233 & \underline{0.5043$\pm$0.0392} & \underline{0.7131$\pm$0.1397} & \textbf{0.8579$\pm$0.0261} & \textbf{0.7331$\pm$0.0353} \\
 
 \bottomrule
 \end{tabular}%
 }
 \end{table*}
+\fi
 
 \begin{table*}[t]
 \centering
-\caption{Open-LLM backbone scaling ($0.5\text{B--}7\text{B}$), Mode~(i) unanchored physical rule pass rate (PVPR-Strict), and single-GPU Tier-1/Tier-2 latency and peak memory profile on ZTF-BTS.}
+\caption{Controlled single-run open-LLM backbone scaling ($0.5\text{B--}7\text{B}$), Mode~(i) unanchored physical rule pass rate (PVPR-Strict), and single-GPU Tier-1/Tier-2 warm-cache latency and peak memory profile on ZTF-BTS.}
 \label{tab:app_s7}
 \resizebox{0.98\textwidth}{!}{%
 \begin{tabular}{lccccccccc}
@@ -389,9 +393,9 @@ Method & Macro-F1$\uparrow$ & Bal.\ Acc.$\uparrow$ & SLSN F1$\uparrow$ & TDE F1$
 Backbone & Params (M)$\downarrow$ & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & WSCC$\uparrow$ & OOD AUROC$\uparrow$ & PVPR-Strict$\uparrow$ & Tier-1 (ms)$\downarrow$ & Tier-2 (ms)$\downarrow$ & VRAM ($10^3$\,MB)$\downarrow$ \\
 \midrule
 
-\texttt{Qwen2.5-0.5B} & \textbf{6.89} & 0.8229 & 0.6806 & \textbf{0.9351} & 0.8425 & 0.7378 & \textbf{1.74} & 86.54 & \textbf{1.65} \\
+\texttt{Qwen2.5-0.5B} & \textbf{6.89} & 0.8229 & 0.6806 & \textbf{0.9351} & 0.8425 & 0.7378 & \textbf{1.74} & \underline{86.54} & \textbf{1.65} \\
 
-\texttt{Qwen3-0.6B} & 9.88 & 0.8064 & 0.6159 & 0.9254 & 0.8545 & 0.8990 & 4.18 & 107.47 & 1.83 \\
+\texttt{Qwen3-0.6B} & \underline{9.88} & 0.8064 & 0.6159 & \underline{0.9254} & 0.8545 & 0.8990 & \underline{4.18} & 107.47 & \underline{1.83} \\
 
 \texttt{Llama-3.2-1B} & 15.60 & 0.8164 & 0.6537 & 0.8920 & 0.8016 & 0.9422 & 4.25 & \textbf{63.71} & 2.34 \\
 
@@ -403,9 +407,9 @@ Backbone & Params (M)$\downarrow$ & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & WSC
 
 \texttt{Llama-3.2-3B} & 32.46 & 0.7730 & 0.5576 & 0.9152 & 0.8302 & 0.0000 & 9.18 & 114.26 & 3.46 \\
 
-\texttt{Qwen3-4B} & 29.01 & 0.8427 & 0.7249 & 0.9049 & 0.8340 & 0.9448 & 13.49 & 169.04 & 3.76 \\
+\texttt{Qwen3-4B} & 29.01 & \underline{0.8427} & \underline{0.7249} & 0.9049 & 0.8340 & 0.9448 & 13.49 & 169.04 & 3.76 \\
 
-\texttt{Qwen2.5-7B} & 40.50 & \textbf{0.8496} & \textbf{0.7399} & 0.9229 & 0.8556 & 0.9479 & 7.30 & 230.11 & 6.53 \\
+\texttt{Qwen2.5-7B} & 40.50 & \textbf{0.8496} & \textbf{0.7399} & 0.9229 & \underline{0.8556} & \underline{0.9479} & 7.30 & 230.11 & 6.53 \\
 
 \bottomrule
 \end{tabular}%

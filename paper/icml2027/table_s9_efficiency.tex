@@ -1,21 +1,21 @@
 \begin{table}[t]
 \centering
-\caption{Cross-backbone scaling ($0.5\text{B--}7\text{B}$), single-GPU Tier-1 inference latency (ms/alert), and peak VRAM ($10^3$\,MB) for \textsc{LUSTRE} on ZTF-BTS.}
+\caption{Controlled single-run open-LLM scaling ($0.5\text{B--}7\text{B}$), single-GPU Tier-1 latency (ms/alert), and peak VRAM ($10^3$\,MB) on ZTF-BTS.}
 \label{tab:s9_efficiency}
 \resizebox{0.99\columnwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-Open-LLM Backbone & Params (M) & Macro-F1$\uparrow$ & WSCC$\uparrow$ & OOD AUROC$\uparrow$ & ms/alert$\downarrow$ & $10^3$\,MB$\downarrow$ \\
+Open-LLM Backbone & Params (M)$\downarrow$ & Macro-F1$\uparrow$ & WSCC$\uparrow$ & OOD AUROC$\uparrow$ & ms/alert$\downarrow$ & $10^3$\,MB$\downarrow$ \\
 \midrule
-\texttt{Qwen2.5-0.5B} & 6.89 & 0.8229 & \textbf{0.9351} & 0.8425 & \textbf{1.74} & \textbf{1.65} \\
-\texttt{Qwen3-0.6B} & 9.88 & 0.8064 & 0.9254 & 0.8545 & 4.18 & 1.83 \\
+\texttt{Qwen2.5-0.5B} & \textbf{6.89} & 0.8229 & \textbf{0.9351} & 0.8425 & \textbf{1.74} & \textbf{1.65} \\
+\texttt{Qwen3-0.6B} & \underline{9.88} & 0.8064 & \underline{0.9254} & 0.8545 & \underline{4.18} & \underline{1.83} \\
 \texttt{Llama-3.2-1B} & 15.60 & 0.8164 & 0.8920 & 0.8016 & 4.25 & 2.34 \\
 \texttt{Qwen2.5-1.5B} & 12.58 & 0.8287 & 0.9100 & \textbf{0.8704} & 6.71 & 2.57 \\
 \texttt{Qwen3-1.7B} & 18.62 & 0.7902 & 0.8972 & 0.8527 & 7.07 & 2.97 \\
 \texttt{Qwen2.5-3B} & 19.57 & 0.8212 & 0.9224 & 0.8458 & 12.18 & 3.58 \\
 \texttt{Llama-3.2-3B} & 32.46 & 0.7730 & 0.9152 & 0.8302 & 9.18 & 3.46 \\
-\texttt{Qwen3-4B} & 29.01 & 0.8427 & 0.9049 & 0.8340 & 13.49 & 3.76 \\
-\texttt{Qwen2.5-7B} & 40.50 & \textbf{0.8496} & 0.9229 & 0.8556 & 7.30 & 6.53 \\
+\texttt{Qwen3-4B} & 29.01 & \underline{0.8427} & 0.9049 & 0.8340 & 13.49 & 3.76 \\
+\texttt{Qwen2.5-7B} & 40.50 & \textbf{0.8496} & 0.9229 & \underline{0.8556} & 7.30 & 6.53 \\
 \bottomrule
 \end{tabular}%
 }

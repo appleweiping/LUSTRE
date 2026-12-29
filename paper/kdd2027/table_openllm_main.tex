@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Generative open-LLM grounding and Mode~(i) unanchored rule verification (PVPR-Strict) on ZTF-BTS ($N=10{,}550$; three-run means at $1.5\text{B}$, single-run scaling at $4\text{B}$/$7\text{B}$).}
+\label{tab:app_openllm}
+\resizebox{0.99\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Generative Open-LLM Method & Macro-F1$\uparrow$ & Rare-F1$\uparrow$ & WSCC$\uparrow$ & OOD$\uparrow$ & PVPR-Strict$\uparrow$ \\
+\midrule
+\textsc{Text-QLoRA SFT} (1.5B) & 0.5388 & 0.1235 & 0.8775 & 0.5749 & 0.0000 \\
+\textsc{Text-QLoRA DPO} (1.5B) & 0.5450 & 0.1265 & 0.8877 & 0.6681 & 0.0000 \\
+\textsc{FLARE}$\to$OpenLLM (\textsc{K4}) & 0.8200 & 0.6467 & \textbf{0.9289} & 0.6405 & 0.0032 \\
+\textbf{\textsc{LUSTRE} (\texttt{Qwen2.5-1.5B})} & 0.8180 & 0.6667 & \underline{0.9267} & \underline{0.8486} & \textbf{0.9532} \\
+\textbf{\textsc{LUSTRE} (\texttt{Qwen3-4B})} & \underline{0.8427} & \underline{0.7249} & 0.9049 & 0.8340 & 0.9448 \\
+\textbf{\textsc{LUSTRE} (\texttt{Qwen2.5-7B})} & \textbf{0.8496} & \textbf{0.7399} & 0.9229 & \textbf{0.8556} & \underline{0.9479} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

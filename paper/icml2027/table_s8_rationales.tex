@@ -1,15 +1,15 @@
 \begin{table*}[t]
 \centering
-\caption{Authentic ZTF-BTS test-alert triage and \texttt{PhysicsResponseValidator} (PRV) outcomes in Mode~(ii) observed-header-anchored evaluation (\texttt{[Lead]} denotes the deterministic observed measurement header and italicized text denotes LLM-decoded continuation; corpus-wide PVPR-Strict $= 0.9949$, PVPR@Correct $= 0.8838$).}
+\caption{Authentic ZTF-BTS test-alert triage and \texttt{PhysicsResponseValidator} (PRV) outcomes in Mode~(ii) header-anchored evaluation (\texttt{[Lead]}: deterministic observed header; italics: LLM continuation; corpus PVPR-Strict $= 0.9949$, PVPR@Correct $= 0.8838$).}
 \label{tab:s8_rationales}
 \scriptsize
 \begin{tabular}{p{2.2cm}p{4.8cm}p{6.9cm}}
 \toprule
-Alert / True Regime & Off-the-Shelf Open-LLM or Silent Baseline & \textsc{LUSTRE} Tier-1 Triage \& Tier-2 Grounded Output \\
+Alert / True Regime & Off-the-Shelf Open-LLM or Non-Generative Baseline & \textsc{LUSTRE} Tier-1 Triage \& Tier-2 Grounded Output \\
 \midrule
 \texttt{ZTF21acjbedo} \newline True: \texttt{SN Ia} \newline ($M_{\mathrm{pseudo}}=-24.84$ photo-$z$ impostor) & Zero-Shot \texttt{Qwen2.5-1.5B}: \emph{``...observations cover a wide range of magnitudes from g to r bands... Magnitude Bands: g, r, g, g''} \newline PRV score $= 0.6375$ (\texttt{passed=False}, unparsable class) & Tier-1 $p(\text{SN Ia})=0.9241$, $90.00\%$ set $\{\text{SN Ia}, \text{SLSN}\}$. \newline \texttt{[Lead]} Observations record 21 detections in [g,r] spanning 32.9 days (median SNR=13.8, g-r=-0.10 mag, rise=9.0d, decline=0.055 mag/d). \emph{``These timescale and color measurements support single-peaked thermonuclear ejecta cooling trajectory consistent with SN Ia. Final Class: SN Ia''} (PRV score $= 1.0000$, \texttt{passed=True}) \\
 \midrule
-\texttt{ZTF18abcfcoo} (\texttt{AT2018cow}, \texttt{FBOT}) \& \texttt{ZTF18acbwazl} (\texttt{Ca-rich} OOD) & Silent \textsc{FLARE} scores \texttt{AT2018cow} at $93.61\%$ and buries \texttt{ZTF18acbwazl} inside the normal supernova locus ($33.29\%$) with zero explanation; 6-shot CoT open LLMs collapse on anomaly triage ($\text{OOD AUROC} \le 0.5903$). & Tier-1 \textsc{DCTC} latent-Mahalanobis + coarse-fine logit conflict elevates \texttt{AT2018cow} ($15$ detections spanning $57.86$\,d, $g-r=+0.10$\,mag) to the \textbf{$96.13\%$} anomaly percentile and lifts \texttt{ZTF18acbwazl} ($16$ detections, $49.04$\,d) by $+50.00$ percentiles to \textbf{$83.29\%$}, routing both alerts to \texttt{ANOMALY\_REVIEW} for spectroscopic follow-up. \\
+\texttt{ZTF18abcfcoo} (\texttt{AT2018cow}, \texttt{FBOT}) \& \texttt{ZTF18acbwazl} (\texttt{Ca-rich} OOD) & Tree specialist \textsc{FLARE} scores \texttt{AT2018cow} at $93.61\%$ and buries \texttt{ZTF18acbwazl} inside the normal supernova locus ($33.29\%$) with zero explanation; 6-shot CoT open LLMs collapse on anomaly triage ($\text{OOD AUROC} \le 0.5903$). & Tier-1 \textsc{DCTC} latent-Mahalanobis + coarse-fine logit conflict elevates \texttt{AT2018cow} ($15$ detections spanning $57.86$\,d, $g-r=+0.10$\,mag) to the \textbf{$96.13\%$} anomaly percentile and lifts \texttt{ZTF18acbwazl} ($16$ detections, $49.04$\,d) by $+50.00$ percentiles to \textbf{$83.29\%$}, routing both alerts to \texttt{ANOMALY\_REVIEW} for spectroscopic follow-up. \\
 \bottomrule
 \end{tabular}
 \end{table*}

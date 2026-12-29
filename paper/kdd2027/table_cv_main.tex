@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Five-fold stratified out-of-fold cross-validation on ZTF-BTS ($N=10{,}497$ in-taxonomy + $53$ OOD; pooled Macro-F1 difference \textsc{LUSTRE}$-$\textsc{FLARE} $=-0.0200$, $p=0.0523$).}
+\label{tab:app_cv}
+\resizebox{0.99\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Method & Macro-F1$\uparrow$ & Bal.\ Acc.$\uparrow$ & SLSN F1$\uparrow$ & TDE F1$\uparrow$ & OOD$\uparrow$ & Novel-16$\uparrow$ \\
+\midrule
+\textsc{FLARE} & \textbf{0.8143$\pm$0.0273} & \textbf{0.8004$\pm$0.0348} & \textbf{0.5111$\pm$0.0318} & \textbf{0.7585$\pm$0.1052} & \underline{0.8155$\pm$0.0031} & \underline{0.7215$\pm$0.0119} \\
+\textsc{ATAT+LA} & 0.7779$\pm$0.0354 & \underline{0.7987$\pm$0.0235} & 0.4774$\pm$0.0797 & 0.6394$\pm$0.1142 & 0.6765$\pm$0.0744 & 0.6473$\pm$0.1623 \\
+\textbf{\textsc{LUSTRE} (1.5B)} & \underline{0.7961$\pm$0.0310} & 0.7947$\pm$0.0233 & \underline{0.5043$\pm$0.0392} & \underline{0.7131$\pm$0.1397} & \textbf{0.8579$\pm$0.0261} & \textbf{0.7331$\pm$0.0353} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
